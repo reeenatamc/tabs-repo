@@ -21,8 +21,7 @@
     "rules": {
       "recommended": true,
       "suspicious": {
-        "noExplicitAny": "off",
-        "useIterableCallbackReturn": "off"
+        "noExplicitAny": "off"
       },
       "style": {
         "useConst": "error",
