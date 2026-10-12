@@ -14,6 +14,9 @@ use serde::{Deserialize, Serialize};
 /// Número de semitonos en una octava.
 pub const SEMITONES_PER_OCTAVE: u8 = 12;
 
+/// Nota MIDI más alta (G9).
+const MAX_MIDI: u8 = 127;
+
 /// Nombres de las clases de altura, con sostenidos.
 const SHARP_NAMES: [&str; 12] = [
     "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B",
@@ -328,7 +331,7 @@ pub fn scientific_to_midi(text: &str) -> Option<u8> {
 
     let octave: i16 = octave_text.parse().ok()?;
     let value = (octave + 1) * 12 + base + accidental;
-    u8::try_from(value).ok()
+    u8::try_from(value).ok().filter(|midi| *midi <= MAX_MIDI)
 }
 
 #[cfg(test)]
@@ -457,5 +460,64 @@ mod tests {
         assert!(up.contains(PitchClass::new(2)));
         assert!(up.contains(PitchClass::new(6)));
         assert_eq!(up.len(), 2);
+    }
+
+    /// Tónica de cada tonalidad mayor y menor por número de alteraciones.
+    #[test]
+    fn la_tonica_sigue_el_circulo_de_quintas() {
+        // (alteraciones, tónica mayor, tónica menor)
+        let keys = [
+            (-7, 11, 8),
+            (-6, 6, 3),
+            (-5, 1, 10),
+            (-4, 8, 5),
+            (-3, 3, 0),
+            (-2, 10, 7),
+            (-1, 5, 2),
+            (0, 0, 9),
+            (1, 7, 4),
+            (2, 2, 11),
+            (3, 9, 6),
+            (4, 4, 1),
+            (5, 11, 8),
+            (6, 6, 3),
+            (7, 1, 10),
+        ];
+        for (fifths, major, minor) in keys {
+            let tonic = |mode| KeySignature { fifths, mode }.tonic();
+            assert_eq!(
+                tonic(KeyMode::Major),
+                PitchClass::new(major),
+                "{fifths} mayor"
+            );
+            assert_eq!(
+                tonic(KeyMode::Minor),
+                PitchClass::new(minor),
+                "{fifths} menor"
+            );
+        }
+    }
+
+    #[test]
+    fn fa_mayor_tiene_si_bemol() {
+        let key = KeySignature {
+            fifths: -1,
+            mode: KeyMode::Major,
+        };
+        let scale = key.scale();
+        assert!(scale.contains_midi(scientific_to_midi("Bb3").unwrap()));
+        assert!(!scale.contains_midi(scientific_to_midi("B3").unwrap()));
+        assert_eq!(scale.len(), 7);
+    }
+
+    #[test]
+    fn la_notacion_cientifica_respeta_los_extremos() {
+        assert_eq!(scientific_to_midi("C-1"), Some(0));
+        assert_eq!(scientific_to_midi("G9"), Some(127));
+        assert_eq!(scientific_to_midi("G#9"), None);
+        assert_eq!(scientific_to_midi("H4"), None);
+        assert_eq!(scientific_to_midi("E"), None);
+        assert_eq!(midi_to_scientific(60), "C4");
+        assert_eq!(midi_to_scientific(0), "C-1");
     }
 }
