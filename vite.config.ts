@@ -1,5 +1,5 @@
-import { defineConfig } from 'vite';
 import { alphaTab } from '@coderline/alphatab-vite';
+import { defineConfig } from 'vite';
 
 // El plugin de alphaTab cablea los Web Workers (render) y los AudioWorklets (sintetizador),
 // y copia Bravura + sonivox.sf3 a /font y /soundfont en la salida.
