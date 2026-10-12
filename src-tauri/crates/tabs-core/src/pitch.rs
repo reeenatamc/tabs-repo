@@ -458,4 +458,52 @@ mod tests {
         assert!(up.contains(PitchClass::new(6)));
         assert_eq!(up.len(), 2);
     }
+
+    /// Tónica de cada tonalidad mayor y menor por número de alteraciones.
+    #[test]
+    fn la_tonica_sigue_el_circulo_de_quintas() {
+        // (alteraciones, tónica mayor, tónica menor)
+        let keys = [
+            (-7, 11, 8),
+            (-6, 6, 3),
+            (-5, 1, 10),
+            (-4, 8, 5),
+            (-3, 3, 0),
+            (-2, 10, 7),
+            (-1, 5, 2),
+            (0, 0, 9),
+            (1, 7, 4),
+            (2, 2, 11),
+            (3, 9, 6),
+            (4, 4, 1),
+            (5, 11, 8),
+            (6, 6, 3),
+            (7, 1, 10),
+        ];
+        for (fifths, major, minor) in keys {
+            let tonic = |mode| KeySignature { fifths, mode }.tonic();
+            assert_eq!(
+                tonic(KeyMode::Major),
+                PitchClass::new(major),
+                "{fifths} mayor"
+            );
+            assert_eq!(
+                tonic(KeyMode::Minor),
+                PitchClass::new(minor),
+                "{fifths} menor"
+            );
+        }
+    }
+
+    #[test]
+    fn fa_mayor_tiene_si_bemol() {
+        let key = KeySignature {
+            fifths: -1,
+            mode: KeyMode::Major,
+        };
+        let scale = key.scale();
+        assert!(scale.contains_midi(scientific_to_midi("Bb3").unwrap()));
+        assert!(!scale.contains_midi(scientific_to_midi("B3").unwrap()));
+        assert_eq!(scale.len(), 7);
+    }
 }
