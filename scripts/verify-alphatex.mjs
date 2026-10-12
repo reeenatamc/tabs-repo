@@ -101,7 +101,9 @@ function diff(path, expected, actual, out) {
       out.push(`${path}: se esperaban ${expected.length} elementos, llegaron ${actual.length}`);
       return;
     }
-    expected.forEach((item, index) => diff(`${path}[${index}]`, item, actual[index], out));
+    expected.forEach((item, index) => {
+      diff(`${path}[${index}]`, item, actual[index], out);
+    });
     return;
   }
 
