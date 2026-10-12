@@ -14,6 +14,9 @@ use serde::{Deserialize, Serialize};
 /// Número de semitonos en una octava.
 pub const SEMITONES_PER_OCTAVE: u8 = 12;
 
+/// Nota MIDI más alta (G9).
+const MAX_MIDI: u8 = 127;
+
 /// Nombres de las clases de altura, con sostenidos.
 const SHARP_NAMES: [&str; 12] = [
     "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B",
@@ -328,7 +331,7 @@ pub fn scientific_to_midi(text: &str) -> Option<u8> {
 
     let octave: i16 = octave_text.parse().ok()?;
     let value = (octave + 1) * 12 + base + accidental;
-    u8::try_from(value).ok()
+    u8::try_from(value).ok().filter(|midi| *midi <= MAX_MIDI)
 }
 
 #[cfg(test)]
