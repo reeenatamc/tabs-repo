@@ -68,7 +68,10 @@ function project(score) {
     tuning: [...staff.tuning],
     capo: staff.capo ?? 0,
     bars: staff.bars.map((bar) => ({
-      time_signature: [bar.masterBar.timeSignatureNumerator, bar.masterBar.timeSignatureDenominator],
+      time_signature: [
+        bar.masterBar.timeSignatureNumerator,
+        bar.masterBar.timeSignatureDenominator,
+      ],
       beats: (bar.voices[0]?.beats ?? []).map((beat) => ({
         duration: beat.duration,
         dots: beat.dots ?? 0,
