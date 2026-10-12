@@ -11,9 +11,11 @@
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
-    "check": "biome check src scripts && tsc --noEmit && npm run test",
-    "test": "node --import tsx --test src/**/*.test.ts",
-    "format": "biome check --write src scripts",
+    "lint": "biome ci .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "test": "node --import tsx --test 'src/**/*.test.ts'",
+    "format": "biome check --write .",
     "verify:alphatex": "node scripts/verify-alphatex.mjs"
   },
   "dependencies": {
