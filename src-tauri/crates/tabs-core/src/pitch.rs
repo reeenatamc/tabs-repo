@@ -506,4 +506,15 @@ mod tests {
         assert!(!scale.contains_midi(scientific_to_midi("B3").unwrap()));
         assert_eq!(scale.len(), 7);
     }
+
+    #[test]
+    fn la_notacion_cientifica_respeta_los_extremos() {
+        assert_eq!(scientific_to_midi("C-1"), Some(0));
+        assert_eq!(scientific_to_midi("G9"), Some(127));
+        assert_eq!(scientific_to_midi("G#9"), None);
+        assert_eq!(scientific_to_midi("H4"), None);
+        assert_eq!(scientific_to_midi("E"), None);
+        assert_eq!(midi_to_scientific(60), "C4");
+        assert_eq!(midi_to_scientific(0), "C-1");
+    }
 }
