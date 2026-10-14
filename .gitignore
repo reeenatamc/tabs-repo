@@ -22,6 +22,9 @@ tabs.db-wal
 .env.local
 *.key
 
+# Las maquetas descargan Inter y three.js a mano (ver docs/mockups/README.md).
+docs/mockups/vendor/
+
 # Sistema y editores
 .DS_Store
 Thumbs.db
