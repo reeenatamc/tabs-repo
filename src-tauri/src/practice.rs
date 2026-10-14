@@ -157,7 +157,7 @@ mod tests {
     use super::{load, load_all, save, Practice, Status};
 
     fn temp_root(name: &str) -> std::path::PathBuf {
-        let dir = std::env::temp_dir().join(format!("tabs-repo-practice-{name}"));
+        let dir = std::env::temp_dir().join(format!("kitara-practice-{name}"));
         let _ = std::fs::remove_dir_all(&dir);
         dir
     }

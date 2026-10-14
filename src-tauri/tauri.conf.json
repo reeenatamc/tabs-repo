@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "tabs-repo",
+  "productName": "kitara",
   "version": "0.1.0",
-  "identifier": "net.reeenatamc.tabsrepo",
+  "identifier": "net.reeenatamc.kitara",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:1420",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "tabs-repo",
+        "title": "kitara",
         "width": 1280,
         "height": 820,
         "minWidth": 900,

@@ -7,11 +7,11 @@
 //! Es la única forma honesta de validar el serializador: comprobarlo contra el
 //! programa que de verdad va a leerlo, no contra nuestras propias suposiciones.
 
-use serde::Serialize;
-use tabs_core::alphatex::to_alphatex;
-use tabs_core::model::{
+use kitara_core::alphatex::to_alphatex;
+use kitara_core::model::{
     Beat, BeatId, Duration, Note, NoteId, NoteTechniques, Score, TimeSignature, Tuplet,
 };
+use serde::Serialize;
 
 /// Un caso de prueba: el AlphaTex generado y lo que alphaTab debería entender.
 #[derive(Serialize)]
