@@ -1,4 +1,4 @@
-# fretwork
+# kitara
 
 *[Léeme en español](README.es.md)*
 

@@ -9,8 +9,8 @@
 
 use std::path::{Path, PathBuf};
 
+use kitara_core::model::Score;
 use serde::{Deserialize, Serialize};
-use tabs_core::model::Score;
 
 /// Carpeta donde viven las tablaturas, relativa a la raíz del repositorio.
 const SONGS_DIR: &str = "songs";
@@ -217,11 +217,11 @@ pub fn list(root: &Path) -> Result<Vec<SongEntry>, StorageError> {
 #[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 mod tests {
     use super::{list, load, save, slugify, StorageError};
-    use tabs_core::model::Score;
+    use kitara_core::model::Score;
 
     /// Carpeta temporal propia de cada prueba, para que no se pisen entre ellas.
     fn temp_root(name: &str) -> std::path::PathBuf {
-        let dir = std::env::temp_dir().join(format!("tabs-repo-test-{name}"));
+        let dir = std::env::temp_dir().join(format!("kitara-test-{name}"));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir

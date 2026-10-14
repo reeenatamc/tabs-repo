@@ -1,4 +1,4 @@
-# tabs-repo
+# kitara
 
 Aplicación de escritorio para capturar, guardar, imprimir y reescribir tablaturas de guitarra.
 

@@ -1,5 +1,5 @@
 [package]
-name = "tabs-core"
+name = "kitara-core"
 version = "0.1.0"
 description = "Modelo canónico de partitura, serialización AlphaTex y utilidades de diapasón"
 edition = "2021"

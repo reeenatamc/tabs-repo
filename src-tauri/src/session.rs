@@ -10,10 +10,10 @@
 
 use std::sync::Mutex;
 
+use kitara_core::alphatex::to_alphatex;
+use kitara_core::edit::{EditCommand, EditError, EditHistory};
+use kitara_core::model::{BeatAddr, Score};
 use serde::{Deserialize, Serialize};
-use tabs_core::alphatex::to_alphatex;
-use tabs_core::edit::{EditCommand, EditError, EditHistory};
-use tabs_core::model::{BeatAddr, Score};
 
 /// Estado compartido de la aplicación.
 #[derive(Default)]
@@ -254,7 +254,7 @@ pub fn session_bar_notes(
         // ¿Está el compás lleno? Se suma con aritmética racional exacta: con puntillos y
         // tresillos, comparar en coma flotante daría respuestas erráticas justo en el
         // borde, que es donde importa.
-        let capacity = tabs_core::model::Fraction::new(
+        let capacity = kitara_core::model::Fraction::new(
             u64::from(signature.numerator),
             u64::from(signature.denominator),
         );
@@ -262,7 +262,7 @@ pub fn session_bar_notes(
             .score
             .iter_beats()
             .filter(|(addr, _)| addr.bar == bar && addr.voice == 0)
-            .fold(tabs_core::model::Fraction::zero(), |acc, (_, beat)| {
+            .fold(kitara_core::model::Fraction::zero(), |acc, (_, beat)| {
                 acc + beat.duration_in_whole_notes()
             });
 
@@ -381,7 +381,7 @@ pub fn session_set_tags(
     tags: Vec<String>,
 ) -> Result<SessionView, SessionError> {
     state.with_session(|session| {
-        session.score.meta.tags = tabs_core::model::normalize_tags(tags);
+        session.score.meta.tags = kitara_core::model::normalize_tags(tags);
         Ok(session.view())
     })
 }
@@ -561,7 +561,7 @@ pub fn read_soundfont(
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct ArrangementPreview {
     /// Detalle de lo que se hizo y cuánto subió la dificultad.
-    pub arrangement: tabs_core::transform::Arrangement,
+    pub arrangement: kitara_core::transform::Arrangement,
     /// La versión adornada, lista para renderizar y escuchar.
     pub tex: String,
 }
@@ -580,11 +580,11 @@ pub fn session_preview_harder(
     target_delta: f32,
 ) -> Result<ArrangementPreview, SessionError> {
     state.with_session(|session| {
-        let options = tabs_core::transform::Options {
+        let options = kitara_core::transform::Options {
             target_delta,
-            ..tabs_core::transform::Options::default()
+            ..kitara_core::transform::Options::default()
         };
-        let (arranged, arrangement) = tabs_core::transform::embellish(&session.score, options);
+        let (arranged, arrangement) = kitara_core::transform::embellish(&session.score, options);
         let tex = to_alphatex(&arranged);
         // Se guarda a un lado para poder aceptarla sin recalcular.
         session.pending = Some(arranged);
@@ -636,7 +636,7 @@ pub fn session_discard_harder(state: tauri::State<'_, AppState>) -> Result<(), S
 /// Falla si no hay sesión abierta.
 #[tauri::command]
 pub fn session_difficulty(state: tauri::State<'_, AppState>) -> Result<f32, SessionError> {
-    state.with_session(|session| Ok(tabs_core::difficulty::evaluate(&session.score).score))
+    state.with_session(|session| Ok(kitara_core::difficulty::evaluate(&session.score).score))
 }
 
 /// Estado de un compás para la interfaz.
@@ -694,8 +694,8 @@ pub struct NoteSummary {
 #[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 mod tests {
     use super::{AppState, Session, SessionError};
-    use tabs_core::edit::{EditCommand, EditHistory};
-    use tabs_core::model::{BeatAddr, Score};
+    use kitara_core::edit::{EditCommand, EditHistory};
+    use kitara_core::model::{BeatAddr, Score};
 
     fn state_with_score() -> AppState {
         let state = AppState::default();

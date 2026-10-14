@@ -1,5 +1,5 @@
 [workspace]
-members = [".", "crates/tabs-core"]
+members = [".", "crates/kitara-core"]
 resolver = "2"
 
 # Versiones compartidas por todos los crates del workspace.
@@ -36,16 +36,16 @@ panic = "warn"
 todo = "warn"
 
 [package]
-name = "tabs-repo"
+name = "kitara"
 version = "0.1.0"
 description = "Capturador, repositorio e impresor de tablaturas de guitarra"
 license = "MIT"
-repository = "https://github.com/reeenatamc/tabs-repo"
+repository = "https://github.com/reeenatamc/kitara"
 edition = "2021"
 rust-version = "1.77.2"
 
 [lib]
-name = "tabs_repo_lib"
+name = "kitara_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [lints]
@@ -55,7 +55,7 @@ workspace = true
 tauri-build = { version = "2.6.3", features = [] }
 
 [dependencies]
-tabs-core = { path = "crates/tabs-core" }
+kitara-core = { path = "crates/kitara-core" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
