@@ -1,21 +1,32 @@
-MIT License
+Copyright (c) 2026 Renata Maldonado. Todos los derechos reservados.
+Copyright (c) 2026 Renata Maldonado. All rights reserved.
 
-Copyright (c) 2026 Renata Maldonado
+El código de este repositorio se publica para poder leerlo, estudiarlo y
+auditarlo. No se concede ninguna licencia de uso, copia, modificación,
+distribución ni venta, ni total ni parcial, salvo permiso escrito de la autora.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Se permite, sin pedir permiso:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+  - leer el código y aprender de él;
+  - clonarlo y compilarlo para uso personal, sin distribuirlo;
+  - abrir issues y pull requests contra este repositorio.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Las tablaturas de la carpeta songs/ son la excepción: son transcripciones
+propias de obras de sus respectivos autores y se comparten para uso personal y
+educativo.
+
+Las bibliotecas de terceros que acompañan a este programa mantienen sus propias
+licencias. Ver THIRD-PARTY.md.
+
+---
+
+The source in this repository is published so it can be read, studied and
+audited. No licence is granted to use, copy, modify, distribute or sell it, in
+whole or in part, without written permission from the author.
+
+Without asking, you may read the code, clone and build it for personal use
+without redistributing it, and open issues and pull requests here.
+
+Third-party libraries keep their own licences. See THIRD-PARTY.md.
+
+Para licenciar este software: github.com/reeenatamc
