@@ -5,8 +5,9 @@
  * deja el resultado en disco: es la forma de comprobar que la captura funciona en la build
  * empaquetada sin depender de que alguien mire la ventana.
  */
-import { Editor } from './editor/editor';
+import { DEFAULT_ZOOM, Editor, type SongSection } from './editor/editor';
 import { isFormField } from './editor/keymap';
+import { type Guide, guideHtml, mapHtml, speedsHtml } from './guide/guide';
 import {
   emptyPractice,
   type Practice,
@@ -165,6 +166,96 @@ function escapeHtml(text: string): string {
   );
 }
 
+// ─────────────────────────────────────────────────────────── Practice mode
+
+/** Guides live next to the songs, one file per slug. Not every song has one. */
+const guides = import.meta.glob<Guide>('../guides/*.json', { eager: true, import: 'default' });
+let guide: Guide | null = null;
+let guideAt = { bar: 0, beat: 0 };
+let guideSpeed = 1;
+let guideStepMode = false;
+let fingeringsOn = false;
+const ZOOM_MIN = 0.6;
+const ZOOM_MAX = 1.8;
+const ZOOM_STEP = 0.15;
+const ZOOM_KEY = 'kitara.zoom';
+let zoom = DEFAULT_ZOOM;
+
+/** Changes the score size, shows it on the bar and remembers it for the next visit. */
+function applyZoom(next: number): void {
+  zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(next * 100) / 100));
+  editor.setZoom(zoom);
+  $('zoom-reset').textContent = `${Math.round((zoom / DEFAULT_ZOOM) * 100)}%`;
+  try {
+    localStorage.setItem(ZOOM_KEY, String(zoom));
+  } catch {
+    // Private windows have no storage: the zoom just starts over next time.
+  }
+}
+let sections: SongSection[] = [];
+/** What the song map was last drawn from, so it is only redrawn when that changes. */
+let mapKey = '';
+
+type Mode = 'practice' | 'edit';
+let mode: Mode = 'edit';
+
+/** Paints the tutorial card for the bar under the cursor. */
+function renderGuide(): void {
+  if (mode !== 'practice') return;
+  $('guide').innerHTML = guide
+    ? guideHtml(guide, guideAt.bar, guideAt.beat)
+    : '<p class="guide-tip">Esta canción no tiene guía.</p>';
+}
+
+/** Paints the strip of sections, one block per section of the open song. */
+function renderMap(): void {
+  const key = `${guideAt.bar}|${sections.map((s) => `${s.label}:${s.start}-${s.end}`).join()}`;
+  if (key === mapKey) return;
+  mapKey = key;
+  $('map').hidden = sections.length === 0;
+  $('map').innerHTML = mapHtml(sections, guideAt.bar);
+}
+
+function renderPosition(): void {
+  $('position').textContent = `compás ${guideAt.bar + 1} de ${editor.barCount()}`;
+}
+
+/** The speed buttons give the tempo of the song, so they are drawn when a song opens. */
+function renderSpeeds(): void {
+  const tempo = guide?.tempo ?? (Number($<HTMLInputElement>('bpm').value) || 90);
+  $('speeds').innerHTML = speedsHtml(tempo, guideSpeed);
+}
+
+/**
+ * Switches between practising and editing.
+ *
+ * Step mode and the slow speeds belong to practice: left on, the arrow keys would keep
+ * repeating bars while writing notes.
+ */
+function setMode(next: Mode): void {
+  mode = next;
+  document.body.classList.toggle('practice', next === 'practice');
+  document.body.classList.toggle('edit', next === 'edit');
+  for (const button of $('mode').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === next));
+  }
+  editor.setSpeed(next === 'practice' ? guideSpeed : 1);
+  if (guideStepMode) editor.setStepMode(next === 'practice');
+  renderGuide();
+}
+
+/** Loads the guide of the song just opened. A song with a guide opens in practice mode. */
+function showGuideFor(slug: string): void {
+  guide = guides[`../guides/${slug}.json`] ?? null;
+  guideSpeed = 1;
+  guideStepMode = false;
+  editor.setSpeed(1);
+  editor.setStepMode(false);
+  $('step-mode').setAttribute('aria-pressed', 'false');
+  renderSpeeds();
+  setMode(guide ? 'practice' : 'edit');
+}
+
 /** Abre una canción del repertorio y cierra el panel. */
 async function openSong(slug: string): Promise<void> {
   try {
@@ -172,6 +263,7 @@ async function openSong(slug: string): Promise<void> {
     await editor.reload();
     showMetaOf(slug);
     await loadProgress();
+    showGuideFor(slug);
     $('library').hidden = true;
     notify(`abierto ${slug}`);
   } catch (error) {
@@ -239,6 +331,11 @@ async function applyTags(): Promise<void> {
   } catch (error) {
     notify(`⚠ ${formatError(error)}`);
   }
+}
+
+/** Gives the keyboard back to the score after a button press. */
+function releaseFocus(): void {
+  (document.activeElement as HTMLElement | null)?.blur();
 }
 
 // ─────────────────────────────────────────────────────────── Sonido
@@ -477,10 +574,76 @@ async function main(): Promise<void> {
     isSuspended: () =>
       Array.from(document.querySelectorAll<HTMLElement>('.panel')).some((panel) => !panel.hidden),
     onToggleTricky: (bar) => void toggleTricky(bar),
+    onPosition: (bar, beat) => {
+      guideAt = { bar, beat };
+      renderGuide();
+      renderMap();
+      renderPosition();
+    },
+    onSections: (found) => {
+      sections = found;
+      renderMap();
+    },
+    onPlaying: (playing) => {
+      $('play').textContent = playing ? '❚❚' : '▶';
+    },
+    onMetronome: (on) => {
+      $('metronome').setAttribute('aria-pressed', String(on));
+    },
   });
   await editor.start('Sin título', 16, 90);
+  const savedZoom = Number(localStorage.getItem(ZOOM_KEY));
+  if (savedZoom && savedZoom !== DEFAULT_ZOOM) applyZoom(savedZoom);
+  renderSpeeds();
 
   $('save').addEventListener('click', () => void save());
+  $('mode').addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>('[data-mode]');
+    if (button?.dataset.mode) setMode(button.dataset.mode as Mode);
+    releaseFocus();
+  });
+  // On press, not on click: the map is redrawn while the music plays, and a button replaced
+  // between press and release never gets its click.
+  $('map').addEventListener('pointerdown', (event) => {
+    const block = (event.target as HTMLElement).closest<HTMLElement>('[data-bar]');
+    if (block?.dataset.bar) editor.goToBar(Number(block.dataset.bar));
+  });
+
+  $('bar-prev').addEventListener('click', () => editor.goToBar(guideAt.bar - 1));
+  $('bar-next').addEventListener('click', () => editor.goToBar(guideAt.bar + 1));
+  $('play').addEventListener('click', () => editor.togglePlayback());
+  $('step-mode').addEventListener('click', () => {
+    guideStepMode = !guideStepMode;
+    editor.setStepMode(guideStepMode);
+    $('step-mode').setAttribute('aria-pressed', String(guideStepMode));
+  });
+  $('speeds').addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>('[data-speed]');
+    if (!button?.dataset.speed) return;
+    guideSpeed = Number(button.dataset.speed);
+    editor.setSpeed(guideSpeed);
+    renderSpeeds();
+  });
+  $('metronome').addEventListener('click', () => editor.toggleMetronome());
+  $('fingers').addEventListener('click', () => {
+    fingeringsOn = !fingeringsOn;
+    editor.setFingerings(fingeringsOn);
+    $('fingers').setAttribute('aria-pressed', String(fingeringsOn));
+  });
+  $('zoom-out').addEventListener('click', () => applyZoom(zoom - ZOOM_STEP));
+  $('zoom-in').addEventListener('click', () => applyZoom(zoom + ZOOM_STEP));
+  $('zoom-reset').addEventListener('click', () => applyZoom(DEFAULT_ZOOM));
+  document.addEventListener('keydown', (event) => {
+    if (!event.metaKey && !event.ctrlKey) return;
+    if (event.key === '+' || event.key === '=') applyZoom(zoom + ZOOM_STEP);
+    else if (event.key === '-') applyZoom(zoom - ZOOM_STEP);
+    else if (event.key === '0') applyZoom(DEFAULT_ZOOM);
+    else return;
+    event.preventDefault();
+  });
+  // A button that keeps the focus would be clicked again by the Intro or Space that follows.
+  document.querySelector('.transport')?.addEventListener('click', releaseFocus);
+
   const library = $('library');
   const openLibrary = async (show: boolean) => {
     library.hidden = !show;
@@ -620,9 +783,75 @@ async function main(): Promise<void> {
   await refreshSoundFonts();
   await loadProgress();
 
+  // Opens straight into a song: `VITE_OPEN_SONG=slug npm run tauri:dev`.
+  const firstSong = import.meta.env.VITE_OPEN_SONG as string | undefined;
+  if (firstSong) await openSong(firstSong);
+
   if (await invoke<boolean>('is_selftest')) {
     await runSelfTest(editor, (report) => invoke('save_diagnostics', { report }));
   }
 }
 
 void main();
+
+// TEMP-DIAG: registro temporal del audio, se quita al terminar el diagnóstico
+void (async () => {
+  const alphaTab = await import('@coderline/alphatab');
+  const lines: string[] = [];
+  const stamp = () => new Date().toISOString().slice(11, 23);
+  for (const level of ['debug', 'log', 'info', 'warn', 'error'] as const) {
+    const original = console[level].bind(console);
+    console[level] = (...args: unknown[]) => {
+      lines.push(
+        `${stamp()} ${level} ${args.map((a) => (a instanceof Error ? `${a.message} ${a.stack}` : String(a))).join(' ')}`.slice(
+          0,
+          400,
+        ),
+      );
+      original(...args);
+    };
+  }
+  window.addEventListener('error', (e) =>
+    lines.push(`${stamp()} onerror ${e.message} ${e.filename}:${e.lineno}`),
+  );
+  window.addEventListener('unhandledrejection', (e) =>
+    lines.push(`${stamp()} rejection ${String(e.reason)}`),
+  );
+  window.addEventListener('keydown', (e) => lines.push(`${stamp()} key ${e.key}`), true);
+  alphaTab.Logger.logLevel = alphaTab.LogLevel.Debug;
+  // Tras un rato en segundo plano macOS corta la salida de audio de la ventana: el contexto
+  // dice "running" y el reloj avanza, pero no sale sonido, y suspender y reanudar no lo
+  // recupera. Se mantiene viva la salida con un tono inaudible desde el primer gesto.
+  let keepAlive = false;
+  const startKeepAlive = () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const p = (editor as any)?.api?.player;
+    const ctx = (p?.output ?? p?._output ?? p?._instance?.output ?? p?.instance?.output)?.context as
+      | AudioContext
+      | undefined;
+    if (!ctx || keepAlive) return;
+    keepAlive = true;
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+    gain.gain.value = 0.0005;
+    oscillator.frequency.value = 30;
+    oscillator.connect(gain).connect(ctx.destination);
+    oscillator.start();
+    lines.push(`${stamp()} tono de mantenimiento encendido, ctx=${ctx.state}`);
+  };
+  window.addEventListener('keydown', startKeepAlive);
+  window.addEventListener('click', startKeepAlive);
+  setInterval(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const api = (editor as any)?.api;
+    const p = api?.player;
+    const out = p?.output ?? p?._output ?? p?._instance?.output ?? p?.instance?.output;
+    const ctx = out?.context;
+    lines.push(
+      `${stamp()} estado player=${api?.playerState} tick=${api?.tickPosition} listo=${api?.isReadyForPlayback} vol=${api?.masterVolume} ` +
+        `ctx=${ctx?.state} t=${ctx?.currentTime?.toFixed?.(2)} worklet=${Boolean(out?._worklet)} foco=${document.hasFocus()} visible=${document.visibilityState} ` +
+        `claves=${p ? Object.keys(p).slice(0, 12).join(',') : '-'}`,
+    );
+    void invoke('save_diagnostics', { report: lines.slice(-400).join('\n') });
+  }, 2000);
+})();
