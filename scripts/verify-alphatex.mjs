@@ -18,7 +18,7 @@ const DUMP = process.argv.includes('--dump');
 function loadFixtures() {
   const output = execFileSync(
     'cargo',
-    ['run', '--quiet', '-p', 'tabs-core', '--bin', 'dump_fixtures'],
+    ['run', '--quiet', '-p', 'kitara-core', '--bin', 'dump_fixtures'],
     { cwd: 'src-tauri', encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 },
   );
   return JSON.parse(output);

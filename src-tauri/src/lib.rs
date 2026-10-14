@@ -1,4 +1,4 @@
-//! tabs-repo — capturador, repositorio e impresor de tablaturas.
+//! kitara — capturador, repositorio e impresor de tablaturas.
 //!
 //! Hito M0: comandos mínimos para verificar que el puente IPC funciona y para
 //! que el arnés de diagnóstico deje sus resultados en disco. Escribir el informe
@@ -10,8 +10,8 @@ pub mod storage;
 
 use std::path::PathBuf;
 
-use tabs_core::alphatex::to_alphatex;
-use tabs_core::Score;
+use kitara_core::alphatex::to_alphatex;
+use kitara_core::Score;
 
 /// Prueba de ida y vuelta entre el webview y Rust.
 #[tauri::command]
@@ -64,7 +64,7 @@ fn resolve_repo_root() -> PathBuf {
         }
     }
 
-    std::env::temp_dir().join("tabs-repo")
+    std::env::temp_dir().join("kitara")
 }
 
 /// Indica si el proceso se lanzó en modo autocomprobación (`TABS_SELFTEST=1`).
@@ -76,7 +76,7 @@ fn is_selftest() -> bool {
 
 /// Ruta donde el arnés deja su informe, junto al ejecutable en curso.
 fn diagnostics_path() -> PathBuf {
-    std::env::temp_dir().join("tabs-repo-m0-diagnostics.json")
+    std::env::temp_dir().join("kitara-m0-diagnostics.json")
 }
 
 /// Guarda el informe de diagnóstico del arnés M0 y devuelve dónde lo dejó.

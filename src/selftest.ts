@@ -317,7 +317,7 @@ export async function runSelfTest(
     // un fallo de guardado que no existe.
     await invoke('session_set_meta', {
       title: 'Estudio en mi menor',
-      artist: 'tabs-repo',
+      artist: 'kitara',
       sourceUrl: null,
       tempoBpm: 84,
     });
