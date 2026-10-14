@@ -1,0 +1,4917 @@
+{
+  "schema_version": 1,
+  "id": "25439d2c-f3f4-4d8f-94bb-605702243d54",
+  "meta": {
+    "title": "Solamente uno (melódica)",
+    "artist": "dúo de guitarras (video de TikTok)",
+    "tab_author": "transcripción de oído",
+    "source_url": "",
+    "tempo_bpm": 110.0,
+    "tags": [
+      "dedos",
+      "instrumental",
+      "sin cejilla"
+    ]
+  },
+  "master_bars": [
+    {
+      "index": 0,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      },
+      "section": {
+        "text": "Entrada",
+        "marker": null
+      }
+    },
+    {
+      "index": 1,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      },
+      "section": {
+        "text": "Tema 1",
+        "marker": null
+      }
+    },
+    {
+      "index": 2,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 3,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 4,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 5,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 6,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 7,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 8,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 9,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      },
+      "section": {
+        "text": "Tema 2, a dos voces",
+        "marker": null
+      }
+    },
+    {
+      "index": 10,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 11,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 12,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 13,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 14,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 15,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 16,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 17,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      },
+      "section": {
+        "text": "Vuelta 1",
+        "marker": null
+      }
+    },
+    {
+      "index": 18,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 19,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 20,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 21,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 22,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 23,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 24,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 25,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      },
+      "section": {
+        "text": "Vuelta 2, a dos voces",
+        "marker": null
+      }
+    },
+    {
+      "index": 26,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 27,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 28,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 29,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 30,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      }
+    },
+    {
+      "index": 31,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      },
+      "section": {
+        "text": "Final",
+        "marker": null
+      }
+    },
+    {
+      "index": 32,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      },
+      "tempo": {
+        "bpm": 100.0,
+        "label": "rit."
+      }
+    },
+    {
+      "index": 33,
+      "time_signature": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "key_signature": {
+        "fifths": 0,
+        "mode": "Major"
+      },
+      "tempo": {
+        "bpm": 84.0,
+        "label": "rit."
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "name": "Guitarra",
+      "short_name": "Gtr",
+      "midi_program": 25,
+      "midi_channel": 0,
+      "tuning": {
+        "midi_notes": [
+          64,
+          59,
+          55,
+          50,
+          45,
+          40
+        ],
+        "label": "Estándar"
+      },
+      "capo": 0,
+      "fret_count": 22,
+      "staves": [
+        {
+          "show_standard": false,
+          "show_tabs": true,
+          "bars": [
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 2,
+                      "duration": 2,
+                      "notes": [
+                        {
+                          "id": 1,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 4,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 3,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 6,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 5,
+                          "string": 2,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 8,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 7,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 10,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 9,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 13,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 11,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 12,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 15,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 14,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 17,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 16,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 19,
+                      "duration": 4,
+                      "notes": [
+                        {
+                          "id": 18,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 21,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 20,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 23,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 22,
+                          "string": 4,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 25,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 24,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 27,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 26,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 29,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 28,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 31,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 30,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "HAMMER_PULL | ACCENT | LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 33,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 32,
+                          "string": 1,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 35,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 34,
+                          "string": 1,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 38,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 36,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 37,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 41,
+                      "duration": 4,
+                      "notes": [
+                        {
+                          "id": 39,
+                          "string": 1,
+                          "fret": 2,
+                          "techniques": "VIBRATO | ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 40,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "M A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 43,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 42,
+                          "string": 4,
+                          "fret": 3,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 45,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 44,
+                          "string": 1,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 47,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 46,
+                          "string": 1,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 49,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 48,
+                          "string": 1,
+                          "fret": 1,
+                          "techniques": "VIBRATO | ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 51,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 50,
+                          "string": 4,
+                          "fret": 3,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 54,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 52,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 53,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 56,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 55,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 59,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 57,
+                          "string": 1,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 58,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 61,
+                      "duration": 4,
+                      "notes": [
+                        {
+                          "id": 60,
+                          "string": 4,
+                          "fret": 3,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 64,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 62,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 63,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 66,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 65,
+                          "string": 4,
+                          "fret": 3,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 68,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 67,
+                          "string": 1,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 72,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 69,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 70,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 71,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 74,
+                      "duration": 16,
+                      "notes": [
+                        {
+                          "id": 73,
+                          "string": 4,
+                          "fret": 3,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 76,
+                      "duration": 16,
+                      "notes": [
+                        {
+                          "id": 75,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 78,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 77,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 80,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 79,
+                          "string": 4,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 83,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 81,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 82,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "M A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 85,
+                      "duration": 4,
+                      "dots": 1,
+                      "notes": [
+                        {
+                          "id": 84,
+                          "string": 1,
+                          "fret": 1,
+                          "techniques": "VIBRATO | ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 89,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 86,
+                          "string": 4,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 87,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 88,
+                          "string": 1,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "M I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 91,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 90,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 93,
+                      "duration": 16,
+                      "notes": [
+                        {
+                          "id": 92,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 95,
+                      "duration": 16,
+                      "notes": [
+                        {
+                          "id": 94,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 98,
+                      "duration": 4,
+                      "notes": [
+                        {
+                          "id": 96,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "VIBRATO | ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 97,
+                          "string": 6,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 101,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 99,
+                          "string": 3,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 100,
+                          "string": 2,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 103,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 102,
+                          "string": 5,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 105,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 104,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 108,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 106,
+                          "string": 2,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 107,
+                          "string": 3,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 110,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 109,
+                          "string": 4,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 112,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 111,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 114,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 113,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 116,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 115,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 119,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 117,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 118,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 121,
+                      "duration": 4,
+                      "notes": [
+                        {
+                          "id": 120,
+                          "string": 6,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 125,
+                      "duration": 4,
+                      "notes": [
+                        {
+                          "id": 122,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 123,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 124,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 127,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 126,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 129,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 128,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 131,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 130,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 133,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 132,
+                          "string": 4,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 135,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 134,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 137,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 136,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 139,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 138,
+                          "string": 2,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 141,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 140,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 143,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 142,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 147,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 144,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 145,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 146,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 150,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 148,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 149,
+                          "string": 4,
+                          "fret": 3,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "Ñ A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 153,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 151,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 152,
+                          "string": 4,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 156,
+                      "duration": 4,
+                      "notes": [
+                        {
+                          "id": 154,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 155,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 159,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 157,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 158,
+                          "string": 4,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 161,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 160,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 163,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 162,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 165,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 164,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 167,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 166,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 169,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 168,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "HAMMER_PULL | ACCENT | LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 171,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 170,
+                          "string": 1,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 173,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 172,
+                          "string": 1,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 176,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 174,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 175,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 179,
+                      "duration": 4,
+                      "notes": [
+                        {
+                          "id": 177,
+                          "string": 1,
+                          "fret": 2,
+                          "techniques": "VIBRATO | ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 178,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "M A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 181,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 180,
+                          "string": 4,
+                          "fret": 3,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 183,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 182,
+                          "string": 1,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 185,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 184,
+                          "string": 1,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 187,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 186,
+                          "string": 1,
+                          "fret": 1,
+                          "techniques": "VIBRATO | ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 189,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 188,
+                          "string": 4,
+                          "fret": 3,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 192,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 190,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 191,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 194,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 193,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 197,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 195,
+                          "string": 1,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 196,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 199,
+                      "duration": 4,
+                      "notes": [
+                        {
+                          "id": 198,
+                          "string": 4,
+                          "fret": 3,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 202,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 200,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 201,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 204,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 203,
+                          "string": 4,
+                          "fret": 3,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 206,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 205,
+                          "string": 1,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 210,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 207,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 208,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 209,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 212,
+                      "duration": 16,
+                      "notes": [
+                        {
+                          "id": 211,
+                          "string": 4,
+                          "fret": 3,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 214,
+                      "duration": 16,
+                      "notes": [
+                        {
+                          "id": 213,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 216,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 215,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 218,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 217,
+                          "string": 4,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 221,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 219,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 220,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "M A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 223,
+                      "duration": 4,
+                      "dots": 1,
+                      "notes": [
+                        {
+                          "id": 222,
+                          "string": 1,
+                          "fret": 1,
+                          "techniques": "VIBRATO | ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 227,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 224,
+                          "string": 4,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 225,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 226,
+                          "string": 1,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "M I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 229,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 228,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 231,
+                      "duration": 16,
+                      "notes": [
+                        {
+                          "id": 230,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 233,
+                      "duration": 16,
+                      "notes": [
+                        {
+                          "id": 232,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 236,
+                      "duration": 4,
+                      "notes": [
+                        {
+                          "id": 234,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "VIBRATO | ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 235,
+                          "string": 6,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 239,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 237,
+                          "string": 3,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 238,
+                          "string": 2,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 241,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 240,
+                          "string": 5,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 243,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 242,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 246,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 244,
+                          "string": 2,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 245,
+                          "string": 3,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 248,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 247,
+                          "string": 4,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 250,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 249,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 252,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 251,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 254,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 253,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 257,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 255,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 256,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 259,
+                      "duration": 4,
+                      "notes": [
+                        {
+                          "id": 258,
+                          "string": 6,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 263,
+                      "duration": 4,
+                      "notes": [
+                        {
+                          "id": 260,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 261,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 262,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 265,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 264,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 267,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 266,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 269,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 268,
+                          "string": 1,
+                          "fret": 12,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 271,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 270,
+                          "string": 2,
+                          "fret": 15,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 273,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 272,
+                          "string": 1,
+                          "fret": 12,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 275,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 274,
+                          "string": 2,
+                          "fret": 13,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 277,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 276,
+                          "string": 1,
+                          "fret": 12,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 279,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 278,
+                          "string": 2,
+                          "fret": 12,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 281,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 280,
+                          "string": 1,
+                          "fret": 12,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 284,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 282,
+                          "string": 4,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 283,
+                          "string": 1,
+                          "fret": 5,
+                          "techniques": "VIBRATO | ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 286,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 285,
+                          "string": 4,
+                          "fret": 7,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 289,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 287,
+                          "string": 3,
+                          "fret": 7,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 288,
+                          "string": 2,
+                          "fret": 6,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A M",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 291,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 290,
+                          "string": 4,
+                          "fret": 7,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 294,
+                      "duration": 4,
+                      "notes": [
+                        {
+                          "id": 292,
+                          "string": 3,
+                          "fret": 7,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 293,
+                          "string": 2,
+                          "fret": 6,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A M",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 297,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 295,
+                          "string": 3,
+                          "fret": 7,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 296,
+                          "string": 2,
+                          "fret": 6,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A M",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 299,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 298,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 302,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 300,
+                          "string": 4,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 301,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 304,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 303,
+                          "string": 1,
+                          "fret": 10,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 306,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 305,
+                          "string": 2,
+                          "fret": 13,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 309,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 307,
+                          "string": 1,
+                          "fret": 10,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 308,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 311,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 310,
+                          "string": 2,
+                          "fret": 12,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 313,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 312,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 315,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 314,
+                          "string": 2,
+                          "fret": 10,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 318,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 316,
+                          "string": 1,
+                          "fret": 10,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 317,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 321,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 319,
+                          "string": 2,
+                          "fret": 8,
+                          "techniques": "VIBRATO | ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 320,
+                          "string": 4,
+                          "fret": 10,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I A",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 323,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 322,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 326,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 324,
+                          "string": 4,
+                          "fret": 10,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 325,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 328,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 327,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 331,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 329,
+                          "string": 4,
+                          "fret": 10,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 330,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 333,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 332,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 335,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 334,
+                          "string": 1,
+                          "fret": 10,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 337,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 336,
+                          "string": 1,
+                          "fret": 8,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 339,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 338,
+                          "string": 5,
+                          "fret": 8,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 341,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 340,
+                          "string": 4,
+                          "fret": 10,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 343,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 342,
+                          "string": 2,
+                          "fret": 12,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 345,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 344,
+                          "string": 1,
+                          "fret": 8,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 347,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 346,
+                          "string": 2,
+                          "fret": 10,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 349,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 348,
+                          "string": 1,
+                          "fret": 8,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 351,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 350,
+                          "string": 2,
+                          "fret": 8,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 353,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 352,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 356,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 354,
+                          "string": 5,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 355,
+                          "string": 1,
+                          "fret": 2,
+                          "techniques": "VIBRATO | ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "M Ñ",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 358,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 357,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 360,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 359,
+                          "string": 2,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 362,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 361,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 364,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 363,
+                          "string": 2,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 366,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 365,
+                          "string": 4,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 369,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 367,
+                          "string": 2,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 368,
+                          "string": 1,
+                          "fret": 2,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 371,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 370,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 373,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 372,
+                          "string": 6,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 376,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 374,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 375,
+                          "string": 3,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 378,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 377,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 380,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 379,
+                          "string": 3,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 382,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 381,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 384,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 383,
+                          "string": 3,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 386,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 385,
+                          "string": 2,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 388,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 387,
+                          "string": 3,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 391,
+                      "duration": 4,
+                      "dots": 1,
+                      "notes": [
+                        {
+                          "id": 389,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 390,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 393,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 392,
+                          "string": 4,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 396,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 394,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 395,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 398,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 397,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 401,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 399,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 400,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 403,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 402,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 405,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 404,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 407,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 406,
+                          "string": 1,
+                          "fret": 12,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 409,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 408,
+                          "string": 2,
+                          "fret": 15,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 411,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 410,
+                          "string": 1,
+                          "fret": 12,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 413,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 412,
+                          "string": 2,
+                          "fret": 13,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 415,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 414,
+                          "string": 1,
+                          "fret": 12,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 417,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 416,
+                          "string": 2,
+                          "fret": 12,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    },
+                    {
+                      "id": 419,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 418,
+                          "string": 1,
+                          "fret": 12,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 423,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 420,
+                          "string": 4,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 421,
+                          "string": 1,
+                          "fret": 5,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 422,
+                          "string": 2,
+                          "fret": 6,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 425,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 424,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 428,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 426,
+                          "string": 1,
+                          "fret": 7,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 427,
+                          "string": 2,
+                          "fret": 8,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 431,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 429,
+                          "string": 1,
+                          "fret": 8,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 430,
+                          "string": 2,
+                          "fret": 10,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I A",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 433,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 432,
+                          "string": 4,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 436,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 434,
+                          "string": 1,
+                          "fret": 7,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 435,
+                          "string": 2,
+                          "fret": 8,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 438,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 437,
+                          "string": 4,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 441,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 439,
+                          "string": 1,
+                          "fret": 5,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 440,
+                          "string": 2,
+                          "fret": 6,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 444,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 442,
+                          "string": 4,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 443,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 447,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 445,
+                          "string": 1,
+                          "fret": 10,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 446,
+                          "string": 2,
+                          "fret": 12,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I A",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 450,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 448,
+                          "string": 1,
+                          "fret": 8,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 449,
+                          "string": 2,
+                          "fret": 10,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I A",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 452,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 451,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 455,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 453,
+                          "string": 1,
+                          "fret": 7,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 454,
+                          "string": 2,
+                          "fret": 8,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 457,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 456,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 460,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 458,
+                          "string": 1,
+                          "fret": 5,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 459,
+                          "string": 2,
+                          "fret": 6,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 462,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 461,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 465,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 463,
+                          "string": 2,
+                          "fret": 8,
+                          "techniques": "VIBRATO | ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 464,
+                          "string": 4,
+                          "fret": 10,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I A",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 467,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 466,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 470,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 468,
+                          "string": 4,
+                          "fret": 10,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 469,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 472,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 471,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 475,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 473,
+                          "string": 4,
+                          "fret": 10,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 474,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 477,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 476,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 480,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 478,
+                          "string": 1,
+                          "fret": 10,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 479,
+                          "string": 2,
+                          "fret": 12,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A Ñ",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 483,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 481,
+                          "string": 1,
+                          "fret": 8,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 482,
+                          "string": 2,
+                          "fret": 10,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I A",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 485,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 484,
+                          "string": 5,
+                          "fret": 8,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 487,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 486,
+                          "string": 4,
+                          "fret": 10,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 489,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 488,
+                          "string": 2,
+                          "fret": 12,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 491,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 490,
+                          "string": 1,
+                          "fret": 8,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 494,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 492,
+                          "string": 2,
+                          "fret": 10,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 493,
+                          "string": 3,
+                          "fret": 10,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A M",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 496,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 495,
+                          "string": 1,
+                          "fret": 8,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 499,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 497,
+                          "string": 2,
+                          "fret": 8,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 498,
+                          "string": 3,
+                          "fret": 9,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I M",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 501,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 500,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 504,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 502,
+                          "string": 5,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 503,
+                          "string": 1,
+                          "fret": 2,
+                          "techniques": "VIBRATO | ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "M Ñ",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 506,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 505,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 508,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 507,
+                          "string": 2,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 511,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 509,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 510,
+                          "string": 4,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A I",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 513,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 512,
+                          "string": 2,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 515,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 514,
+                          "string": 4,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 518,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 516,
+                          "string": 2,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 517,
+                          "string": 1,
+                          "fret": 2,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 520,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 519,
+                          "string": 3,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 522,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 521,
+                          "string": 6,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 525,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 523,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 524,
+                          "string": 3,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 527,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 526,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 529,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 528,
+                          "string": 3,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 531,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 530,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 533,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 532,
+                          "string": 3,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 535,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 534,
+                          "string": 2,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "FF"
+                    },
+                    {
+                      "id": 537,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 536,
+                          "string": 3,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "FF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 539,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 538,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 541,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 540,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 544,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 542,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 543,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 546,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 545,
+                          "string": 4,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 550,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 547,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 548,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 549,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 552,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 551,
+                          "string": 4,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 555,
+                      "duration": 4,
+                      "notes": [
+                        {
+                          "id": 553,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 554,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "I A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 557,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 556,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 559,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 558,
+                          "string": 4,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "M",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 561,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 560,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "A",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 563,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 562,
+                          "string": 2,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 565,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 564,
+                          "string": 2,
+                          "fret": 1,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "I",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 567,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 566,
+                          "string": 2,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 569,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 568,
+                          "string": 1,
+                          "fret": 0,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "provenance": null,
+                      "dynamics": "MP"
+                    },
+                    {
+                      "id": 571,
+                      "duration": 8,
+                      "notes": [
+                        {
+                          "id": 570,
+                          "string": 1,
+                          "fret": 3,
+                          "techniques": "ACCENT | LET_RING"
+                        }
+                      ],
+                      "text": "Ñ",
+                      "provenance": null,
+                      "dynamics": "MP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "voices": [
+                {
+                  "beats": [
+                    {
+                      "id": 576,
+                      "duration": 1,
+                      "notes": [
+                        {
+                          "id": 572,
+                          "string": 1,
+                          "fret": 5,
+                          "techniques": "VIBRATO | ACCENT | LET_RING"
+                        },
+                        {
+                          "id": 573,
+                          "string": 2,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 574,
+                          "string": 3,
+                          "fret": 2,
+                          "techniques": "LET_RING"
+                        },
+                        {
+                          "id": 575,
+                          "string": 5,
+                          "fret": 0,
+                          "techniques": "LET_RING"
+                        }
+                      ],
+                      "text": "Ñ M I",
+                      "provenance": null,
+                      "dynamics": "MP",
+                      "effects": {
+                        "arpeggio": [
+                          "Down",
+                          960
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": 0,
+      "kind": "Intro",
+      "label": "Entrada",
+      "bar_start": 0,
+      "bar_end": 1
+    },
+    {
+      "id": 1,
+      "kind": "Verso",
+      "label": "Tema 1",
+      "bar_start": 1,
+      "bar_end": 9
+    },
+    {
+      "id": 2,
+      "kind": "Verso",
+      "label": "Tema 2, a dos voces",
+      "bar_start": 9,
+      "bar_end": 17
+    },
+    {
+      "id": 3,
+      "kind": "Coro",
+      "label": "Vuelta 1",
+      "bar_start": 17,
+      "bar_end": 25
+    },
+    {
+      "id": 4,
+      "kind": "Coro",
+      "label": "Vuelta 2, a dos voces",
+      "bar_start": 25,
+      "bar_end": 31
+    },
+    {
+      "id": 5,
+      "kind": "Outro",
+      "label": "Final",
+      "bar_start": 31,
+      "bar_end": 34
+    }
+  ],
+  "sync_points": [],
+  "next_id": 577
+}
