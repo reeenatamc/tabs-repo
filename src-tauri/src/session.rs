@@ -12,7 +12,7 @@ use std::sync::Mutex;
 
 use kitara_core::alphatex::to_alphatex;
 use kitara_core::edit::{EditCommand, EditError, EditHistory};
-use kitara_core::model::{BeatAddr, Score};
+use kitara_core::model::{BeatAddr, Fraction, Score};
 use serde::{Deserialize, Serialize};
 
 /// Estado compartido de la aplicación.
@@ -79,6 +79,217 @@ impl Session {
         self.dirty = true;
         self.pending = None;
     }
+
+    /// Aplica una operación de edición.
+    ///
+    /// # Errors
+    ///
+    /// Falla si la operación no es válida.
+    fn apply(&mut self, command: &EditCommand) -> Result<(), SessionError> {
+        self.history.apply(&mut self.score, command)?;
+        self.touched();
+        Ok(())
+    }
+
+    /// Aplica varias operaciones como un solo paso de deshacer.
+    ///
+    /// # Errors
+    ///
+    /// Igual que [`Session::apply`].
+    fn apply_batch(&mut self, commands: Vec<EditCommand>) -> Result<(), SessionError> {
+        self.apply(&EditCommand::Batch { commands })
+    }
+
+    /// Deshace la última operación.
+    ///
+    /// # Errors
+    ///
+    /// Falla si la inversa no se puede aplicar.
+    fn undo(&mut self) -> Result<(), SessionError> {
+        self.history.undo(&mut self.score)?;
+        self.touched();
+        Ok(())
+    }
+
+    /// Rehace la última operación deshecha.
+    ///
+    /// # Errors
+    ///
+    /// Falla si la operación no se puede volver a aplicar.
+    fn redo(&mut self) -> Result<(), SessionError> {
+        self.history.redo(&mut self.score)?;
+        self.touched();
+        Ok(())
+    }
+
+    /// Cambia los datos de cabecera.
+    fn set_meta(&mut self, change: MetaChange) {
+        let meta = &mut self.score.meta;
+        if let Some(title) = change.title {
+            meta.title = title;
+        }
+        if let Some(artist) = change.artist {
+            meta.artist = Some(artist);
+        }
+        if let Some(url) = change.source_url {
+            meta.source_url = Some(url);
+        }
+        if let Some(tempo) = change.tempo_bpm {
+            meta.tempo_bpm = tempo;
+        }
+        self.touched();
+    }
+
+    /// Pone las etiquetas de la canción.
+    fn set_tags(&mut self, tags: Vec<String>) {
+        self.score.meta.tags = kitara_core::model::normalize_tags(tags);
+        self.touched();
+    }
+
+    /// Cambia el programa General MIDI de la pista.
+    fn set_instrument(&mut self, program: u8) {
+        if let Some(track) = self.score.tracks.first_mut() {
+            track.midi_program = program;
+        }
+        self.touched();
+    }
+
+    /// Guarda la partitura y devuelve el nombre de archivo.
+    ///
+    /// # Errors
+    ///
+    /// Falla si el título no da un nombre válido o si no se puede escribir.
+    fn save_to(&mut self, root: &std::path::Path) -> Result<String, SessionError> {
+        let slug = crate::storage::save(root, &mut self.score)
+            .map_err(|error| SessionError::Edit(error.to_string()))?;
+        self.dirty = false;
+        Ok(slug)
+    }
+
+    /// Guarda a un lado una versión adornada, sin aplicarla.
+    fn offer(&mut self, arranged: Score) {
+        self.pending = Some(arranged);
+    }
+
+    /// Descarta la propuesta de arreglo pendiente.
+    fn discard_pending(&mut self) {
+        self.pending = None;
+    }
+
+    /// Deja la propuesta pendiente como versión actual.
+    ///
+    /// Vive aquí y no dentro del comando de Tauri para poder probarla: un comando necesita
+    /// un `State` y una aplicación montada, y entonces la prueba acaba comprobando el
+    /// historial a mano en vez de lo que hace la función de verdad.
+    ///
+    /// # Errors
+    ///
+    /// Falla si no hay propuesta o si la sustitución no se puede aplicar.
+    fn accept_pending(&mut self) -> Result<(), SessionError> {
+        let arranged = self
+            .pending
+            .take()
+            .ok_or_else(|| SessionError::Edit("no hay ninguna propuesta que aceptar".to_owned()))?;
+        self.history.apply(
+            &mut self.score,
+            &EditCommand::ReplaceScore {
+                score: Box::new(arranged),
+            },
+        )?;
+        self.dirty = true;
+        Ok(())
+    }
+
+    /// Estado del compás que pide la interfaz para pintar la rejilla.
+    fn bar_view(&self, bar: u32) -> BarView {
+        let signature = self
+            .score
+            .master_bars
+            .get(bar as usize)
+            .map(|master| master.time_signature)
+            .unwrap_or_default();
+
+        let capacity = bar_capacity(signature);
+        let written = written_in_bar(&self.score, bar);
+
+        BarView {
+            beats: beat_summaries(&self.score, bar),
+            numerator: signature.numerator,
+            denominator: signature.denominator,
+            is_full: written >= capacity,
+            filled: ratio(written, capacity),
+        }
+    }
+}
+
+/// Los datos de cabecera que se quieren cambiar. Lo que llega en `None` no se toca.
+///
+/// Van en un struct y no en cuatro parámetros sueltos porque cuatro `Option` seguidos del
+/// mismo tipo se intercambian sin que el compilador diga nada.
+#[derive(Default)]
+struct MetaChange {
+    title: Option<String>,
+    artist: Option<String>,
+    source_url: Option<String>,
+    tempo_bpm: Option<f32>,
+}
+
+/// Lo que hay escrito en un compás, pulso por pulso.
+fn beat_summaries(score: &Score, bar: u32) -> Vec<BeatSummary> {
+    score
+        .iter_beats()
+        .filter(|(addr, _)| addr.bar == bar)
+        .map(|(addr, beat)| BeatSummary {
+            addr,
+            duration: beat.duration as u16,
+            dots: beat.dots,
+            is_rest: beat.is_rest,
+            notes: beat.notes.iter().map(note_summary).collect(),
+        })
+        .collect()
+}
+
+/// Una nota, en lo que necesita la interfaz.
+fn note_summary(note: &kitara_core::model::Note) -> NoteSummary {
+    NoteSummary {
+        string: note.string,
+        fret: note.fret,
+        techniques: note.techniques.bits(),
+    }
+}
+
+/// Cuánto cabe en un compás según su indicación, en redondas.
+fn bar_capacity(signature: kitara_core::model::TimeSignature) -> Fraction {
+    Fraction::new(
+        u64::from(signature.numerator),
+        u64::from(signature.denominator),
+    )
+}
+
+/// Cuánto hay escrito en un compás, en redondas.
+///
+/// Se suma con aritmética racional exacta: con puntillos y tresillos, pasar por coma
+/// flotante daría respuestas erráticas justo en el borde, que es donde importa saber si el
+/// compás está lleno.
+fn written_in_bar(score: &Score, bar: u32) -> Fraction {
+    score
+        .iter_beats()
+        .filter(|(addr, _)| addr.bar == bar && addr.voice == 0)
+        .fold(Fraction::zero(), |acc, (_, beat)| {
+            acc + beat.duration_in_whole_notes()
+        })
+}
+
+/// Qué parte del compás está escrita, de 0 a 1 o más.
+///
+/// Esto sí va en coma flotante porque es un porcentaje para pintar. La decisión de si el
+/// compás está lleno se toma comparando fracciones, nunca con este número.
+fn ratio(written: Fraction, capacity: Fraction) -> f64 {
+    if capacity.as_f64() > 0.0 {
+        written.as_f64() / capacity.as_f64()
+    } else {
+        0.0
+    }
 }
 
 /// Lo que necesita el frontend para pintarse tras cada cambio.
@@ -125,6 +336,24 @@ impl From<EditError> for SessionError {
 }
 
 impl AppState {
+    /// Deja una sesión como la activa y devuelve su estado.
+    ///
+    /// Crear una canción y abrir una guardada hacían el mismo baile con el candado, cada
+    /// una por su cuenta.
+    ///
+    /// # Errors
+    ///
+    /// Falla si el candado quedó envenenado por un pánico previo.
+    fn replace_session(&self, session: Session) -> Result<SessionView, SessionError> {
+        let view = session.view();
+        let mut guard = self
+            .session
+            .lock()
+            .map_err(|error| SessionError::Poisoned(error.to_string()))?;
+        *guard = Some(session);
+        Ok(view)
+    }
+
     /// Ejecuta una operación sobre la sesión abierta.
     fn with_session<T>(
         &self,
@@ -166,17 +395,7 @@ pub fn session_new(
 ) -> Result<SessionView, SessionError> {
     let mut score = Score::new(title, bar_count.max(1));
     score.meta.tempo_bpm = tempo_bpm;
-
-    let session = Session::opened(score);
-    let view = session.view();
-
-    let mut guard = state
-        .session
-        .lock()
-        .map_err(|error| SessionError::Poisoned(error.to_string()))?;
-    *guard = Some(session);
-
-    Ok(view)
+    state.replace_session(Session::opened(score))
 }
 
 /// Devuelve el estado actual sin modificar nada.
@@ -200,8 +419,7 @@ pub fn session_apply(
     command: EditCommand,
 ) -> Result<SessionView, SessionError> {
     state.with_session(|session| {
-        session.history.apply(&mut session.score, &command)?;
-        session.touched();
+        session.apply(&command)?;
         Ok(session.view())
     })
 }
@@ -217,10 +435,7 @@ pub fn session_apply_batch(
     commands: Vec<EditCommand>,
 ) -> Result<SessionView, SessionError> {
     state.with_session(|session| {
-        session
-            .history
-            .apply(&mut session.score, &EditCommand::Batch { commands })?;
-        session.touched();
+        session.apply_batch(commands)?;
         Ok(session.view())
     })
 }
@@ -233,8 +448,7 @@ pub fn session_apply_batch(
 #[tauri::command]
 pub fn session_undo(state: tauri::State<'_, AppState>) -> Result<SessionView, SessionError> {
     state.with_session(|session| {
-        session.history.undo(&mut session.score)?;
-        session.touched();
+        session.undo()?;
         Ok(session.view())
     })
 }
@@ -247,8 +461,7 @@ pub fn session_undo(state: tauri::State<'_, AppState>) -> Result<SessionView, Se
 #[tauri::command]
 pub fn session_redo(state: tauri::State<'_, AppState>) -> Result<SessionView, SessionError> {
     state.with_session(|session| {
-        session.history.redo(&mut session.score)?;
-        session.touched();
+        session.redo()?;
         Ok(session.view())
     })
 }
@@ -264,66 +477,7 @@ pub fn session_bar_notes(
     state: tauri::State<'_, AppState>,
     bar: u32,
 ) -> Result<BarView, SessionError> {
-    state.with_session(|session| {
-        let signature = session
-            .score
-            .master_bars
-            .get(bar as usize)
-            .map(|master| master.time_signature)
-            .unwrap_or_default();
-
-        let mut summary = Vec::new();
-        for (addr, beat) in session.score.iter_beats() {
-            if addr.bar != bar {
-                continue;
-            }
-            summary.push(BeatSummary {
-                addr,
-                duration: beat.duration as u16,
-                dots: beat.dots,
-                is_rest: beat.is_rest,
-                notes: beat
-                    .notes
-                    .iter()
-                    .map(|note| NoteSummary {
-                        string: note.string,
-                        fret: note.fret,
-                        techniques: note.techniques.bits(),
-                    })
-                    .collect(),
-            });
-        }
-        // ¿Está el compás lleno? Se suma y se compara con aritmética racional exacta: con
-        // puntillos y tresillos, pasar por coma flotante daría respuestas erráticas justo
-        // en el borde, que es donde importa. `as_f64` sólo sirve para el porcentaje que se
-        // pinta, nunca para decidir, como advierte su propia documentación.
-        let capacity = kitara_core::model::Fraction::new(
-            u64::from(signature.numerator),
-            u64::from(signature.denominator),
-        );
-        let filled = session
-            .score
-            .iter_beats()
-            .filter(|(addr, _)| addr.bar == bar && addr.voice == 0)
-            .fold(kitara_core::model::Fraction::zero(), |acc, (_, beat)| {
-                acc + beat.duration_in_whole_notes()
-            });
-
-        // Qué fracción del compás está escrita. Ver por qué importa en `BarView::filled`.
-        let filled_ratio = if capacity.as_f64() > 0.0 {
-            filled.as_f64() / capacity.as_f64()
-        } else {
-            0.0
-        };
-
-        Ok(BarView {
-            beats: summary,
-            numerator: signature.numerator,
-            denominator: signature.denominator,
-            is_full: filled >= capacity,
-            filled: filled_ratio,
-        })
-    })
+    state.with_session(|session| Ok(session.bar_view(bar)))
 }
 
 /// Guarda la partitura abierta en `songs/` y devuelve el nombre de archivo.
@@ -334,12 +488,7 @@ pub fn session_bar_notes(
 #[tauri::command]
 pub fn session_save(state: tauri::State<'_, AppState>) -> Result<String, SessionError> {
     let root = state.root_path()?;
-    state.with_session(|session| {
-        let slug = crate::storage::save(&root, &mut session.score)
-            .map_err(|error| SessionError::Edit(error.to_string()))?;
-        session.dirty = false;
-        Ok(slug)
-    })
+    state.with_session(|session| session.save_to(&root))
 }
 
 /// Abre una canción guardada y la deja como sesión activa.
@@ -355,17 +504,7 @@ pub fn session_open(
     let root = state.root_path()?;
     let score = crate::storage::load(&root, &slug)
         .map_err(|error| SessionError::Edit(error.to_string()))?;
-
-    let session = Session::opened(score);
-    let view = session.view();
-
-    let mut guard = state
-        .session
-        .lock()
-        .map_err(|error| SessionError::Poisoned(error.to_string()))?;
-    *guard = Some(session);
-
-    Ok(view)
+    state.replace_session(Session::opened(score))
 }
 
 /// Lista las canciones guardadas.
@@ -395,19 +534,12 @@ pub fn session_set_meta(
     tempo_bpm: Option<f32>,
 ) -> Result<SessionView, SessionError> {
     state.with_session(|session| {
-        if let Some(title) = title {
-            session.score.meta.title = title;
-        }
-        if let Some(artist) = artist {
-            session.score.meta.artist = Some(artist);
-        }
-        if let Some(url) = source_url {
-            session.score.meta.source_url = Some(url);
-        }
-        if let Some(tempo) = tempo_bpm {
-            session.score.meta.tempo_bpm = tempo;
-        }
-        session.touched();
+        session.set_meta(MetaChange {
+            title,
+            artist,
+            source_url,
+            tempo_bpm,
+        });
         Ok(session.view())
     })
 }
@@ -423,8 +555,7 @@ pub fn session_set_tags(
     tags: Vec<String>,
 ) -> Result<SessionView, SessionError> {
     state.with_session(|session| {
-        session.score.meta.tags = kitara_core::model::normalize_tags(tags);
-        session.touched();
+        session.set_tags(tags);
         Ok(session.view())
     })
 }
@@ -538,10 +669,7 @@ pub fn session_set_instrument(
     program: u8,
 ) -> Result<SessionView, SessionError> {
     state.with_session(|session| {
-        if let Some(track) = session.score.tracks.first_mut() {
-            track.midi_program = program;
-        }
-        session.touched();
+        session.set_instrument(program);
         Ok(session.view())
     })
 }
@@ -631,7 +759,7 @@ pub fn session_preview_harder(
         let (arranged, arrangement) = kitara_core::transform::embellish(&session.score, options);
         let tex = to_alphatex(&arranged);
         // Se guarda a un lado para poder aceptarla sin recalcular.
-        session.pending = Some(arranged);
+        session.offer(arranged);
         Ok(ArrangementPreview { arrangement, tex })
     })
 }
@@ -651,17 +779,7 @@ pub fn session_accept_harder(
     state: tauri::State<'_, AppState>,
 ) -> Result<SessionView, SessionError> {
     state.with_session(|session| {
-        let arranged = session
-            .pending
-            .take()
-            .ok_or_else(|| SessionError::Edit("no hay ninguna propuesta que aceptar".to_owned()))?;
-        session.history.apply(
-            &mut session.score,
-            &EditCommand::ReplaceScore {
-                score: Box::new(arranged),
-            },
-        )?;
-        session.dirty = true;
+        session.accept_pending()?;
         Ok(session.view())
     })
 }
@@ -674,7 +792,7 @@ pub fn session_accept_harder(
 #[tauri::command]
 pub fn session_discard_harder(state: tauri::State<'_, AppState>) -> Result<(), SessionError> {
     state.with_session(|session| {
-        session.pending = None;
+        session.discard_pending();
         Ok(())
     })
 }
@@ -751,7 +869,7 @@ pub struct NoteSummary {
 mod tests {
     use super::{AppState, Session, SessionError};
     use kitara_core::edit::EditCommand;
-    use kitara_core::model::{BeatAddr, Score};
+    use kitara_core::model::{Beat, BeatAddr, BeatId, Duration, Score, Tuplet};
 
     fn state_with_score() -> AppState {
         let state = AppState::default();
@@ -778,16 +896,11 @@ mod tests {
 
         state
             .with_session(|session| {
-                session.history.apply(
-                    &mut session.score,
-                    &EditCommand::SetNote {
-                        addr: addr(0),
-                        string: 3,
-                        fret: 5,
-                    },
-                )?;
-                session.touched();
-                Ok(())
+                session.apply(&EditCommand::SetNote {
+                    addr: addr(0),
+                    string: 3,
+                    fret: 5,
+                })
             })
             .unwrap();
 
@@ -802,23 +915,18 @@ mod tests {
 
         state
             .with_session(|session| {
-                session.pending = Some(session.score.clone());
+                session.offer(session.score.clone());
                 Ok(())
             })
             .unwrap();
 
         state
             .with_session(|session| {
-                session.history.apply(
-                    &mut session.score,
-                    &EditCommand::SetNote {
-                        addr: addr(0),
-                        string: 3,
-                        fret: 5,
-                    },
-                )?;
-                session.touched();
-                Ok(())
+                session.apply(&EditCommand::SetNote {
+                    addr: addr(0),
+                    string: 3,
+                    fret: 5,
+                })
             })
             .unwrap();
 
@@ -836,16 +944,11 @@ mod tests {
 
         state
             .with_session(|session| {
-                session.history.apply(
-                    &mut session.score,
-                    &EditCommand::SetNote {
-                        addr: addr(0),
-                        string: 3,
-                        fret: 5,
-                    },
-                )?;
-                session.touched();
-                Ok(())
+                session.apply(&EditCommand::SetNote {
+                    addr: addr(0),
+                    string: 3,
+                    fret: 5,
+                })
             })
             .unwrap();
 
@@ -858,20 +961,14 @@ mod tests {
         adornada.meta.title = "Con arreglos".to_owned();
         state
             .with_session(|session| {
-                session.pending = Some(adornada);
+                session.offer(adornada);
                 Ok(())
             })
             .unwrap();
 
         let aceptada = state
             .with_session(|session| {
-                let arranged = session.pending.take().unwrap();
-                session.history.apply(
-                    &mut session.score,
-                    &EditCommand::ReplaceScore {
-                        score: Box::new(arranged),
-                    },
-                )?;
+                session.accept_pending()?;
                 Ok(session.view())
             })
             .unwrap();
@@ -892,6 +989,73 @@ mod tests {
     }
 
     #[test]
+    fn un_compas_lleno_de_tresillos_se_ve_lleno() {
+        // Doce corcheas de tresillo son exactamente un 4/4. Cada una vale 1/12, que no se
+        // puede escribir en binario, así que sumarlas en coma flotante da 0,99999... y el
+        // compás se queda diciendo que le falta algo para siempre.
+        //
+        // Es el caso que vigila que `written_in_bar` sume con fracciones: redondear la
+        // suma, aunque sea a la fusa, hace fallar esta prueba.
+        let state = state_with_score();
+
+        state
+            .with_session(|session| {
+                let voz = &mut session.score.tracks[0].staves[0].bars[0].voices[0];
+                voz.beats = (0..12)
+                    .map(|i| {
+                        let mut beat = Beat::rest(BeatId(100 + i), Duration::Eighth);
+                        beat.tuplet = Some(Tuplet {
+                            numerator: 3,
+                            denominator: 2,
+                        });
+                        beat
+                    })
+                    .collect();
+                Ok(())
+            })
+            .unwrap();
+
+        let compas = state
+            .with_session(|session| Ok(session.bar_view(0)))
+            .unwrap();
+
+        assert_eq!(compas.beats.len(), 12);
+        assert!(compas.is_full, "doce tresillos llenan el 4/4");
+        assert!(
+            (compas.filled - 1.0).abs() < 1e-9,
+            "y la barra de progreso llega al tope, salió {}",
+            compas.filled
+        );
+    }
+
+    #[test]
+    fn a_un_compas_de_tresillos_al_que_le_falta_uno_se_le_nota() {
+        let state = state_with_score();
+
+        state
+            .with_session(|session| {
+                let voz = &mut session.score.tracks[0].staves[0].bars[0].voices[0];
+                voz.beats = (0..11)
+                    .map(|i| {
+                        let mut beat = Beat::rest(BeatId(100 + i), Duration::Eighth);
+                        beat.tuplet = Some(Tuplet {
+                            numerator: 3,
+                            denominator: 2,
+                        });
+                        beat
+                    })
+                    .collect();
+                Ok(())
+            })
+            .unwrap();
+
+        let compas = state
+            .with_session(|session| Ok(session.bar_view(0)))
+            .unwrap();
+        assert!(!compas.is_full, "falta un tresillo");
+    }
+
+    #[test]
     fn sin_sesion_las_operaciones_avisan_en_vez_de_reventar() {
         let state = AppState::default();
         let error = state.with_session(|_| Ok(())).unwrap_err();
@@ -907,14 +1071,11 @@ mod tests {
 
         let after = state
             .with_session(|session| {
-                session.history.apply(
-                    &mut session.score,
-                    &EditCommand::SetNote {
-                        addr: addr(0),
-                        string: 3,
-                        fret: 5,
-                    },
-                )?;
+                session.apply(&EditCommand::SetNote {
+                    addr: addr(0),
+                    string: 3,
+                    fret: 5,
+                })?;
                 Ok(session.view())
             })
             .unwrap();
@@ -930,17 +1091,11 @@ mod tests {
 
         let error = state
             .with_session(|session| {
-                session
-                    .history
-                    .apply(
-                        &mut session.score,
-                        &EditCommand::SetNote {
-                            addr: addr(0),
-                            string: 9,
-                            fret: 0,
-                        },
-                    )
-                    .map_err(SessionError::from)
+                session.apply(&EditCommand::SetNote {
+                    addr: addr(0),
+                    string: 9,
+                    fret: 0,
+                })
             })
             .unwrap_err();
         assert!(matches!(error, SessionError::Edit(_)));
