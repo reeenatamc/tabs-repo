@@ -1,22 +1,24 @@
 //! Comandos del progreso de práctica.
 //!
-//! El progreso vive en archivos aparte de las canciones, en `practice/`, porque es lo
-//! único que cambia cada día: separarlo deja el `git log` de las tablaturas legible.
+//! Adaptadores: desempaquetan, llaman al dominio y traducen el error. Las reglas están en
+//! [`kitara_core::practice`], donde se prueban con un almacén en memoria.
 
-use crate::practice::{Change, Practice, PracticeEntry, Status};
+use kitara_core::ports::{PracticeEntry, PracticeStore};
+use kitara_core::practice::{Change, Practice, Status};
+
 use crate::state::{AppState, CommandError};
 
 /// Lee el progreso de una canción. Si no tiene, devuelve uno vacío.
 ///
 /// # Errors
 ///
-/// Falla si el archivo existe pero no se puede leer o entender.
+/// Falla si el progreso existe pero no se puede leer o entender.
 #[tauri::command]
 pub fn practice_get(
     state: tauri::State<'_, AppState>,
     slug: String,
 ) -> Result<Practice, CommandError> {
-    Ok(crate::practice::load(&state.root_path()?, &slug)?)
+    Ok(state.practice()?.load(&slug)?)
 }
 
 /// Cambia el estado o los tempos de una canción y devuelve el progreso resultante.
@@ -40,7 +42,11 @@ pub fn practice_set(
         tempo_bpm,
         target_bpm,
     };
-    Ok(crate::practice::update(&state.root_path()?, &slug, change)?)
+    Ok(kitara_core::practice::update(
+        &state.practice()?,
+        &slug,
+        change,
+    )?)
 }
 
 /// Marca o desmarca un compás como atragantado.
@@ -54,8 +60,8 @@ pub fn practice_toggle_bar(
     slug: String,
     bar: u32,
 ) -> Result<Practice, CommandError> {
-    Ok(crate::practice::toggle_bar(
-        &state.root_path()?,
+    Ok(kitara_core::practice::toggle_bar(
+        &state.practice()?,
         &slug,
         bar,
     )?)
@@ -68,5 +74,5 @@ pub fn practice_toggle_bar(
 /// Falla si no se puede leer la carpeta de progreso.
 #[tauri::command]
 pub fn practice_all(state: tauri::State<'_, AppState>) -> Result<Vec<PracticeEntry>, CommandError> {
-    Ok(crate::practice::load_all(&state.root_path()?)?)
+    Ok(PracticeStore::list(&state.practice()?)?)
 }

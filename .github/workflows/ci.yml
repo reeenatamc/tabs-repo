@@ -52,6 +52,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libsoup-3.0-dev \
             libjavascriptcoregtk-4.1-dev librsvg2-dev patchelf
+      # El dominio no debe saber que existen el disco ni las ventanas: lo que necesita de
+      # fuera lo pide por un puerto. Sin esta comprobación la regla depende de que alguien
+      # se acuerde, y la última vez acabó con la mitad de la lógica en el crate que arrastra
+      # tauri, obligando a compilar webkit para probar una suma de fracciones.
+      - name: El núcleo no toca disco ni Tauri
+        run: |
+          if grep -rnE "std::fs|\btauri::|^use tauri" crates/kitara-core/src/; then
+            echo "::error::kitara-core sólo habla con el mundo por kitara_core::ports."
+            exit 1
+          fi
       - name: Format
         run: cargo fmt --all -- --check
       - name: Clippy

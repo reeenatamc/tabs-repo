@@ -6,7 +6,6 @@
 
 pub mod commands;
 pub mod files;
-pub mod practice;
 pub mod state;
 pub mod storage;
 
