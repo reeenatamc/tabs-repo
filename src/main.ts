@@ -7,7 +7,7 @@
  */
 import { DEFAULT_ZOOM, Editor, type SongSection } from './editor/editor';
 import { isFormField } from './editor/keymap';
-import { type Guide, guideHtml, mapHtml, speedsHtml } from './guide/guide';
+import { type Guide, guideHtml, mapHtml, parseGuide, speedsHtml } from './guide/guide';
 import {
   emptyPractice,
   type Practice,
@@ -169,7 +169,7 @@ function escapeHtml(text: string): string {
 // ─────────────────────────────────────────────────────────── Practice mode
 
 /** Guides live next to the songs, one file per slug. Not every song has one. */
-const guides = import.meta.glob<Guide>('../guides/*.json', { eager: true, import: 'default' });
+const guides = import.meta.glob<unknown>('../guides/*.json', { eager: true, import: 'default' });
 let guide: Guide | null = null;
 let guideAt = { bar: 0, beat: 0 };
 let guideSpeed = 1;
@@ -246,7 +246,11 @@ function setMode(next: Mode): void {
 
 /** Loads the guide of the song just opened. A song with a guide opens in practice mode. */
 function showGuideFor(slug: string): void {
-  guide = guides[`../guides/${slug}.json`] ?? null;
+  const raw = guides[`../guides/${slug}.json`];
+  guide = raw === undefined ? null : parseGuide(raw);
+  if (raw !== undefined && guide === null) {
+    notify(`la guía de ${slug} está mal escrita`);
+  }
   guideSpeed = 1;
   guideStepMode = false;
   editor.setSpeed(1);
