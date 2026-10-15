@@ -19,3 +19,6 @@ ts-rs = { version = "10", optional = true }
 
 [features]
 typescript = ["dep:ts-rs"]
+
+[dev-dependencies]
+proptest = "1.8.0"
