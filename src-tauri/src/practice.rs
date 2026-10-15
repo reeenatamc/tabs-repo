@@ -12,7 +12,7 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
-use crate::storage::StorageError;
+use crate::storage::{Slug, StorageError};
 
 /// Carpeta donde vive el progreso, relativa a la raíz del repositorio.
 const PRACTICE_DIR: &str = "practice";
@@ -77,7 +77,7 @@ fn practice_dir(root: &Path) -> Result<PathBuf, StorageError> {
 ///
 /// Falla si no se puede crear la carpeta de progreso.
 pub fn load(root: &Path, slug: &str) -> Result<Practice, StorageError> {
-    let path = practice_dir(root)?.join(format!("{slug}.json"));
+    let path = Slug::new(slug)?.file_in(&practice_dir(root)?);
     let Ok(json) = std::fs::read_to_string(&path) else {
         return Ok(Practice::default());
     };
@@ -90,7 +90,7 @@ pub fn load(root: &Path, slug: &str) -> Result<Practice, StorageError> {
 ///
 /// Falla si no se puede escribir el archivo.
 pub fn save(root: &Path, slug: &str, practice: &Practice) -> Result<(), StorageError> {
-    let path = practice_dir(root)?.join(format!("{slug}.json"));
+    let path = Slug::new(slug)?.file_in(&practice_dir(root)?);
     let json = serde_json::to_string_pretty(practice).map_err(|error| StorageError::Malformed {
         path: path.display().to_string(),
         reason: error.to_string(),
@@ -155,6 +155,7 @@ pub fn load_all(root: &Path) -> Result<Vec<PracticeEntry>, StorageError> {
 #[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 mod tests {
     use super::{load, load_all, save, Practice, Status};
+    use crate::storage::StorageError;
 
     fn temp_root(name: &str) -> std::path::PathBuf {
         let dir = std::env::temp_dir().join(format!("kitara-practice-{name}"));
@@ -216,5 +217,23 @@ mod tests {
         let all = load_all(&root).unwrap();
         let slugs: Vec<&str> = all.iter().map(|entry| entry.slug.as_str()).collect();
         assert_eq!(slugs, vec!["blackbird", "little-wing"], "la rota se salta");
+    }
+
+    #[test]
+    fn guardar_progreso_con_un_nombre_que_sale_de_la_carpeta_no_escribe_fuera() {
+        let root = temp_root("escape");
+        std::fs::create_dir_all(&root).unwrap();
+
+        let result = save(&root, "../robado", &Practice::default());
+
+        assert!(matches!(result, Err(StorageError::InvalidName { .. })));
+        assert!(
+            !root.join("robado.json").exists(),
+            "no debe escribir fuera de practice/"
+        );
+        assert!(matches!(
+            load(&root, "../robado"),
+            Err(StorageError::InvalidName { .. })
+        ));
     }
 }
