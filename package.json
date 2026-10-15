@@ -16,7 +16,8 @@
     "check": "npm run lint && npm run typecheck && npm run test",
     "test": "node --import tsx --test 'src/**/*.test.ts'",
     "format": "biome check --write .",
-    "verify:alphatex": "node scripts/verify-alphatex.mjs"
+    "verify:alphatex": "node scripts/verify-alphatex.mjs",
+    "bindings": "cd src-tauri && TS_RS_EXPORT_DIR=\"$(cd .. && pwd)/src/bindings\" cargo test --features typescript --workspace"
   },
   "dependencies": {
     "@coderline/alphatab": "^1.6.0",

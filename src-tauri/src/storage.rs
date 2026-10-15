@@ -92,6 +92,8 @@ impl Slug {
 }
 
 /// Resumen de una canción guardada, para listarlas sin cargarlas enteras.
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
+#[cfg_attr(feature = "typescript", ts(export))]
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct SongEntry {
     /// Nombre del archivo sin extensión.

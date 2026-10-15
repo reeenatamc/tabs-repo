@@ -44,9 +44,26 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
+      # El crate `kitara` arrastra tauri, que necesita webkit para compilar. Sin esto sólo
+      # se podía probar `kitara-core` en CI, y las pruebas de guardado y de sesión —las que
+      # vigilan que no se pierdan tablaturas— no corrían en ningún pull request.
+      - name: Dependencias de Tauri
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libsoup-3.0-dev \
+            libjavascriptcoregtk-4.1-dev librsvg2-dev patchelf
       - name: Format
         run: cargo fmt --all -- --check
       - name: Clippy
-        run: cargo clippy -p kitara-core --all-targets -- -D warnings
+        run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Test
-        run: cargo test -p kitara-core
+        run: cargo test --workspace
+      # Los tipos de TypeScript se generan desde Rust. Si alguien cambia un struct y no
+      # regenera, el frontend compila contra un contrato que ya no existe.
+      - name: Tipos generados al día
+        run: |
+          TS_RS_EXPORT_DIR="$(cd .. && pwd)/src/bindings" \
+            cargo test --features typescript --workspace
+          cd ..
+          git diff --exit-code -- src/bindings \
+            || (echo "::error::src/bindings quedó desfasado. Corre: npm run bindings" && exit 1)

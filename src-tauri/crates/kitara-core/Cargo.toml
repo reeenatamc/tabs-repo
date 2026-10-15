@@ -15,3 +15,7 @@ serde_json = { workspace = true }
 thiserror = { workspace = true }
 uuid = { workspace = true }
 bitflags = { version = "2.6", features = ["serde"] }
+ts-rs = { version = "10", optional = true }
+
+[features]
+typescript = ["dep:ts-rs"]
