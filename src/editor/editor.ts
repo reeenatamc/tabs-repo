@@ -66,6 +66,35 @@ const STRING_NAMES = ['e', 'B', 'G', 'D', 'A', 'E'];
  */
 const STRING_WEIGHTS = ['1px', '1px', '1.5px', '2px', '2.5px', '3px'];
 
+/** Colors of the score on the dark theme: ink, soft ink, staff lines, bar lines, melody. */
+const SCORE_COLORS = {
+  main: '#eaf2fb',
+  soft: '#93a8c1',
+  staff: '#3b5984',
+  separator: '#6585b0',
+  melody: '#7cc8ff',
+};
+
+/**
+ * Notation the score leaves out: the top bar already says title and artist, and every note
+ * rings, so none of it is repeated on the sheet. Fingerings come back with `setFingerings`.
+ */
+const HIDDEN_ELEMENTS = [
+  'GuitarTuning',
+  'ScoreTitle',
+  'ScoreSubTitle',
+  'ScoreArtist',
+  'ScoreAlbum',
+  'ScoreWords',
+  'ScoreMusic',
+  'ScoreWordsAndMusic',
+  'ScoreCopyright',
+  'TrackNames',
+  'EffectLetRing',
+  'EffectCapo',
+  'EffectText',
+] as const;
+
 /**
  * Aviso mientras el banco de sonidos no está listo.
  *
@@ -110,7 +139,25 @@ export interface EditorHosts {
    * avisa y quien lleva el progreso decide.
    */
   onToggleTricky?: (bar: number) => void;
+  /** Tells where the cursor is every time it is drawn, so the practice guide can follow it. */
+  onPosition?: (bar: number, beat: number) => void;
+  /** Tells the sections of the score every time it is loaded, for the song map. */
+  onSections?: (sections: SongSection[]) => void;
+  /** Tells whether the music is sounding, every time that changes. */
+  onPlaying?: (playing: boolean) => void;
+  /** Tells whether the metronome is on, every time that changes. */
+  onMetronome?: (on: boolean) => void;
 }
+
+/** A named stretch of the song, in bars: `start` is the first one, `end` is past the last. */
+export interface SongSection {
+  label: string;
+  start: number;
+  end: number;
+}
+
+/** Score size the app opens with. */
+export const DEFAULT_ZOOM = 0.9;
 
 export class Editor {
   private view: SessionView | null = null;
@@ -137,6 +184,10 @@ export class Editor {
   private resumeCursor: Cursor | null = null;
   /** Compás que se está repitiendo en bucle, o `null` si no hay bucle. */
   private loopBar: number | null = null;
+  /** Step by step: the bar under the cursor repeats until the arrows move on. */
+  private stepMode = false;
+  /** Bar the score cursor was last moved to by hand, or `null` if playback owns it. */
+  private seekedBar: number | null = null;
   /** Si el metrónomo está sonando. */
   private metronome = false;
   /** Compases marcados como atragantados en esta canción. */
@@ -148,7 +199,18 @@ export class Editor {
   async start(title: string, barCount: number, tempo: number): Promise<void> {
     this.api = new alphaTab.AlphaTabApi(this.ui.scoreHost, {
       core: { tex: true, fontDirectory: '/font/' },
-      display: { scale: 0.9 },
+      display: {
+        scale: DEFAULT_ZOOM,
+        resources: {
+          mainGlyphColor: SCORE_COLORS.main,
+          scoreInfoColor: SCORE_COLORS.main,
+          secondaryGlyphColor: SCORE_COLORS.soft,
+          staffLineColor: SCORE_COLORS.staff,
+          barSeparatorColor: SCORE_COLORS.separator,
+          barNumberColor: SCORE_COLORS.melody,
+        },
+      },
+      notation: { elements: new Map(HIDDEN_ELEMENTS.map((element) => [element, false])) },
       player: {
         playerMode: alphaTab.PlayerMode.EnabledSynthesizer,
         soundFont: '/soundfont/sonivox.sf3',
@@ -171,9 +233,19 @@ export class Editor {
 
     this.api.playedBeatChanged.on((beat) => this.followPlayback(beat));
     this.api.playerStateChanged.on((args) => this.onPlayerState(args));
+    // A click on the score moves the cursor there, so the guide shows that bar. While the
+    // music plays freely alphaTab seeks on its own and the cursor follows the played beat.
+    this.api.beatMouseDown.on((beat) => {
+      if (this.playing && !this.stepMode && this.loopBar === null) return;
+      this.goToBar(beat.voice.bar.index);
+    });
     // Cada edición vuelve a cargar la partitura y con ella los pulsos MIDI cambian de
     // sitio; el bucle se recoloca para seguir cubriendo el compás que se está repitiendo.
-    this.api.scoreLoaded.on(() => this.applyLoop());
+    this.api.scoreLoaded.on((score) => {
+      this.applyLoop();
+      paintMelody(score);
+      this.ui.onSections?.(this.sections());
+    });
     this.api.playerReady.on(() => {
       // Sólo se dice algo si alguien intentó sonar antes de tiempo. Si no, sobra.
       if (this.status !== SOUND_LOADING) return;
@@ -240,7 +312,23 @@ export class Editor {
       if (ticks) this.api.tickPosition = ticks.startTick;
     }
 
+    this.seekedBar = null;
     this.api.play();
+  }
+
+  /**
+   * Shows in the score the bar the cursor is on while nothing is playing.
+   *
+   * During playback alphaTab moves its own cursor. Stopped, the score stayed where the
+   * music left it, so walking the bars with the keyboard said nothing on the page.
+   */
+  private showBarInScore(): void {
+    if (!this.api || this.playing || this.previewing || this.loopBar !== null) return;
+    if (this.seekedBar === this.cursor.bar || !this.api.isReadyForPlayback) return;
+    const ticks = this.barTicks(this.cursor.bar);
+    if (!ticks) return;
+    this.seekedBar = this.cursor.bar;
+    this.api.tickPosition = ticks.startTick;
   }
 
   /**
@@ -271,12 +359,135 @@ export class Editor {
     this.status = `bucle en el compás ${this.cursor.bar + 1}`;
   }
 
+  /**
+   * Turns step-by-step practice on or off.
+   *
+   * Playing straight through leaves no time to get a bar right. In this mode one bar
+   * repeats for as long as it takes, and the right arrow moves on only when asked.
+   */
+  setStepMode(on: boolean): void {
+    this.stepMode = on;
+    if (!on) this.setLoopBar(null);
+    this.status = on ? 'paso a paso: → siguiente compás, ← anterior' : 'paso a paso apagado';
+    this.renderStatus();
+  }
+
+  /** Repeats the bar `delta` bars away from the cursor, starting it if nothing sounds. */
+  private stepLoop(delta: number): void {
+    if (!this.api || !this.view || !this.soundIsReady()) return;
+    const last = this.view.bar_count - 1;
+    const target = Math.min(last, Math.max(0, this.cursor.bar + delta));
+    const ticks = this.barTicks(target);
+    if (!ticks) return;
+
+    this.frets.reset();
+    this.cursor = moveToBar(this.cursor, target, this.bounds());
+    // Stopping must not send the cursor back to where the first bar started.
+    if (this.resumeCursor) this.resumeCursor = { ...this.cursor };
+    this.setLoopBar(target);
+    this.seekedBar = null;
+    this.api.tickPosition = ticks.startTick;
+    if (!this.playing) this.api.play();
+    this.status = `repitiendo el compás ${target + 1}`;
+    void this.loadBar();
+  }
+
+  /** The keys step mode takes over. Returns whether it used the key. */
+  private stepKey(event: KeyboardEvent): boolean {
+    if (!this.stepMode || !this.api || event.ctrlKey || event.metaKey || event.altKey) return false;
+    if (event.shiftKey) return false;
+
+    switch (event.key) {
+      case 'ArrowRight':
+        this.stepLoop(1);
+        return true;
+      case 'ArrowLeft':
+        this.stepLoop(-1);
+        return true;
+      case 'Enter':
+        this.togglePlayback();
+        return true;
+      default:
+        return false;
+    }
+  }
+
+  /** Playback speed as a fraction of the written tempo, for practising slowly. */
+  setSpeed(ratio: number): void {
+    if (this.api) this.api.playbackSpeed = ratio;
+  }
+
+  /** Brings the fingering letters (I, M, A, Ñ) back onto the score, or hides them again. */
+  setFingerings(on: boolean): void {
+    if (!this.api) return;
+    this.api.settings.notation.elements.set(alphaTab.NotationElement.EffectText, on);
+    this.api.updateSettings();
+    this.api.render();
+  }
+
+  /** Size of the score: 1 is alphaTab's natural size. Bars per line follow from it. */
+  setZoom(scale: number): void {
+    if (!this.api) return;
+    this.api.settings.display.scale = scale;
+    this.api.updateSettings();
+    this.api.render();
+  }
+
+  /** How many bars the open song has. */
+  barCount(): number {
+    return this.view?.bar_count ?? 0;
+  }
+
+  /** Sections of the score on screen, read from its section markers. */
+  private sections(): SongSection[] {
+    const sections: SongSection[] = [];
+    (this.api?.score?.masterBars ?? []).forEach((masterBar, index) => {
+      const last = sections[sections.length - 1];
+      if (masterBar.section)
+        sections.push({ label: masterBar.section.text, start: index, end: index + 1 });
+      else if (last) last.end = index + 1;
+    });
+    return sections;
+  }
+
+  /**
+   * Moves to a bar, following the music if it is sounding.
+   *
+   * With step mode or a bar loop on, the loop moves to that bar instead; otherwise the
+   * loop would pull the cursor back to the bar it was repeating.
+   */
+  goToBar(bar: number): void {
+    if (!this.view) return;
+    if (this.stepMode || this.loopBar !== null) {
+      this.stepLoop(bar - this.cursor.bar);
+      return;
+    }
+    const target = Math.min(this.view.bar_count - 1, Math.max(0, bar));
+    this.frets.reset();
+    this.cursor = moveToBar(this.cursor, target, this.bounds());
+    const ticks = this.barTicks(target);
+    if (this.playing && this.api && ticks) this.api.tickPosition = ticks.startTick;
+    void this.loadBar();
+  }
+
+  /** The play button: starts, pauses, or in step mode starts repeating the current bar. */
+  togglePlayback(): void {
+    if (!this.stepMode) {
+      this.play();
+      return;
+    }
+    if (!this.api) return;
+    if (this.playing) this.api.playPause();
+    else this.stepLoop(0);
+  }
+
   /** Enciende o apaga el metrónomo. Ayuda a colocar el ritmo de lo que se escribe. */
   toggleMetronome(): void {
     if (!this.api) return;
     this.metronome = !this.metronome;
     this.api.metronomeVolume = this.metronome ? METRONOME_VOLUME : 0;
     this.status = this.metronome ? 'metrónomo encendido' : 'metrónomo apagado';
+    this.ui.onMetronome?.(this.metronome);
   }
 
   /** Guarda qué compás se repite y se lo pasa al reproductor. */
@@ -310,7 +521,9 @@ export class Editor {
 
   /** Avisa de que el sintetizador aún no está listo, en vez de no hacer nada. */
   private soundIsReady(): boolean {
-    if (this.api?.isReadyForPlayback) return true;
+    if (this.api?.isReadyForPlayback) {
+      return true;
+    }
     this.status = SOUND_LOADING;
     this.renderStatus();
     return false;
@@ -364,6 +577,11 @@ export class Editor {
   /** Procesa una tecla. Público para que la autocomprobación pueda simular pulsaciones. */
   async onKey(event: KeyboardEvent): Promise<void> {
     if (this.ui.isSuspended?.()) return;
+
+    if (this.stepKey(event)) {
+      event.preventDefault();
+      return;
+    }
 
     const intent = interpret(event);
     if (!intent) return;
@@ -597,6 +815,11 @@ export class Editor {
     if (this.previewing) return;
 
     const bar = beat.voice?.bar?.index ?? 0;
+    // Moving the score cursor by hand also reports a beat; following it would drag the
+    // editing cursor back to the start of the bar it is already on.
+    if (!this.playing && bar === this.seekedBar) return;
+    // Right after the loop moves, beats of the bar it left can still arrive.
+    if (this.loopBar !== null && bar !== this.loopBar) return;
     const changedBar = bar !== this.cursor.bar;
 
     // Con el cursor moviéndose solo, los dos dígitos seguidos de un traste dejan de tener
@@ -627,6 +850,7 @@ export class Editor {
     }
 
     this.playing = playing;
+    this.ui.onPlaying?.(playing);
     this.render();
   }
 
@@ -643,6 +867,8 @@ export class Editor {
     this.renderGrid();
     this.renderFretboard();
     this.renderStatus();
+    this.showBarInScore();
+    this.ui.onPosition?.(this.cursor.bar, this.cursor.beat);
   }
 
   /** Dibuja el mástil con las notas del pulso en el que está el cursor. */
@@ -736,6 +962,27 @@ export class Editor {
     if (this.status) parts.push(this.status);
 
     this.ui.statusHost.innerHTML = parts.join('<span class="sep">·</span>');
+  }
+}
+
+/** Colors the numbers of the accented notes, which is how the melody is marked. */
+function paintMelody(score: alphaTab.model.Score): void {
+  const melody = alphaTab.model.Color.fromJson(SCORE_COLORS.melody);
+  if (!melody) return;
+  for (const track of score.tracks) {
+    for (const staff of track.staves) {
+      for (const bar of staff.bars) {
+        for (const voice of bar.voices) {
+          for (const beat of voice.beats) {
+            for (const note of beat.notes) {
+              if (note.accentuated === alphaTab.model.AccentuationType.None) continue;
+              note.style = new alphaTab.model.NoteStyle();
+              note.style.colors.set(alphaTab.model.NoteSubElement.GuitarTabFretNumber, melody);
+            }
+          }
+        }
+      }
+    }
   }
 }
 
