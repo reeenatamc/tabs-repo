@@ -41,6 +41,13 @@ export interface GuideBar {
 export interface Guide {
   tempo: number;
   capo: number;
+  /**
+   * Pulsos que tiene un compás: 4 en 4/4, 3 en 3/4, 2 en 6/8 contado a dos.
+   *
+   * Va en la guía y no se adivina porque el archivo lo escribe una persona y es ella la
+   * que sabe cómo cuenta la pieza. Si falta, se asume 4/4, que es lo que había antes.
+   */
+  pulses?: number;
   bars: GuideBar[];
 }
 
@@ -48,8 +55,8 @@ export interface Guide {
 export const SPEEDS = [0.4, 0.5, 0.6, 0.8, 1] as const;
 
 const SPEED_NAMES = ['muy lento', 'más lento', 'lento', 'medio', 'normal'];
-/** Beats in a bar, and the sixteenths each one holds. */
-const PULSES = 4;
+/** Pulsos por compás cuando la guía no lo dice, y las semicorcheas que entran en cada uno. */
+const DEFAULT_PULSES = 4;
 const SLOTS_PER_PULSE = 4;
 const STRING_COUNT = 6;
 /** The hand drawing is drawn small and shown larger, so the finger names stay readable. */
@@ -174,13 +181,22 @@ export function handSvg(bar: GuideBar, activeBeat: number): string {
  *
  * A dot is a note, big when it carries the melody, with the string number under it. The box
  * and the dot that sound now are marked.
+ *
+ * Los pulsos salen de la guía, no de un 4 fijo: un compás de 3/4 salía con una caja de
+ * sobra y uno de 6/8 salía mal del todo. Y si alguna nota cae más allá de lo que cabría en
+ * esos pulsos, se añaden cajas hasta cubrirla; antes el bucle no llegaba y la nota
+ * simplemente no se dibujaba, sin que nada avisara.
  */
-export function rhythmHtml(bar: GuideBar, activeBeat: number): string {
+export function rhythmHtml(bar: GuideBar, activeBeat: number, pulses = DEFAULT_PULSES): string {
   const bySlot = new Map(bar.beats.map((beat) => [beat.slot, beat.notes]));
   const now = bar.beats[activeBeat]?.slot ?? -1;
   const boxes: string[] = [];
 
-  for (let pulse = 0; pulse < PULSES; pulse += 1) {
+  const highest = bar.beats.reduce((top, beat) => Math.max(top, beat.slot), -1);
+  const needed = Math.ceil((highest + 1) / SLOTS_PER_PULSE);
+  const total = Math.max(1, pulses, needed);
+
+  for (let pulse = 0; pulse < total; pulse += 1) {
     const slots: string[] = [];
     for (let k = 0; k < SLOTS_PER_PULSE; k += 1) {
       const slot = pulse * SLOTS_PER_PULSE + k;
@@ -275,6 +291,69 @@ export function guideHtml(guide: Guide, barIndex: number, beatIndex: number): st
     '<ul class="guide-legend"><li><b class="melody"></b>melodía</li>' +
     '<li><b class="backing"></b>acompañamiento</li></ul></div></div>' +
     `<p class="guide-tip">${escapeHtml(bar.tip)}</p>` +
-    rhythmHtml(bar, beatIndex)
+    rhythmHtml(bar, beatIndex, guide.pulses)
   );
+}
+
+/**
+ * Comprueba que un JSON suelto sea de verdad una guía.
+ *
+ * Las guías entran por `import.meta.glob`, que las tipa como `Guide` sin comprobar nada:
+ * es una promesa al compilador, no una verificación. Un archivo con un campo mal escrito
+ * pasaba y el panel pintaba `undefined` en medio del tutorial en vez de decir que la guía
+ * está mal. Se valida sólo lo que se lee al pintar; lo que falte y tenga valor razonable
+ * por defecto se rellena.
+ */
+export function parseGuide(raw: unknown): Guide | null {
+  if (typeof raw !== 'object' || raw === null) return null;
+  const guide = raw as Record<string, unknown>;
+  if (!Array.isArray(guide.bars)) return null;
+
+  const bars: GuideBar[] = [];
+  for (const entry of guide.bars) {
+    if (typeof entry !== 'object' || entry === null) return null;
+    const bar = entry as Record<string, unknown>;
+    if (!Array.isArray(bar.beats)) return null;
+
+    const beats: GuideBeat[] = [];
+    for (const item of bar.beats) {
+      if (typeof item !== 'object' || item === null) return null;
+      const beat = item as Record<string, unknown>;
+      if (typeof beat.slot !== 'number' || !Array.isArray(beat.notes)) return null;
+
+      const notes: GuideNote[] = [];
+      for (const found of beat.notes) {
+        if (typeof found !== 'object' || found === null) return null;
+        const note = found as Record<string, unknown>;
+        if (typeof note.string !== 'number' || typeof note.fret !== 'number') return null;
+        notes.push({
+          string: note.string,
+          fret: note.fret,
+          finger: typeof note.finger === 'string' ? note.finger : '',
+          melody: note.melody === true,
+          harmonic: note.harmonic === true,
+          vibrato: note.vibrato === true,
+        });
+      }
+      beats.push({ slot: beat.slot, notes });
+    }
+
+    bars.push({
+      step: typeof bar.step === 'number' ? bar.step : bars.length + 1,
+      section: typeof bar.section === 'string' ? bar.section : '',
+      mood: typeof bar.mood === 'string' ? bar.mood : '',
+      chord: typeof bar.chord === 'string' ? bar.chord : '',
+      cue: typeof bar.cue === 'string' ? bar.cue : '',
+      tip: typeof bar.tip === 'string' ? bar.tip : '',
+      slower: typeof bar.slower === 'number' ? bar.slower : null,
+      beats,
+    });
+  }
+
+  return {
+    tempo: typeof guide.tempo === 'number' ? guide.tempo : 0,
+    capo: typeof guide.capo === 'number' ? guide.capo : 0,
+    pulses: typeof guide.pulses === 'number' ? guide.pulses : undefined,
+    bars,
+  };
 }

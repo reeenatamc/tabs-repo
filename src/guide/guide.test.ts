@@ -12,6 +12,7 @@ import {
   guideHtml,
   handSvg,
   mapHtml,
+  parseGuide,
   rhythmHtml,
   sectionKind,
   speedsHtml,
@@ -115,6 +116,62 @@ describe('guide', () => {
     assert.match(html, /data-speed="0.6" aria-pressed="true">60<small>lento/);
     assert.match(html, /data-speed="1" aria-pressed="false">100<small>normal/);
     assert.equal(html.match(/data-speed/g)?.length, 5);
+  });
+
+  it('dibuja los pulsos que dice la guía, no cuatro siempre', () => {
+    // Un compás de 3/4 salía con una caja de sobra y uno de 6/8 salía mal del todo.
+    const tresPorCuatro = bar([{ slot: 0, notes: [note(6, 0)] }]);
+    const html = rhythmHtml(tresPorCuatro, 0, 3);
+    assert.equal(html.match(/class="beat-box( now)?"/g)?.length, 3);
+    assert.equal(html.match(/class="slot( now)?"/g)?.length, 12);
+  });
+
+  it('no se come las notas que caen más allá de los pulsos', () => {
+    // El bucle no llegaba y la nota no se dibujaba, sin que nada avisara.
+    const larga = bar([
+      { slot: 0, notes: [note(6, 0)] },
+      { slot: 19, notes: [note(1, 5, { melody: true })] },
+    ]);
+    const html = rhythmHtml(larga, 0, 4);
+    assert.equal(html.match(/class="beat-box( now)?"/g)?.length, 5, 'cinco cajas para llegar');
+    assert.equal(html.match(/class="dot melody"/g)?.length, 1, 'la nota del slot 19 se dibuja');
+  });
+
+  it('el panel usa los pulsos de la guía', () => {
+    const tresPulsos: Guide = {
+      tempo: 90,
+      capo: 0,
+      pulses: 3,
+      bars: [bar([{ slot: 0, notes: [note(6, 0)] }])],
+    };
+    assert.equal(guideHtml(tresPulsos, 0, 0).match(/class="beat-box( now)?"/g)?.length, 3);
+  });
+
+  it('una guía bien escrita se acepta y se rellena lo que falta', () => {
+    const parsed = parseGuide({
+      tempo: 100,
+      capo: 2,
+      bars: [{ beats: [{ slot: 0, notes: [{ string: 1, fret: 5 }] }] }],
+    });
+    assert.ok(parsed);
+    assert.equal(parsed.tempo, 100);
+    assert.equal(parsed.bars[0]?.step, 1, 'el paso se numera solo');
+    assert.equal(parsed.bars[0]?.tip, '', 'lo que falta queda vacío, no undefined');
+    assert.equal(parsed.bars[0]?.beats[0]?.notes[0]?.finger, '');
+    assert.equal(parsed.bars[0]?.beats[0]?.notes[0]?.melody, false);
+  });
+
+  it('una guía mal escrita se rechaza en vez de pintar undefined', () => {
+    // `import.meta.glob<Guide>` promete el tipo al compilador y no comprueba nada.
+    assert.equal(parseGuide(null), null);
+    assert.equal(parseGuide({ tempo: 100 }), null, 'sin bars');
+    assert.equal(parseGuide({ bars: [{}] }), null, 'un compás sin beats');
+    assert.equal(parseGuide({ bars: [{ beats: [{ notes: [] }] }] }), null, 'un pulso sin slot');
+    assert.equal(
+      parseGuide({ bars: [{ beats: [{ slot: 0, notes: [{ string: 1 }] }] }] }),
+      null,
+      'una nota sin traste',
+    );
   });
 
   it('sizes the map blocks by bars and marks the section the cursor is in', () => {
