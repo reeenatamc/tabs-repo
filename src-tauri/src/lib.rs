@@ -1,8 +1,8 @@
 //! kitara — capturador, repositorio e impresor de tablaturas.
 //!
-//! Hito M0: comandos mínimos para verificar que el puente IPC funciona y para
-//! que el arnés de diagnóstico deje sus resultados en disco. Escribir el informe
-//! permite comprobar la build empaquetada sin depender de mirar la ventana.
+//! Aquí viven el arranque de la aplicación, la resolución de dónde guardar las
+//! tablaturas y el arnés de autocomprobación. El arnés escribe su informe en disco para
+//! poder verificar la build empaquetada sin depender de mirar la ventana.
 
 pub mod practice;
 pub mod session;
@@ -10,47 +10,30 @@ pub mod storage;
 
 use std::path::PathBuf;
 
-use kitara_core::alphatex::to_alphatex;
-use kitara_core::Score;
-
-/// Prueba de ida y vuelta entre el webview y Rust.
-#[tauri::command]
-#[must_use]
-fn ping(message: &str) -> String {
-    format!("pong: {message}")
-}
-
-/// Crea una partitura vacía con el título y número de compases indicados.
-#[tauri::command]
-#[must_use]
-fn new_score(title: String, bar_count: u32) -> Score {
-    Score::new(title, bar_count)
-}
-
-/// Convierte una partitura a AlphaTex, que es lo que alphaTab sabe renderizar.
-// Tauri deserializa los argumentos por valor; no se puede recibir por referencia.
-#[tauri::command]
-#[must_use]
-#[allow(clippy::needless_pass_by_value)]
-fn render_alphatex(score: Score) -> String {
-    to_alphatex(&score)
-}
+use tauri::Manager;
 
 /// Averigua dónde guardar las tablaturas.
 ///
 /// El objetivo es escribir dentro del repositorio, para que las canciones queden
 /// versionadas en git. Se busca en este orden:
 ///
-/// 1. La variable `TABS_REPO_ROOT`, que permite fijarlo explícitamente.
+/// 1. La variable `KITARA_REPO_ROOT`, que permite fijarlo explícitamente.
 /// 2. Subiendo desde el ejecutable hasta encontrar una carpeta con `src-tauri`, que es
 ///    como se ve el repositorio cuando la app corre desde `target/release`.
-/// 3. Como último recurso, la carpeta de datos del usuario: es mejor guardar en un sitio
-///    poco elegante que perder una transcripción.
-fn resolve_repo_root() -> PathBuf {
-    if let Ok(explicit) = std::env::var("TABS_REPO_ROOT") {
+/// 3. Como último recurso, la carpeta de datos de la aplicación.
+///
+/// El tercer caso antes caía en la carpeta temporal del sistema, y eso era justo lo
+/// contrario de lo que pretendía: macOS la limpia cada tanto, así que el plan para no
+/// perder una transcripción era el que acababa borrándola, y encima sin avisar.
+///
+/// # Errors
+///
+/// Falla si no se puede averiguar ni crear la carpeta de datos de la aplicación.
+fn resolve_repo_root(app: &tauri::AppHandle) -> Result<PathBuf, tauri::Error> {
+    if let Ok(explicit) = std::env::var("KITARA_REPO_ROOT") {
         let path = PathBuf::from(explicit);
         if path.is_dir() {
-            return path;
+            return Ok(path);
         }
     }
 
@@ -58,20 +41,22 @@ fn resolve_repo_root() -> PathBuf {
         let mut current = exe.parent();
         while let Some(dir) = current {
             if dir.join("src-tauri").is_dir() {
-                return dir.to_path_buf();
+                return Ok(dir.to_path_buf());
             }
             current = dir.parent();
         }
     }
 
-    std::env::temp_dir().join("kitara")
+    let data = app.path().app_data_dir()?;
+    std::fs::create_dir_all(&data)?;
+    Ok(data)
 }
 
-/// Indica si el proceso se lanzó en modo autocomprobación (`TABS_SELFTEST=1`).
+/// Indica si el proceso se lanzó en modo autocomprobación (`KITARA_SELFTEST=1`).
 #[tauri::command]
 #[must_use]
 fn is_selftest() -> bool {
-    std::env::var("TABS_SELFTEST").is_ok_and(|value| value == "1")
+    std::env::var("KITARA_SELFTEST").is_ok_and(|value| value == "1")
 }
 
 /// Ruta donde el arnés deja su informe, junto al ejecutable en curso.
@@ -102,12 +87,14 @@ fn save_diagnostics(report: &str) -> Result<String, String> {
 // y no existe nada más útil que hacer que abortar con un mensaje claro.
 #[allow(clippy::expect_used)]
 pub fn run() {
-    let state = session::AppState::default();
-    state.set_root(resolve_repo_root());
-
     tauri::Builder::default()
-        .manage(state)
+        .manage(session::AppState::default())
         .setup(|app| {
+            // La raíz se resuelve aquí y no antes del builder porque la carpeta de datos
+            // de la aplicación solo la sabe Tauri una vez que hay contexto.
+            let root = resolve_repo_root(app.handle())?;
+            app.state::<session::AppState>().set_root(root);
+
             if cfg!(debug_assertions) {
                 app.handle().plugin(
                     tauri_plugin_log::Builder::default()
@@ -118,11 +105,8 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
-            ping,
             save_diagnostics,
             is_selftest,
-            new_score,
-            render_alphatex,
             session::session_new,
             session::session_view,
             session::session_apply,
@@ -154,29 +138,10 @@ pub fn run() {
 
 #[cfg(test)]
 mod tests {
-    use super::{diagnostics_path, new_score, ping, render_alphatex};
-
-    #[test]
-    fn ping_devuelve_el_mensaje_recibido() {
-        assert_eq!(ping("hola"), "pong: hola");
-    }
+    use super::diagnostics_path;
 
     #[test]
     fn la_ruta_del_informe_es_absoluta() {
         assert!(diagnostics_path().is_absolute());
-    }
-
-    #[test]
-    fn una_partitura_nueva_se_renderiza_a_alphatex() {
-        let score = new_score("Prueba".to_owned(), 4);
-        assert_eq!(score.bar_count(), 4);
-
-        let tex = render_alphatex(score);
-        assert!(tex.contains("\\title \"Prueba\""));
-        assert_eq!(
-            tex.matches('|').count(),
-            4,
-            "cuatro compases, cuatro barras"
-        );
     }
 }

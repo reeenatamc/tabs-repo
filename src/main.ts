@@ -1,7 +1,7 @@
 /**
  * Arranque de la aplicación: editor, reproductor de YouTube y guardado.
  *
- * Si el proceso se lanzó con `TABS_SELFTEST=1`, ejecuta una sesión de tecleo guionizada y
+ * Si el proceso se lanzó con `KITARA_SELFTEST=1`, ejecuta una sesión de tecleo guionizada y
  * deja el resultado en disco: es la forma de comprobar que la captura funciona en la build
  * empaquetada sin depender de que alguien mire la ventana.
  */
