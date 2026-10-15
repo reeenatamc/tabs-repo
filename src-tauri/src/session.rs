@@ -25,10 +25,19 @@ pub struct AppState {
 
 impl AppState {
     /// Fija la carpeta del repositorio donde se guardan las canciones.
+    ///
+    /// Si otro hilo entró en pánico con el candado tomado, se recupera igualmente: aquí se
+    /// sobrescribe el valor entero, así que no puede quedar a medias. Descartar el aviso en
+    /// silencio dejaba `root` sin fijar y todo guardado posterior fallaba con «no se sabe
+    /// dónde guardar», sin rastro del motivo.
     pub fn set_root(&self, root: std::path::PathBuf) {
-        if let Ok(mut guard) = self.root.lock() {
-            *guard = Some(root);
-        }
+        let mut guard = self
+            .root
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        *guard = Some(root);
+        // Sin esto, `root_path` seguiría rechazando el candado aunque el valor ya esté bien.
+        self.root.clear_poison();
     }
 
     fn root_path(&self) -> Result<std::path::PathBuf, SessionError> {
@@ -775,6 +784,26 @@ mod tests {
         assert!(
             !view.can_undo,
             "una operación fallida no entra en el historial"
+        );
+    }
+
+    #[test]
+    fn fijar_la_raiz_con_el_candado_envenenado_no_se_pierde_en_silencio() {
+        let state = std::sync::Arc::new(AppState::default());
+        let envenenador = std::sync::Arc::clone(&state);
+        let _ = std::thread::spawn(move || {
+            let _guard = envenenador.root.lock().unwrap();
+            panic!("pánico provocado a propósito para envenenar el candado");
+        })
+        .join();
+        assert!(state.root.is_poisoned(), "el candado debe estar envenenado");
+
+        state.set_root(std::path::PathBuf::from("/tmp/kitara"));
+
+        assert_eq!(
+            state.root_path().unwrap(),
+            std::path::PathBuf::from("/tmp/kitara"),
+            "la raíz queda fijada y los guardados posteriores saben dónde escribir"
         );
     }
 }
