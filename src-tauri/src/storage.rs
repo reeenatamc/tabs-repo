@@ -7,7 +7,7 @@
 //! El JSON va indentado a propósito. Ocupa algo más, pero un `git diff` de una tablatura
 //! se puede leer, y eso vale mucho más que los bytes ahorrados.
 
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 use kitara_core::model::Score;
 use serde::{Deserialize, Serialize};
@@ -37,6 +37,46 @@ pub enum StorageError {
     /// El título no da un nombre de archivo utilizable.
     #[error("el título no sirve como nombre de archivo")]
     EmptyName,
+    /// El nombre de canción pedido intenta salirse de su carpeta.
+    #[error("«{name}» no es un nombre de canción válido")]
+    InvalidName {
+        /// Nombre rechazado.
+        name: String,
+    },
+}
+
+/// Nombre de archivo ya comprobado, sin extensión.
+///
+/// Es el único camino para formar la ruta de una canción o de su progreso. `Path::join`
+/// no quita los `..` ni las barras, así que un nombre como `../../tmp/robado` salía de la
+/// carpeta prevista: al leer abría un JSON de cualquier sitio y al guardar escribía fuera.
+/// Los comandos están expuestos a todo el webview, que también ejecuta contenido de
+/// terceros, así que la comprobación vive en el tipo y no en cada llamada.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct Slug(String);
+
+impl Slug {
+    /// Acepta sólo un nombre que sea un único componente de ruta normal.
+    pub(crate) fn new(name: &str) -> Result<Self, StorageError> {
+        let mut components = Path::new(name).components();
+        let single = matches!(
+            (components.next(), components.next()),
+            (Some(Component::Normal(only)), None) if only == name
+        );
+        // La barra invertida sólo separa en Windows, pero un nombre con ella no debe
+        // pasar en ninguna plataforma: el mismo repositorio se abre en las dos.
+        if !single || name.contains(['\\', '\0']) {
+            return Err(StorageError::InvalidName {
+                name: name.to_owned(),
+            });
+        }
+        Ok(Self(name.to_owned()))
+    }
+
+    /// Ruta del archivo JSON de este nombre dentro de `dir`.
+    pub(crate) fn file_in(&self, dir: &Path) -> PathBuf {
+        dir.join(format!("{}.json", self.0))
+    }
 }
 
 /// Resumen de una canción guardada, para listarlas sin cargarlas enteras.
@@ -122,7 +162,7 @@ pub fn save(root: &Path, score: &mut Score) -> Result<String, StorageError> {
         return Err(StorageError::EmptyName);
     }
 
-    let path = songs_dir(root)?.join(format!("{slug}.json"));
+    let path = Slug::new(&slug)?.file_in(&songs_dir(root)?);
 
     // Un archivo que no está o que no se puede leer no es un error aquí: simplemente no
     // hay identificador que conservar y se guarda con el de la sesión.
@@ -149,7 +189,7 @@ pub fn save(root: &Path, score: &mut Score) -> Result<String, StorageError> {
 ///
 /// Falla si el archivo no existe o no contiene una partitura válida.
 pub fn load(root: &Path, slug: &str) -> Result<Score, StorageError> {
-    let path = songs_dir(root)?.join(format!("{slug}.json"));
+    let path = Slug::new(slug)?.file_in(&songs_dir(root)?);
     let json = std::fs::read_to_string(&path).map_err(|error| StorageError::Io {
         path: path.display().to_string(),
         reason: error.to_string(),
@@ -216,7 +256,7 @@ pub fn list(root: &Path) -> Result<Vec<SongEntry>, StorageError> {
 #[cfg(test)]
 #[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 mod tests {
-    use super::{list, load, save, slugify, StorageError};
+    use super::{list, load, save, slugify, Slug, StorageError};
     use kitara_core::model::Score;
 
     /// Carpeta temporal propia de cada prueba, para que no se pisen entre ellas.
@@ -373,6 +413,38 @@ mod tests {
         assert!(matches!(
             load(&root, "no-existe").unwrap_err(),
             StorageError::Io { .. }
+        ));
+    }
+
+    #[test]
+    fn un_nombre_que_se_sale_de_la_carpeta_no_se_acepta() {
+        for name in [
+            "../../../../tmp/robado",
+            "..",
+            ".",
+            "",
+            "a/b",
+            "/etc/passwd",
+            "a\\b",
+            "a\0b",
+        ] {
+            assert!(
+                matches!(Slug::new(name), Err(StorageError::InvalidName { .. })),
+                "«{name:?}» debería rechazarse"
+            );
+        }
+        assert!(Slug::new("cancion-bonita-2").is_ok());
+    }
+
+    #[test]
+    fn cargar_con_un_nombre_que_sale_de_la_carpeta_no_lee_fuera() {
+        let root = temp_root("carga-fuera");
+        let fuera = root.join("fuera.json");
+        std::fs::write(&fuera, "{}").unwrap();
+
+        assert!(matches!(
+            load(&root, "../fuera").unwrap_err(),
+            StorageError::InvalidName { .. }
         ));
     }
 }
