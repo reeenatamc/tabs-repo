@@ -9,7 +9,7 @@ use std::sync::Mutex;
 
 use kitara_core::session::Session;
 
-use crate::files::FileSongs;
+use crate::files::{FilePractice, FileSongs};
 
 /// Estado compartido de la aplicación.
 #[derive(Default)]
@@ -97,6 +97,15 @@ impl AppState {
     /// Falla si todavía no se sabe dónde está el repositorio.
     pub fn songs(&self) -> Result<FileSongs, CommandError> {
         Ok(FileSongs::new(self.root_path()?))
+    }
+
+    /// El almacén de progreso apuntando a la raíz configurada.
+    ///
+    /// # Errors
+    ///
+    /// Falla si todavía no se sabe dónde está el repositorio.
+    pub fn practice(&self) -> Result<FilePractice, CommandError> {
+        Ok(FilePractice::new(self.root_path()?))
     }
 
     /// Deja una sesión como la activa y devuelve su estado.
