@@ -1,0 +1,4005 @@
+{
+ "tempo": 110.0,
+ "capo": 0,
+ "bars": [
+  {
+   "step": 1,
+   "section": "Entrada",
+   "mood": "suave",
+   "chord": "Lam",
+   "cue": "",
+   "tip": "Una nota larga y luego la escalera de entrada: cuerda 3 traste 2, cuerda 2 al aire, traste 1 y traste 3.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "section": "Tema 1",
+   "mood": "suave",
+   "chord": "Lam",
+   "cue": "",
+   "tip": "La escalera cae en la cuerda 1 al aire junto con el bajo. Deja el índice quieto en la cuerda 2, traste 1.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "section": "Tema 1",
+   "mood": "suave",
+   "chord": "Lam",
+   "cue": "",
+   "tip": "La melodía sube al traste 3 de la cuerda 1 y lo repite. La última nota, traste 2, empuja hacia el compás siguiente.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 2,
+       "finger": "M",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "section": "Tema 1",
+   "mood": "suave",
+   "chord": "Fa",
+   "cue": "",
+   "tip": "Fa sin cejilla: el bajo es el anular en la cuerda 4, traste 3. El índice va solo, primero a la cuerda 1 y después a la 2.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 3,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 3,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "section": "Tema 1",
+   "mood": "suave",
+   "chord": "Fa",
+   "cue": "",
+   "tip": "Sigue el Fa sin cejilla. Al final la melodía baja rápido: cuerda 1 al aire, cuerda 2 traste 3 y traste 1.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 3,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 3,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 3,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 13,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "section": "Tema 1",
+   "mood": "suave",
+   "chord": "Rem",
+   "cue": "",
+   "tip": "Re menor. La nota de la cuerda 1 se queda sonando; las dos últimas son rápidas y llevan a Mi.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 1,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "A",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 15,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "section": "Tema 1",
+   "mood": "suave",
+   "chord": "Mi",
+   "cue": "",
+   "tip": "Mi mayor con el meñique en la cuerda 2, traste 3. La melodía baja por la cuerda 2: traste 3, aire, traste 1.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 6,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 2,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "section": "Tema 1",
+   "mood": "suave",
+   "chord": "Lam",
+   "cue": "",
+   "tip": "Descanso en La menor. Toca suave, casi sin atacar.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 6,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "section": "Tema 1",
+   "mood": "suave",
+   "chord": "Lam",
+   "cue": "",
+   "tip": "La segunda mitad es otra vez la escalera de entrada, para repetir el tema.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "section": "Tema 2",
+   "mood": "suave",
+   "chord": "Lam",
+   "cue": "",
+   "tip": "La escalera cae en la cuerda 1 al aire junto con el bajo. Deja el índice quieto en la cuerda 2, traste 1.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "section": "Tema 2",
+   "mood": "suave",
+   "chord": "Lam",
+   "cue": "",
+   "tip": "La melodía sube al traste 3 de la cuerda 1 y lo repite. La última nota, traste 2, empuja hacia el compás siguiente.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 2,
+       "finger": "M",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "section": "Tema 2",
+   "mood": "suave",
+   "chord": "Fa",
+   "cue": "",
+   "tip": "Fa sin cejilla: el bajo es el anular en la cuerda 4, traste 3. El índice va solo, primero a la cuerda 1 y después a la 2.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 3,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 3,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "section": "Tema 2",
+   "mood": "suave",
+   "chord": "Fa",
+   "cue": "",
+   "tip": "Sigue el Fa sin cejilla. Al final la melodía baja rápido: cuerda 1 al aire, cuerda 2 traste 3 y traste 1.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 3,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 3,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 3,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 13,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "section": "Tema 2",
+   "mood": "suave",
+   "chord": "Rem",
+   "cue": "",
+   "tip": "Re menor. La nota de la cuerda 1 se queda sonando; las dos últimas son rápidas y llevan a Mi.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 1,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "A",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 15,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "section": "Tema 2",
+   "mood": "suave",
+   "chord": "Mi",
+   "cue": "",
+   "tip": "Mi mayor con el meñique en la cuerda 2, traste 3. La melodía baja por la cuerda 2: traste 3, aire, traste 1.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 6,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 2,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "section": "Tema 2",
+   "mood": "suave",
+   "chord": "Lam",
+   "cue": "",
+   "tip": "Descanso en La menor. Toca suave, casi sin atacar.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 6,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "section": "Tema 2",
+   "mood": "suave",
+   "chord": "Lam",
+   "cue": "",
+   "tip": "Sube la mano al traste 12. El índice acostado toca la cuerda 1 y entre medio baja la cuerda 2: trastes 15, 13 y 12.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 12,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 15,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 12,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 13,
+       "finger": "M",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 12,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 12,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 12,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "section": "Vuelta 1",
+   "mood": "fuerte",
+   "chord": "Rem",
+   "cue": "",
+   "tip": "Vuelve abajo a Re menor. El pulgar marca el bajo y los dedos alternan la cuerda 3 con las dos de arriba.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 1,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 1,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 1,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "section": "Vuelta 1",
+   "mood": "fuerte",
+   "chord": "Sol",
+   "cue": "",
+   "tip": "El bajo son las cuerdas 4 y 3 al aire: mientras suenan, sube al traste 10. La mano no se mueve: índice en el 10, anular en el 12, meñique en el 13.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 10,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 13,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 12,
+       "finger": "A",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 10,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "section": "Vuelta 1",
+   "mood": "fuerte",
+   "chord": "Do",
+   "cue": "",
+   "tip": "Do sin bajar: índice en la cuerda 2 traste 8, anular en la cuerda 4 traste 10. Las cuerdas 3 y 1 suenan al aire y los dedos no se levantan.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 8,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 4,
+       "fret": 10,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 10,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 10,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 10,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 8,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "section": "Vuelta 1",
+   "mood": "fuerte",
+   "chord": "Fa",
+   "cue": "",
+   "tip": "El bajo de Fa está ahí mismo: índice en la cuerda 5, traste 8. La cuerda 3 al aire del final te da tiempo de bajar a Si7.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 8,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 12,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 8,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 10,
+       "finger": "A",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 8,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 8,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "section": "Vuelta 1",
+   "mood": "fuerte",
+   "chord": "Si7",
+   "cue": "",
+   "tip": "Si7 abajo: medio en la cuerda 5, índice en la 4, anular en la 3. Es un compás de respiro, sin melodía.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "section": "Vuelta 1",
+   "mood": "fuerte",
+   "chord": "Mi",
+   "cue": "",
+   "tip": "Mi mayor. La melodía baja (cuerda 1 al aire, cuerda 2 trastes 3, 1 y aire) con la cuerda 3 traste 1 entre medio.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 6,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "M",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "section": "Vuelta 1",
+   "mood": "fuerte",
+   "chord": "Lam",
+   "cue": "",
+   "tip": "La frase cae a La menor. Deja sonar la primera nota.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "section": "Vuelta 1",
+   "mood": "fuerte",
+   "chord": "Lam",
+   "cue": "",
+   "tip": "Otra vez arriba, al traste 12, para repetir la vuelta.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 12,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 15,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 12,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 13,
+       "finger": "M",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 12,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 12,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 12,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "section": "Vuelta 2",
+   "mood": "fuerte",
+   "chord": "Rem",
+   "cue": "",
+   "tip": "Dos bajos al aire te dan tiempo de poner la mano en el traste 5. Índice en el 5, anular en el 7, meñique en el 8.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 7,
+       "finger": "A",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 8,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 7,
+       "finger": "A",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 5,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "section": "Vuelta 2",
+   "mood": "fuerte",
+   "chord": "Sol",
+   "cue": "",
+   "tip": "Igual que antes, con la cuerda 1 del traste 10 sonando dos veces más. La mano sigue quieta en el traste 10.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 10,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 13,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 10,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 12,
+       "finger": "A",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 10,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 10,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "section": "Vuelta 2",
+   "mood": "fuerte",
+   "chord": "Do",
+   "cue": "",
+   "tip": "Do sin bajar: índice en la cuerda 2 traste 8, anular en la cuerda 4 traste 10. Las cuerdas 3 y 1 suenan al aire y los dedos no se levantan.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 8,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 4,
+       "fret": 10,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 10,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 10,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 10,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 8,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "section": "Vuelta 2",
+   "mood": "fuerte",
+   "chord": "Fa",
+   "cue": "",
+   "tip": "El bajo de Fa está ahí mismo: índice en la cuerda 5, traste 8. La cuerda 3 al aire del final te da tiempo de bajar a Si7.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 8,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 12,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 8,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 10,
+       "finger": "A",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 8,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 8,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "section": "Vuelta 2",
+   "mood": "fuerte",
+   "chord": "Si7",
+   "cue": "",
+   "tip": "Si7 abajo: medio en la cuerda 5, índice en la 4, anular en la 3. Es un compás de respiro, sin melodía.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "section": "Vuelta 2",
+   "mood": "fuerte",
+   "chord": "Mi",
+   "cue": "",
+   "tip": "Mi mayor. La melodía baja (cuerda 1 al aire, cuerda 2 trastes 3, 1 y aire) con la cuerda 3 traste 1 entre medio.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 6,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "M",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "section": "Final",
+   "mood": "suave",
+   "chord": "Lam",
+   "cue": "",
+   "tip": "La menor tranquilo para cerrar la vuelta.",
+   "slower": null,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "section": "Final",
+   "mood": "suave",
+   "chord": "Lam",
+   "cue": "",
+   "tip": "La escalera del principio, esta vez hasta el traste 3 de la cuerda 1.",
+   "slower": 100.0,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "A",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 6,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 8,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 1,
+       "finger": "I",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 10,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 12,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "finger": "",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    },
+    {
+     "slot": 14,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "section": "Final",
+   "mood": "suave",
+   "chord": "La",
+   "cue": "",
+   "tip": "Acorde final de La mayor con tres dedos: índice y medio en el traste 2 de las cuerdas 3 y 2, meñique en la cuerda 1 traste 5.",
+   "slower": 84.0,
+   "beats": [
+    {
+     "slot": 0,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 5,
+       "finger": "Ñ",
+       "melody": true,
+       "harmonic": false,
+       "vibrato": true
+      },
+      {
+       "string": 2,
+       "fret": 2,
+       "finger": "M",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 3,
+       "fret": 2,
+       "finger": "I",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      },
+      {
+       "string": 5,
+       "fret": 0,
+       "finger": "",
+       "melody": false,
+       "harmonic": false,
+       "vibrato": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
