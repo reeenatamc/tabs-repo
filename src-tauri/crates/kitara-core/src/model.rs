@@ -50,6 +50,8 @@ pub struct NoteId(pub u64);
 /// Dirección de un pulso: dónde vive dentro de la jerarquía.
 ///
 /// Es lo que usan la interfaz de usuario y la capa de IA para señalar un sitio concreto.
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
+#[cfg_attr(feature = "typescript", ts(export))]
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct BeatAddr {
     /// Índice de pista.
