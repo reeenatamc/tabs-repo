@@ -73,15 +73,36 @@ fn practice_dir(root: &Path) -> Result<PathBuf, StorageError> {
 /// Una canción sin archivo de progreso no es un error: es una canción que todavía no se ha
 /// ensayado, y eso se representa con el progreso vacío.
 ///
+/// En cambio un archivo que existe pero no se puede leer o no es JSON válido **sí** es un
+/// error. Antes se devolvía el progreso vacío también en ese caso, y como la interfaz
+/// guarda en cuanto se cambia cualquier cosa, el vacío acababa escrito encima: los tempos
+/// medidos y los compases marcados se perdían para siempre. Y sin red, porque `practice/`
+/// no está en git.
+///
 /// # Errors
 ///
-/// Falla si no se puede crear la carpeta de progreso.
+/// Falla si no se puede crear la carpeta de progreso, si el archivo no se puede leer o si
+/// no contiene un progreso válido.
 pub fn load(root: &Path, slug: &str) -> Result<Practice, StorageError> {
     let path = Slug::new(slug)?.file_in(&practice_dir(root)?);
-    let Ok(json) = std::fs::read_to_string(&path) else {
-        return Ok(Practice::default());
+
+    let json = match std::fs::read_to_string(&path) {
+        Ok(json) => json,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            return Ok(Practice::default());
+        }
+        Err(error) => {
+            return Err(StorageError::Io {
+                path: path.display().to_string(),
+                reason: error.to_string(),
+            });
+        }
     };
-    Ok(serde_json::from_str(&json).unwrap_or_default())
+
+    serde_json::from_str(&json).map_err(|error| StorageError::Malformed {
+        path: path.display().to_string(),
+        reason: error.to_string(),
+    })
 }
 
 /// Guarda el progreso de una canción.
@@ -95,10 +116,7 @@ pub fn save(root: &Path, slug: &str, practice: &Practice) -> Result<(), StorageE
         path: path.display().to_string(),
         reason: error.to_string(),
     })?;
-    std::fs::write(&path, json).map_err(|error| StorageError::Io {
-        path: path.display().to_string(),
-        reason: error.to_string(),
-    })
+    crate::storage::write_atomic(&path, &json)
 }
 
 /// Progreso de una canción, con la canción a la que pertenece.
@@ -217,6 +235,36 @@ mod tests {
         let all = load_all(&root).unwrap();
         let slugs: Vec<&str> = all.iter().map(|entry| entry.slug.as_str()).collect();
         assert_eq!(slugs, vec!["blackbird", "little-wing"], "la rota se salta");
+    }
+
+    #[test]
+    fn un_progreso_ilegible_no_se_convierte_en_vacio() {
+        // Devolver el vacío hacía que el siguiente guardado lo escribiera encima, y los
+        // tempos medidos y los compases marcados se perdían sin que nada avisara.
+        let root = temp_root("ilegible");
+        save(&root, "blackbird", &Practice::default()).unwrap();
+        std::fs::write(root.join("practice").join("blackbird.json"), "{ roto").unwrap();
+
+        assert!(matches!(
+            load(&root, "blackbird"),
+            Err(StorageError::Malformed { .. })
+        ));
+    }
+
+    #[test]
+    fn el_guardado_no_deja_temporales_tirados() {
+        let root = temp_root("sin-temporales");
+        let mut practice = Practice::default();
+        practice.toggle_bar(4);
+        save(&root, "blackbird", &practice).unwrap();
+
+        let sobrantes: Vec<_> = std::fs::read_dir(root.join("practice"))
+            .unwrap()
+            .flatten()
+            .map(|entry| entry.file_name().to_string_lossy().into_owned())
+            .filter(|name| !name.ends_with(".json"))
+            .collect();
+        assert!(sobrantes.is_empty(), "sobran archivos: {sobrantes:?}");
     }
 
     #[test]
