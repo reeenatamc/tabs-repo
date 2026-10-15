@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.1",
   "type": "module",
-  "description": "generator, repo, printer for my guitar tabs",
+  "description": "Desktop app for working guitar tabs out by ear: capture, repertoire, practice and printing",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
