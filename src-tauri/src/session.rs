@@ -55,6 +55,30 @@ struct Session {
     history: EditHistory,
     /// Versión adornada propuesta, todavía sin aceptar.
     pending: Option<Score>,
+    /// Si hay cambios que no se han guardado todavía.
+    dirty: bool,
+}
+
+impl Session {
+    /// Abre una partitura como sesión nueva: sin historial, sin propuesta y sin cambios.
+    fn opened(score: Score) -> Self {
+        Self {
+            score,
+            history: EditHistory::new(),
+            pending: None,
+            dirty: false,
+        }
+    }
+
+    /// Marca que la partitura cambió.
+    ///
+    /// Además tira la propuesta de arreglo que hubiera pendiente: se calculó sobre la
+    /// versión de antes de esta edición, así que aceptarla ahora pisaría lo que se acaba
+    /// de escribir sin que nadie se entere.
+    fn touched(&mut self) {
+        self.dirty = true;
+        self.pending = None;
+    }
 }
 
 /// Lo que necesita el frontend para pintarse tras cada cambio.
@@ -70,6 +94,12 @@ pub struct SessionView {
     pub can_undo: bool,
     /// Si hay algo que rehacer.
     pub can_redo: bool,
+    /// Si hay cambios sin guardar.
+    ///
+    /// Sin este dato la interfaz no puede avisar antes de abrir otra canción, y una
+    /// transcripción a medias se perdía en silencio: `can_undo` dice que hubo ediciones,
+    /// no si están en disco.
+    pub is_dirty: bool,
 }
 
 /// Fallos de la sesión, ya en forma de texto para mostrar en la interfaz.
@@ -115,6 +145,7 @@ impl Session {
             bar_count: self.score.bar_count(),
             can_undo: self.history.can_undo(),
             can_redo: self.history.can_redo(),
+            is_dirty: self.dirty,
         }
     }
 }
@@ -134,11 +165,7 @@ pub fn session_new(
     let mut score = Score::new(title, bar_count.max(1));
     score.meta.tempo_bpm = tempo_bpm;
 
-    let session = Session {
-        score,
-        history: EditHistory::new(),
-        pending: None,
-    };
+    let session = Session::opened(score);
     let view = session.view();
 
     let mut guard = state
@@ -172,6 +199,7 @@ pub fn session_apply(
 ) -> Result<SessionView, SessionError> {
     state.with_session(|session| {
         session.history.apply(&mut session.score, &command)?;
+        session.touched();
         Ok(session.view())
     })
 }
@@ -190,6 +218,7 @@ pub fn session_apply_batch(
         session
             .history
             .apply(&mut session.score, &EditCommand::Batch { commands })?;
+        session.touched();
         Ok(session.view())
     })
 }
@@ -203,6 +232,7 @@ pub fn session_apply_batch(
 pub fn session_undo(state: tauri::State<'_, AppState>) -> Result<SessionView, SessionError> {
     state.with_session(|session| {
         session.history.undo(&mut session.score)?;
+        session.touched();
         Ok(session.view())
     })
 }
@@ -216,6 +246,7 @@ pub fn session_undo(state: tauri::State<'_, AppState>) -> Result<SessionView, Se
 pub fn session_redo(state: tauri::State<'_, AppState>) -> Result<SessionView, SessionError> {
     state.with_session(|session| {
         session.history.redo(&mut session.score)?;
+        session.touched();
         Ok(session.view())
     })
 }
@@ -260,9 +291,10 @@ pub fn session_bar_notes(
                     .collect(),
             });
         }
-        // ¿Está el compás lleno? Se suma con aritmética racional exacta: con puntillos y
-        // tresillos, comparar en coma flotante daría respuestas erráticas justo en el
-        // borde, que es donde importa.
+        // ¿Está el compás lleno? Se suma y se compara con aritmética racional exacta: con
+        // puntillos y tresillos, pasar por coma flotante daría respuestas erráticas justo
+        // en el borde, que es donde importa. `as_f64` sólo sirve para el porcentaje que se
+        // pinta, nunca para decidir, como advierte su propia documentación.
         let capacity = kitara_core::model::Fraction::new(
             u64::from(signature.numerator),
             u64::from(signature.denominator),
@@ -286,7 +318,7 @@ pub fn session_bar_notes(
             beats: summary,
             numerator: signature.numerator,
             denominator: signature.denominator,
-            is_full: filled_ratio >= 1.0,
+            is_full: filled >= capacity,
             filled: filled_ratio,
         })
     })
@@ -301,8 +333,10 @@ pub fn session_bar_notes(
 pub fn session_save(state: tauri::State<'_, AppState>) -> Result<String, SessionError> {
     let root = state.root_path()?;
     state.with_session(|session| {
-        crate::storage::save(&root, &mut session.score)
-            .map_err(|error| SessionError::Edit(error.to_string()))
+        let slug = crate::storage::save(&root, &mut session.score)
+            .map_err(|error| SessionError::Edit(error.to_string()))?;
+        session.dirty = false;
+        Ok(slug)
     })
 }
 
@@ -320,11 +354,7 @@ pub fn session_open(
     let score = crate::storage::load(&root, &slug)
         .map_err(|error| SessionError::Edit(error.to_string()))?;
 
-    let session = Session {
-        score,
-        history: EditHistory::new(),
-        pending: None,
-    };
+    let session = Session::opened(score);
     let view = session.view();
 
     let mut guard = state
@@ -375,6 +405,7 @@ pub fn session_set_meta(
         if let Some(tempo) = tempo_bpm {
             session.score.meta.tempo_bpm = tempo;
         }
+        session.touched();
         Ok(session.view())
     })
 }
@@ -391,6 +422,7 @@ pub fn session_set_tags(
 ) -> Result<SessionView, SessionError> {
     state.with_session(|session| {
         session.score.meta.tags = kitara_core::model::normalize_tags(tags);
+        session.touched();
         Ok(session.view())
     })
 }
@@ -507,6 +539,7 @@ pub fn session_set_instrument(
         if let Some(track) = session.score.tracks.first_mut() {
             track.midi_program = program;
         }
+        session.touched();
         Ok(session.view())
     })
 }
@@ -603,7 +636,11 @@ pub fn session_preview_harder(
 
 /// Acepta la propuesta y la deja como versión actual.
 ///
-/// El cambio entra en el historial, así que se puede deshacer como cualquier otra edición.
+/// **No se puede deshacer.** Adornar reescribe la partitura entera y `EditCommand` no tiene
+/// una operación que sustituya la partitura, así que el cambio no cabe en el historial y
+/// éste se reinicia. El doc de antes prometía lo contrario. Para que sea reversible hace
+/// falta una variante nueva en `kitara_core::edit`; mientras no exista, conviene guardar
+/// antes de aceptar.
 ///
 /// # Errors
 ///
@@ -621,6 +658,7 @@ pub fn session_accept_harder(
         // Adornar reescribe la partitura entera, así que el historial de operaciones
         // sueltas deja de tener sentido: se empieza de cero desde esta versión.
         session.history = EditHistory::new();
+        session.dirty = true;
         Ok(session.view())
     })
 }
@@ -703,16 +741,12 @@ pub struct NoteSummary {
 #[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 mod tests {
     use super::{AppState, Session, SessionError};
-    use kitara_core::edit::{EditCommand, EditHistory};
+    use kitara_core::edit::EditCommand;
     use kitara_core::model::{BeatAddr, Score};
 
     fn state_with_score() -> AppState {
         let state = AppState::default();
-        *state.session.lock().unwrap() = Some(Session {
-            score: Score::new("Prueba", 4),
-            history: EditHistory::new(),
-            pending: None,
-        });
+        *state.session.lock().unwrap() = Some(Session::opened(Score::new("Prueba", 4)));
         state
     }
 
@@ -724,6 +758,65 @@ mod tests {
             voice: 0,
             beat,
         }
+    }
+
+    #[test]
+    fn editar_deja_la_sesion_con_cambios_sin_guardar() {
+        // Sin esta marca, abrir otra canción se llevaba por delante lo transcrito y no
+        // había forma de preguntar, porque nadie sabía que hubiera algo que perder.
+        let state = state_with_score();
+        assert!(!state.with_session(|s| Ok(s.view())).unwrap().is_dirty);
+
+        state
+            .with_session(|session| {
+                session.history.apply(
+                    &mut session.score,
+                    &EditCommand::SetNote {
+                        addr: addr(0),
+                        string: 3,
+                        fret: 5,
+                    },
+                )?;
+                session.touched();
+                Ok(())
+            })
+            .unwrap();
+
+        assert!(state.with_session(|s| Ok(s.view())).unwrap().is_dirty);
+    }
+
+    #[test]
+    fn una_edicion_tira_la_propuesta_de_arreglo_pendiente() {
+        // La propuesta se calculó sobre la versión de antes; aceptarla después de editar
+        // pisaba en silencio lo que se hubiera escrito en medio.
+        let state = state_with_score();
+
+        state
+            .with_session(|session| {
+                session.pending = Some(session.score.clone());
+                Ok(())
+            })
+            .unwrap();
+
+        state
+            .with_session(|session| {
+                session.history.apply(
+                    &mut session.score,
+                    &EditCommand::SetNote {
+                        addr: addr(0),
+                        string: 3,
+                        fret: 5,
+                    },
+                )?;
+                session.touched();
+                Ok(())
+            })
+            .unwrap();
+
+        assert!(
+            !state.with_session(|s| Ok(s.pending.is_some())).unwrap(),
+            "la propuesta caducó al editar"
+        );
     }
 
     #[test]
