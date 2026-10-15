@@ -1123,3 +1123,79 @@ mod tests {
         assert_eq!(found[0].1.notes[0].fret, 3);
     }
 }
+
+/// Propiedades de la aritmética de compases.
+///
+/// Las pruebas por ejemplo cubren los casos que a uno se le ocurren, y los fallos de ritmo
+/// están justo en los que no: tresillos dentro de puntillos, divisores que no se simplifican
+/// redondo, sumas que caen exactamente en el borde del compás. Aquí se comprueban las leyes
+/// que tienen que cumplirse para cualquier figura, y proptest busca el contraejemplo.
+#[cfg(test)]
+#[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
+mod propiedades {
+    use super::Fraction;
+    use proptest::prelude::*;
+
+    /// Fracciones con numerador y denominador manejables, para que sumar no desborde.
+    fn fraccion() -> impl Strategy<Value = Fraction> {
+        (0u64..1_000, 1u64..1_000).prop_map(|(num, den)| Fraction::new(num, den))
+    }
+
+    proptest! {
+        #[test]
+        fn simplificar_no_cambia_el_valor(num in 0u64..100_000, den in 1u64..100_000) {
+            let f = Fraction::new(num, den);
+            // En cruz, que es como se compara sin perder exactitud.
+            prop_assert_eq!(
+                u128::from(f.numerator) * u128::from(den),
+                u128::from(num) * u128::from(f.denominator)
+            );
+        }
+
+        #[test]
+        fn la_figura_repetida_tantas_veces_como_su_divisor_llena_la_redonda(divisor in 1u64..=64) {
+            // Es la ley que hace falta para saber si un compás está completo: tres
+            // tresillos tienen que dar exactamente uno, no 0,99999.
+            let figura = Fraction::new(1, divisor);
+            let total = (0..divisor).fold(Fraction::zero(), |acc, _| acc + figura);
+            prop_assert_eq!(total, Fraction::new(1, 1));
+        }
+
+        #[test]
+        fn sumar_da_igual_en_cualquier_orden(a in fraccion(), b in fraccion()) {
+            prop_assert_eq!(a + b, b + a);
+        }
+
+        #[test]
+        fn sumar_tres_da_igual_como_se_agrupen(a in fraccion(), b in fraccion(), c in fraccion()) {
+            prop_assert_eq!((a + b) + c, a + (b + c));
+        }
+
+        #[test]
+        fn anadir_algo_positivo_siempre_sube(a in fraccion(), b in fraccion()) {
+            prop_assume!(b > Fraction::zero());
+            prop_assert!(a + b > a);
+        }
+
+        #[test]
+        fn anadir_cero_no_mueve_nada(a in fraccion()) {
+            prop_assert_eq!(a + Fraction::zero(), a);
+        }
+
+        #[test]
+        fn el_orden_decide_siempre_y_una_sola_cosa(a in fraccion(), b in fraccion()) {
+            // Sin esto, `is_full` podría decir que un compás no está lleno y tampoco
+            // incompleto, que es lo que pasaba comparando en coma flotante.
+            let menor = a < b;
+            let igual = a == b;
+            let mayor = a > b;
+            prop_assert_eq!(u8::from(menor) + u8::from(igual) + u8::from(mayor), 1);
+        }
+
+        #[test]
+        fn la_mitad_sumada_dos_veces_devuelve_el_entero(a in fraccion()) {
+            // Es la cuenta del puntillo: cada uno añade la mitad de lo acumulado.
+            prop_assert_eq!(a.half() + a.half(), a);
+        }
+    }
+}
