@@ -13,6 +13,7 @@ pub mod difficulty;
 pub mod edit;
 pub mod model;
 pub mod pitch;
+pub mod ports;
 pub mod transform;
 
 pub use model::{Score, SCHEMA_VERSION};

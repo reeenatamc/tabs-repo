@@ -4,6 +4,7 @@
 //! tablaturas y el arnés de autocomprobación. El arnés escribe su informe en disco para
 //! poder verificar la build empaquetada sin depender de mirar la ventana.
 
+pub mod files;
 pub mod practice;
 pub mod session;
 pub mod storage;

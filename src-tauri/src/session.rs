@@ -13,6 +13,9 @@ use std::sync::Mutex;
 use kitara_core::alphatex::to_alphatex;
 use kitara_core::edit::{EditCommand, EditError, EditHistory};
 use kitara_core::model::{BeatAddr, Fraction, Score};
+use kitara_core::ports::{SongEntry, SongStore};
+
+use crate::files::FileSongs;
 use serde::{Deserialize, Serialize};
 
 /// Estado compartido de la aplicación.
@@ -159,9 +162,13 @@ impl Session {
     /// # Errors
     ///
     /// Falla si el título no da un nombre válido o si no se puede escribir.
-    fn save_to(&mut self, root: &std::path::Path) -> Result<String, SessionError> {
-        let slug = crate::storage::save(root, &mut self.score)
+    fn save_in(&mut self, songs: &dyn SongStore) -> Result<String, SessionError> {
+        let slug = songs
+            .save(&mut self.score)
             .map_err(|error| SessionError::Edit(error.to_string()))?;
+        // Sólo cuando el guardado ha ido bien. Si falla, la interfaz tiene que seguir
+        // avisando de que hay cambios sin guardar, que es lo único que impide cerrar y
+        // perder la transcripción.
         self.dirty = false;
         Ok(slug)
     }
@@ -336,6 +343,15 @@ impl From<EditError> for SessionError {
 }
 
 impl AppState {
+    /// El almacén de canciones apuntando a la raíz configurada.
+    ///
+    /// # Errors
+    ///
+    /// Falla si todavía no se sabe dónde está el repositorio.
+    fn songs(&self) -> Result<FileSongs, SessionError> {
+        Ok(FileSongs::new(self.root_path()?))
+    }
+
     /// Deja una sesión como la activa y devuelve su estado.
     ///
     /// Crear una canción y abrir una guardada hacían el mismo baile con el candado, cada
@@ -487,8 +503,8 @@ pub fn session_bar_notes(
 /// Falla si no hay sesión, si el título no da un nombre válido o si no se puede escribir.
 #[tauri::command]
 pub fn session_save(state: tauri::State<'_, AppState>) -> Result<String, SessionError> {
-    let root = state.root_path()?;
-    state.with_session(|session| session.save_to(&root))
+    let songs = state.songs()?;
+    state.with_session(|session| session.save_in(&songs))
 }
 
 /// Abre una canción guardada y la deja como sesión activa.
@@ -501,8 +517,9 @@ pub fn session_open(
     state: tauri::State<'_, AppState>,
     slug: String,
 ) -> Result<SessionView, SessionError> {
-    let root = state.root_path()?;
-    let score = crate::storage::load(&root, &slug)
+    let score = state
+        .songs()?
+        .load(&slug)
         .map_err(|error| SessionError::Edit(error.to_string()))?;
     state.replace_session(Session::opened(score))
 }
@@ -513,11 +530,11 @@ pub fn session_open(
 ///
 /// Falla si no se puede leer la carpeta de canciones.
 #[tauri::command]
-pub fn session_list(
-    state: tauri::State<'_, AppState>,
-) -> Result<Vec<crate::storage::SongEntry>, SessionError> {
-    let root = state.root_path()?;
-    crate::storage::list(&root).map_err(|error| SessionError::Edit(error.to_string()))
+pub fn session_list(state: tauri::State<'_, AppState>) -> Result<Vec<SongEntry>, SessionError> {
+    state
+        .songs()?
+        .list()
+        .map_err(|error| SessionError::Edit(error.to_string()))
 }
 
 /// Cambia los datos de cabecera de la canción abierta.
@@ -870,6 +887,7 @@ mod tests {
     use super::{AppState, Session, SessionError};
     use kitara_core::edit::EditCommand;
     use kitara_core::model::{Beat, BeatAddr, BeatId, Duration, Score, Tuplet};
+    use kitara_core::ports::{SongEntry, SongStore, StoreError};
 
     fn state_with_score() -> AppState {
         let state = AppState::default();
@@ -1053,6 +1071,150 @@ mod tests {
             .with_session(|session| Ok(session.bar_view(0)))
             .unwrap();
         assert!(!compas.is_full, "falta un tresillo");
+    }
+
+    /// Almacén de mentira, para probar los caminos que el disco no deja provocar.
+    ///
+    /// Al disco no se le puede pedir que se llene, ni que falle a la tercera escritura. Sin
+    /// algo así, lo que pasa cuando guardar falla no se puede comprobar, y es justo donde
+    /// se pierde el trabajo.
+    struct AlmacenFalso {
+        guardadas: std::sync::Mutex<Vec<Score>>,
+        fallo: Option<StoreError>,
+    }
+
+    impl AlmacenFalso {
+        fn que_funciona() -> Self {
+            Self {
+                guardadas: std::sync::Mutex::new(Vec::new()),
+                fallo: None,
+            }
+        }
+
+        fn que_falla(fallo: StoreError) -> Self {
+            Self {
+                guardadas: std::sync::Mutex::new(Vec::new()),
+                fallo: Some(fallo),
+            }
+        }
+
+        fn cuantas_guardo(&self) -> usize {
+            self.guardadas.lock().unwrap().len()
+        }
+    }
+
+    impl SongStore for AlmacenFalso {
+        fn load(&self, song: &str) -> Result<Score, StoreError> {
+            if let Some(fallo) = &self.fallo {
+                return Err(fallo.clone());
+            }
+            Ok(Score::new(song, 1))
+        }
+
+        fn save(&self, score: &mut Score) -> Result<String, StoreError> {
+            if let Some(fallo) = &self.fallo {
+                return Err(fallo.clone());
+            }
+            self.guardadas.lock().unwrap().push(score.clone());
+            Ok("guardada".to_owned())
+        }
+
+        fn list(&self) -> Result<Vec<SongEntry>, StoreError> {
+            if let Some(fallo) = &self.fallo {
+                return Err(fallo.clone());
+            }
+            Ok(Vec::new())
+        }
+    }
+
+    #[test]
+    fn si_guardar_falla_la_sesion_sigue_avisando_de_cambios_sin_guardar() {
+        // El caso que no se podía escribir antes de tener el puerto, y el que importa: si
+        // la marca se limpiara igual, la interfaz dejaría cerrar y la transcripción se iría
+        // creyendo que estaba en disco.
+        let state = state_with_score();
+
+        state
+            .with_session(|session| {
+                session.apply(&EditCommand::SetNote {
+                    addr: addr(0),
+                    string: 3,
+                    fret: 5,
+                })
+            })
+            .unwrap();
+
+        let disco_lleno = AlmacenFalso::que_falla(StoreError::Failed {
+            song: "Prueba".to_owned(),
+            reason: "no queda sitio en el disco".to_owned(),
+        });
+
+        let error = state
+            .with_session(|session| session.save_in(&disco_lleno))
+            .unwrap_err();
+
+        assert!(matches!(error, SessionError::Edit(_)));
+        assert!(
+            state
+                .with_session(|session| Ok(session.view()))
+                .unwrap()
+                .is_dirty,
+            "si el guardado falló, los cambios siguen sin guardar"
+        );
+    }
+
+    #[test]
+    fn guardar_bien_limpia_la_marca_y_escribe_una_vez() {
+        let state = state_with_score();
+        let almacen = AlmacenFalso::que_funciona();
+
+        state
+            .with_session(|session| {
+                session.apply(&EditCommand::SetNote {
+                    addr: addr(0),
+                    string: 3,
+                    fret: 5,
+                })
+            })
+            .unwrap();
+        assert!(state.with_session(|s| Ok(s.view())).unwrap().is_dirty);
+
+        let slug = state
+            .with_session(|session| session.save_in(&almacen))
+            .unwrap();
+
+        assert_eq!(slug, "guardada");
+        assert_eq!(almacen.cuantas_guardo(), 1, "se escribe una sola vez");
+        assert!(
+            !state.with_session(|s| Ok(s.view())).unwrap().is_dirty,
+            "tras guardar no quedan cambios pendientes"
+        );
+    }
+
+    #[test]
+    fn una_cancion_corrupta_no_se_confunde_con_una_que_no_existe() {
+        // Darlas por iguales es lo que hacía desaparecer el progreso: se daba por vacío lo
+        // que estaba escrito pero ilegible, y se guardaba encima.
+        let corrupta = AlmacenFalso::que_falla(StoreError::Damaged {
+            song: "blackbird".to_owned(),
+            reason: "falta una llave".to_owned(),
+        });
+        let ausente = AlmacenFalso::que_falla(StoreError::Missing {
+            song: "blackbird".to_owned(),
+        });
+
+        assert!(matches!(
+            corrupta.load("blackbird"),
+            Err(StoreError::Damaged { .. })
+        ));
+        assert!(matches!(
+            ausente.load("blackbird"),
+            Err(StoreError::Missing { .. })
+        ));
+        assert_ne!(
+            corrupta.load("blackbird").unwrap_err(),
+            ausente.load("blackbird").unwrap_err()
+        );
     }
 
     #[test]
