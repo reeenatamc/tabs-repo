@@ -4,9 +4,10 @@
 //! tablaturas y el arnés de autocomprobación. El arnés escribe su informe en disco para
 //! poder verificar la build empaquetada sin depender de mirar la ventana.
 
+pub mod commands;
 pub mod files;
 pub mod practice;
-pub mod session;
+pub mod state;
 pub mod storage;
 
 use std::path::PathBuf;
@@ -89,12 +90,12 @@ fn save_diagnostics(report: &str) -> Result<String, String> {
 #[allow(clippy::expect_used)]
 pub fn run() {
     tauri::Builder::default()
-        .manage(session::AppState::default())
+        .manage(state::AppState::default())
         .setup(|app| {
             // La raíz se resuelve aquí y no antes del builder porque la carpeta de datos
             // de la aplicación solo la sabe Tauri una vez que hay contexto.
             let root = resolve_repo_root(app.handle())?;
-            app.state::<session::AppState>().set_root(root);
+            app.state::<state::AppState>().set_root(root);
 
             if cfg!(debug_assertions) {
                 app.handle().plugin(
@@ -108,30 +109,30 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             save_diagnostics,
             is_selftest,
-            session::session_new,
-            session::session_view,
-            session::session_apply,
-            session::session_apply_batch,
-            session::session_undo,
-            session::session_redo,
-            session::session_bar_notes,
-            session::session_save,
-            session::session_open,
-            session::session_list,
-            session::session_set_meta,
-            session::session_preview_harder,
-            session::session_accept_harder,
-            session::session_discard_harder,
-            session::session_difficulty,
-            session::session_set_instrument,
-            session::session_set_tags,
-            session::session_slug,
-            session::practice_get,
-            session::practice_set,
-            session::practice_toggle_bar,
-            session::practice_all,
-            session::list_soundfonts,
-            session::read_soundfont,
+            commands::session::session_new,
+            commands::session::session_view,
+            commands::session::session_apply,
+            commands::session::session_apply_batch,
+            commands::session::session_undo,
+            commands::session::session_redo,
+            commands::session::session_bar_notes,
+            commands::library::session_save,
+            commands::library::session_open,
+            commands::library::session_list,
+            commands::session::session_set_meta,
+            commands::arrange::session_preview_harder,
+            commands::arrange::session_accept_harder,
+            commands::arrange::session_discard_harder,
+            commands::session::session_difficulty,
+            commands::session::session_set_instrument,
+            commands::session::session_set_tags,
+            commands::library::session_slug,
+            commands::practice::practice_get,
+            commands::practice::practice_set,
+            commands::practice::practice_toggle_bar,
+            commands::practice::practice_all,
+            commands::soundfonts::list_soundfonts,
+            commands::soundfonts::read_soundfont,
         ])
         .run(tauri::generate_context!())
         .expect("no se pudo inicializar la aplicación Tauri");

@@ -296,3 +296,52 @@ mod tests {
         ));
     }
 }
+
+// ─────────────────────────────────────────────────────── Reglas sobre el progreso
+
+/// Lo que se quiere cambiar del progreso. Lo que llega en `None` no se toca.
+#[derive(Default, Debug, Clone, Copy, PartialEq)]
+pub struct Change {
+    /// Nuevo estado de estudio.
+    pub status: Option<Status>,
+    /// Tempo al que se consigue tocar.
+    pub tempo_bpm: Option<f32>,
+    /// Tempo al que se quiere llegar.
+    pub target_bpm: Option<f32>,
+}
+
+/// Aplica unos cambios al progreso de una canción y lo deja guardado.
+///
+/// Los tempos negativos se recortan a cero: llegan de un campo de texto de la interfaz.
+///
+/// # Errors
+///
+/// Falla si el progreso no se puede leer o no se puede escribir.
+pub fn update(root: &Path, slug: &str, change: Change) -> Result<Practice, StorageError> {
+    let mut practice = load(root, slug)?;
+
+    if let Some(status) = change.status {
+        practice.status = status;
+    }
+    if let Some(tempo) = change.tempo_bpm {
+        practice.tempo_bpm = tempo.max(0.0);
+    }
+    if let Some(target) = change.target_bpm {
+        practice.target_bpm = target.max(0.0);
+    }
+
+    save(root, slug, &practice)?;
+    Ok(practice)
+}
+
+/// Marca o desmarca un compás como atragantado y lo deja guardado.
+///
+/// # Errors
+///
+/// Falla si el progreso no se puede leer o no se puede escribir.
+pub fn toggle_bar(root: &Path, slug: &str, bar: u32) -> Result<Practice, StorageError> {
+    let mut practice = load(root, slug)?;
+    practice.toggle_bar(bar);
+    save(root, slug, &practice)?;
+    Ok(practice)
+}
