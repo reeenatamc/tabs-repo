@@ -192,7 +192,11 @@ mod tests {
         let root = temp_root("sin-ensayar");
         let practice = load(&root, "blackbird").unwrap();
         assert_eq!(practice.status, Status::Sacando);
-        assert!(practice.tricky_bars.is_empty());
+        assert_eq!(
+            practice.tricky_bars,
+            [] as [u32; 0],
+            "sin compases marcados"
+        );
     }
 
     #[test]

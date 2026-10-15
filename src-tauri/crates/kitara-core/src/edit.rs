@@ -611,7 +611,11 @@ mod tests {
             )
             .unwrap();
         history.undo(&mut score).unwrap();
-        assert!(score.beat_at(at).unwrap().notes.is_empty());
+        assert_eq!(
+            score.beat_at(at).unwrap().notes.len(),
+            0,
+            "deshacer quita la nota"
+        );
 
         assert!(history.redo(&mut score).unwrap());
         assert_eq!(score.beat_at(at).unwrap().notes[0].fret, 3);
@@ -682,7 +686,7 @@ mod tests {
         .unwrap();
 
         let beat = score.beat_at(at).unwrap();
-        assert!(beat.notes.is_empty());
+        assert_eq!(beat.notes.len(), 0, "el pulso queda sin notas");
         assert!(beat.is_rest, "un pulso sin notas es un silencio");
     }
 
