@@ -20,6 +20,13 @@ import {
 } from './cursor';
 import { fretboardHtml } from './fretboard';
 import { FretAccumulator, type Intent, interpret, stepDuration } from './keymap';
+import {
+  type PlaybackState,
+  shouldFollowBeat,
+  shouldFollowClick,
+  shouldSeekScore,
+  stepAction,
+} from './playback';
 
 interface SessionView {
   tex: string;
@@ -195,6 +202,22 @@ export class Editor {
 
   constructor(private readonly ui: EditorHosts) {}
 
+  /**
+   * El estado del reproductor, para las decisiones de `playback.ts`.
+   *
+   * Los campos siguen sueltos en la clase; esto sólo los junta para pasárselos. Las reglas
+   * de cuál manda viven en ese módulo, donde se pueden probar sin alphaTab.
+   */
+  private get playback(): PlaybackState {
+    return {
+      playing: this.playing,
+      previewing: this.previewing,
+      stepMode: this.stepMode,
+      loopBar: this.loopBar,
+      seekedBar: this.seekedBar,
+    };
+  }
+
   /** Arranca el editor con una partitura nueva. */
   async start(title: string, barCount: number, tempo: number): Promise<void> {
     this.api = new alphaTab.AlphaTabApi(this.ui.scoreHost, {
@@ -236,7 +259,7 @@ export class Editor {
     // A click on the score moves the cursor there, so the guide shows that bar. While the
     // music plays freely alphaTab seeks on its own and the cursor follows the played beat.
     this.api.beatMouseDown.on((beat) => {
-      if (this.playing && !this.stepMode && this.loopBar === null) return;
+      if (!shouldFollowClick(this.playback)) return;
       this.goToBar(beat.voice.bar.index);
     });
     // Cada edición vuelve a cargar la partitura y con ella los pulsos MIDI cambian de
@@ -323,8 +346,8 @@ export class Editor {
    * music left it, so walking the bars with the keyboard said nothing on the page.
    */
   private showBarInScore(): void {
-    if (!this.api || this.playing || this.previewing || this.loopBar !== null) return;
-    if (this.seekedBar === this.cursor.bar || !this.api.isReadyForPlayback) return;
+    if (!this.api) return;
+    if (!shouldSeekScore(this.playback, this.cursor.bar, this.api.isReadyForPlayback)) return;
     const ticks = this.barTicks(this.cursor.bar);
     if (!ticks) return;
     this.seekedBar = this.cursor.bar;
@@ -394,17 +417,15 @@ export class Editor {
 
   /** The keys step mode takes over. Returns whether it used the key. */
   private stepKey(event: KeyboardEvent): boolean {
-    if (!this.stepMode || !this.api || event.ctrlKey || event.metaKey || event.altKey) return false;
-    if (event.shiftKey) return false;
-
-    switch (event.key) {
-      case 'ArrowRight':
+    if (!this.api) return false;
+    switch (stepAction(this.playback, event)) {
+      case 'next':
         this.stepLoop(1);
         return true;
-      case 'ArrowLeft':
+      case 'previous':
         this.stepLoop(-1);
         return true;
-      case 'Enter':
+      case 'toggle':
         this.togglePlayback();
         return true;
       default:
@@ -810,16 +831,8 @@ export class Editor {
    * donde falla la transcripción y ya se está escribiendo justo ahí.
    */
   private followPlayback(beat: alphaTab.model.Beat): void {
-    // Mientras se escucha un arreglo propuesto, la partitura que suena no es la de la
-    // sesión: seguirla movería el cursor a compases que no se corresponden con la rejilla.
-    if (this.previewing) return;
-
     const bar = beat.voice?.bar?.index ?? 0;
-    // Moving the score cursor by hand also reports a beat; following it would drag the
-    // editing cursor back to the start of the bar it is already on.
-    if (!this.playing && bar === this.seekedBar) return;
-    // Right after the loop moves, beats of the bar it left can still arrive.
-    if (this.loopBar !== null && bar !== this.loopBar) return;
+    if (!shouldFollowBeat(this.playback, bar)) return;
     const changedBar = bar !== this.cursor.bar;
 
     // Con el cursor moviéndose solo, los dos dígitos seguidos de un traste dejan de tener
