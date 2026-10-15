@@ -82,6 +82,8 @@ impl Session {
 }
 
 /// Lo que necesita el frontend para pintarse tras cada cambio.
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
+#[cfg_attr(feature = "typescript", ts(export))]
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct SessionView {
     /// Partitura serializada, lista para alphaTab.
@@ -687,6 +689,8 @@ pub fn session_difficulty(state: tauri::State<'_, AppState>) -> Result<f32, Sess
 }
 
 /// Estado de un compás para la interfaz.
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
+#[cfg_attr(feature = "typescript", ts(export))]
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct BarView {
     /// Pulsos que ya existen.
@@ -712,6 +716,8 @@ pub struct BarView {
 }
 
 /// Resumen de un pulso para la interfaz.
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
+#[cfg_attr(feature = "typescript", ts(export))]
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct BeatSummary {
     /// Dónde está.
@@ -727,6 +733,8 @@ pub struct BeatSummary {
 }
 
 /// Resumen de una nota para la interfaz.
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
+#[cfg_attr(feature = "typescript", ts(export))]
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct NoteSummary {
     /// Cuerda, 1 es la más aguda.

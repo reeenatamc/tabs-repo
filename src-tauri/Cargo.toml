@@ -51,6 +51,11 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 [lints]
 workspace = true
 
+# Los tipos de TypeScript se generan desde Rust, pero sólo cuando se piden: ts-rs no
+# tiene por qué entrar en el binario que se distribuye.
+[features]
+typescript = ["dep:ts-rs", "kitara-core/typescript"]
+
 [build-dependencies]
 tauri-build = { version = "2.6.3", features = [] }
 
@@ -62,6 +67,7 @@ thiserror = { workspace = true }
 log = "0.4"
 tauri = { version = "2.11.3", features = [] }
 tauri-plugin-log = "2"
+ts-rs = { version = "10", optional = true }
 
 [profile.release]
 # Binario más pequeño y rápido; el arranque de la app se nota.

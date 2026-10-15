@@ -18,6 +18,8 @@ use crate::storage::{Slug, StorageError};
 const PRACTICE_DIR: &str = "practice";
 
 /// En qué punto está una canción.
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
+#[cfg_attr(feature = "typescript", ts(export))]
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, Default, PartialEq, Eq)]
 #[serde(rename_all = "kebab-case")]
 pub enum Status {
@@ -31,6 +33,8 @@ pub enum Status {
 }
 
 /// El progreso de una canción.
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
+#[cfg_attr(feature = "typescript", ts(export))]
 #[derive(Serialize, Deserialize, Clone, Debug, Default)]
 #[serde(default)]
 pub struct Practice {
@@ -120,6 +124,8 @@ pub fn save(root: &Path, slug: &str, practice: &Practice) -> Result<(), StorageE
 }
 
 /// Progreso de una canción, con la canción a la que pertenece.
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
+#[cfg_attr(feature = "typescript", ts(export))]
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct PracticeEntry {
     /// Nombre de archivo de la canción, sin extensión.

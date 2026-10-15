@@ -44,6 +44,8 @@ pub enum EditError {
 ///
 /// Se serializa porque el frontend las envía por IPC y porque el historial se puede
 /// guardar para depurar una sesión de transcripción.
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
+#[cfg_attr(feature = "typescript", ts(export))]
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum EditCommand {
@@ -68,6 +70,7 @@ pub enum EditCommand {
         /// Dónde.
         addr: BeatAddr,
         /// Figura nueva.
+        #[cfg_attr(feature = "typescript", ts(type = "number"))]
         duration: Duration,
         /// Puntillos.
         dots: u8,
@@ -99,6 +102,7 @@ pub enum EditCommand {
         /// Dónde.
         addr: BeatAddr,
         /// Figura del pulso nuevo.
+        #[cfg_attr(feature = "typescript", ts(type = "number"))]
         duration: Duration,
     },
     /// Quita un pulso entero.
