@@ -1,38 +1,47 @@
 /**
- * Identidad visual: papel pautado y maderas de guitarra.
+ * Identidad visual: azul marino con acento celeste.
  *
- * Los pasteles son el encargo, pero una paleta hecha sólo de pasteles no funciona: todos
- * caen en una banda estrecha de luminosidad y el contraste máximo entre dos cualesquiera
- * ronda 1.5:1, cuando el texto necesita 4.5:1. Por eso aquí los pasteles son SUPERFICIE y
- * ACENTO, nunca texto sobre claro, y todo se ancla con una tinta oscura que vive fuera de
- * esa banda.
+ * El celeste es el acento de toda la interfaz. El naranja se reserva para una sola cosa:
+ * marcar dónde va la música (cursor del compás, pulso que suena, nota que suena).
  *
- * Los tonos salen del instrumento, no de un muestrario: abeto de la tapa, palo de rosa,
- * nylon, bronce oxidado de las cuerdas.
+ * Los nombres de los tokens vienen de la paleta anterior, de papel y madera, para no
+ * tocar cada regla: --sage, --amber y --sky son hoy tres usos del mismo celeste.
  */
 
 :root {
-  /* Superficies: la tapa de abeto y el papel pautado. */
-  --paper: #f7f3ec;
-  --paper-deep: #efe7da;
-  --surface: #fffdf9;
+  /* Superficies. */
+  --paper: #0b1524;
+  --paper-deep: #1b304f;
+  --surface: #12213a;
 
-  /* Anclas de contraste, fuera de la banda pastel. */
-  --ink: #2b2622; /* 13.5:1 sobre --paper */
-  --ink-soft: #6b6058; /* 5.2:1 sobre --paper */
-  --line: #d9cfc0;
-  --line-strong: #bfb3a1;
+  /* Anclas de contraste. */
+  --ink: #eaf2fb;
+  --ink-soft: #93a8c1;
+  --line: #213858;
+  --line-strong: #3b5984;
 
-  /* Pasteles: rellenos y acentos. Nunca texto sobre fondo claro. */
-  --sage: #a9c4a4; /* bronce oxidado de las cuerdas */
-  --rose: #d4a5a5; /* palo de rosa */
-  --amber: #e5c185; /* nylon, laca */
-  --sky: #a3bfd9; /* acero */
+  /* Acento celeste: rellenos, enlaces y estados. */
+  --sage: #7cc8ff;
+  --amber: #7cc8ff;
+  --sky: #7cc8ff;
+  --sage-deep: #7cc8ff; /* celeste como texto sobre fondo oscuro */
+  --amber-deep: #7cc8ff;
+  /* Texto sobre un relleno celeste. */
+  --on-sage: #06203a;
 
-  /* Versiones profundas, para cuando un acento tiene que llevar texto encima. */
-  --sage-deep: #4a6b45;
-  --rose-deep: #8c4a4a;
-  --amber-deep: #8a6420;
+  /* Dónde va la música. */
+  --rose-deep: #ffb454;
+
+  /* Avisos: el compás se pasa, se atraganta. */
+  --alert: #ff9b8f;
+
+  /* Partes de la canción, en el mapa y en las etiquetas de estado. */
+  --verse-bg: #17304f;
+  --verse-fg: #a9d6ff;
+  --chorus-bg: #24507c;
+  --chorus-fg: #e3f3ff;
+  --bridge-bg: #2a2f66;
+  --bridge-fg: #c3c6ff;
 
   --radius: 10px;
   --gap: 14px;
@@ -111,7 +120,7 @@ header {
   color: var(--ink);
 }
 .wordmark span {
-  color: var(--rose-deep);
+  color: var(--sage-deep);
 }
 
 input,
@@ -180,21 +189,21 @@ button:hover {
 button.primary {
   background: var(--sage);
   border-color: var(--sage);
-  color: var(--sage-deep);
+  color: var(--on-sage);
   font-weight: 600;
 }
 button.primary:hover {
-  background: #9bba95;
+  background: #a3d9ff;
 }
 
 button.accent {
-  background: var(--amber);
+  background: transparent;
   border-color: var(--amber);
   color: var(--amber-deep);
   font-weight: 600;
 }
 button.accent:hover {
-  background: #dcb572;
+  background: var(--paper-deep);
 }
 
 /* ── Zona central: vídeo y partitura ────────────────────────────────────── */
@@ -236,7 +245,7 @@ button.accent:hover {
 #yt-host {
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: var(--ink);
+  background: #000;
   border-radius: var(--radius);
   overflow: hidden;
 }
@@ -250,6 +259,8 @@ button.accent:hover {
 .score {
   flex: 1;
   min-height: 0;
+  /* alphaTab places its cursors absolutely: they have to scroll with the page. */
+  position: relative;
   overflow-y: auto;
   /* Una partitura ancha se desplaza dentro de su panel, nunca arrastrando la ventana. */
   overflow-x: auto;
@@ -311,7 +322,7 @@ footer {
   right: 0;
   top: 50%;
   height: var(--string-weight, 1px);
-  background: var(--line);
+  background: var(--line-strong);
   z-index: 0;
 }
 
@@ -341,7 +352,7 @@ footer {
 
 .cell.cursor {
   background: var(--amber);
-  color: var(--amber-deep);
+  color: var(--on-sage);
   font-weight: 700;
   border-radius: 5px;
   box-shadow: 0 0 0 1px var(--amber-deep);
@@ -355,7 +366,7 @@ footer {
   top: -3px;
   bottom: -3px;
   width: 1px;
-  background: var(--line);
+  background: var(--line-strong);
   z-index: 0;
 }
 
@@ -384,7 +395,7 @@ footer {
   color: var(--amber-deep);
 }
 .fill-over {
-  color: var(--rose-deep);
+  color: var(--alert);
   font-weight: 600;
 }
 .fill-empty {
@@ -407,7 +418,7 @@ kbd {
 .panel {
   position: fixed;
   inset: 0;
-  background: rgb(43 38 34 / 45%);
+  background: rgb(3 8 16 / 62%);
   display: grid;
   place-items: center;
   padding: 24px;
@@ -426,7 +437,7 @@ kbd {
   width: 100%;
   max-height: 100%;
   overflow-y: auto;
-  box-shadow: 0 18px 48px rgb(43 38 34 / 22%);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 45%);
 }
 
 .panel-card.wide {
@@ -446,7 +457,7 @@ kbd {
   font-family: var(--font-display);
   font-size: 13px;
   font-weight: 600;
-  color: var(--rose-deep);
+  color: var(--sage-deep);
   margin: 10px 0 4px;
   padding-bottom: 3px;
   border-bottom: 1px solid var(--line);
@@ -494,7 +505,7 @@ kbd {
 .dial button[aria-pressed="true"] {
   background: var(--sky);
   border-color: var(--sky);
-  color: #24435c;
+  color: var(--on-sage);
   font-weight: 600;
 }
 
@@ -792,7 +803,7 @@ kbd {
   padding: 1px 7px;
   border-radius: 999px;
   background: var(--sage);
-  color: var(--sage-deep);
+  color: var(--on-sage);
   font-size: 11px;
   font-weight: 600;
 }
@@ -863,18 +874,18 @@ kbd {
 }
 
 .status-sacando {
-  background: var(--rose);
-  color: var(--rose-deep);
+  background: var(--bridge-bg);
+  color: var(--bridge-fg);
 }
 
 .status-ensayando {
-  background: var(--amber);
-  color: var(--amber-deep);
+  background: var(--chorus-bg);
+  color: var(--chorus-fg);
 }
 
 .status-lista {
   background: var(--sage);
-  color: var(--sage-deep);
+  color: var(--on-sage);
 }
 
 .song-tempo {
@@ -884,4 +895,448 @@ kbd {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* ── Modes: practice and edit ───────────────────────────────────────────── */
+
+body.practice .edit-only,
+body.edit .practice-only {
+  display: none;
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.seg button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.seg button + button {
+  border-left: 1px solid var(--line);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--sage);
+  color: var(--on-sage);
+  font-weight: 600;
+}
+
+/* Practice: the score takes the left, the tutorial card is fixed on the right. */
+body.practice .capture {
+  grid-template-columns: minmax(0, 1fr) 410px;
+}
+
+/* ── Song map ───────────────────────────────────────────────────────────── */
+
+.map {
+  display: flex;
+  gap: 4px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.map[hidden] {
+  display: none;
+}
+.map button {
+  position: relative;
+  flex-basis: 0;
+  min-width: 0;
+  padding: 5px 8px 9px;
+  text-align: left;
+  border: 0;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+}
+.map button small {
+  display: block;
+  font-size: 10px;
+  opacity: 0.7;
+  font-weight: 400;
+}
+.map button.verse {
+  background: var(--verse-bg);
+  color: var(--verse-fg);
+}
+.map button.chorus {
+  background: var(--chorus-bg);
+  color: var(--chorus-fg);
+}
+.map button.bridge {
+  background: var(--bridge-bg);
+  color: var(--bridge-fg);
+}
+.map button.here {
+  font-weight: 700;
+  box-shadow: inset 0 0 0 2px var(--rose-deep);
+}
+.map i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--rose-deep);
+  border-radius: 0 2px 2px 0;
+}
+
+/* ── Tutorial card ──────────────────────────────────────────────────────── */
+
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.guide p,
+.guide h3,
+.guide ul {
+  margin: 0;
+}
+
+.score::-webkit-scrollbar,
+.guide::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+/* The score is laid out to the panel width, so in practice it never scrolls sideways. */
+body.practice .score {
+  overflow-x: hidden;
+}
+.score::-webkit-scrollbar-track,
+.guide::-webkit-scrollbar-track {
+  background: transparent;
+}
+.score::-webkit-scrollbar-thumb,
+.guide::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 5px;
+  border: 2px solid var(--surface);
+}
+
+.guide-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guide-step {
+  background: var(--sage);
+  color: var(--on-sage);
+  border-radius: 6px;
+  padding: 2px 9px;
+  font-weight: 600;
+}
+.guide-where {
+  color: var(--ink-soft);
+}
+.guide-mood {
+  margin-left: auto;
+  border-radius: 99px;
+  padding: 2px 10px;
+  font-size: 12px;
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+}
+.guide-mood.loud {
+  background: var(--chorus-bg);
+  color: var(--chorus-fg);
+}
+
+.guide-cue {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 20px;
+}
+.guide-cue span {
+  display: block;
+  font: normal 11px var(--font-ui);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.guide-hand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.guide-chord {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.2;
+}
+.guide-legend {
+  margin-top: 6px !important;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.guide-legend b {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.guide-legend b.melody {
+  background: var(--sage);
+}
+.guide-legend b.backing {
+  background: var(--ink-soft);
+}
+
+.guide-tip {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.hand {
+  display: block;
+  flex: none;
+}
+.hand .neck-line {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.hand .neck-line.nut {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.hand .fret-number {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  fill: var(--ink-soft);
+  text-anchor: end;
+}
+.hand .barre {
+  stroke: var(--ink-soft);
+  stroke-width: 20;
+  stroke-linecap: round;
+  opacity: 0.35;
+}
+.hand .finger.backing {
+  fill: var(--ink-soft);
+}
+.hand .finger.melody {
+  fill: var(--sage);
+}
+.hand .finger-name {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--on-sage);
+  text-anchor: middle;
+  pointer-events: none;
+}
+.hand .open,
+.hand .harmonic {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+}
+.hand .open.melody,
+.hand .harmonic.melody {
+  stroke: var(--sage);
+  stroke-width: 2.5;
+}
+/* The note sounding right now. */
+.hand .now {
+  stroke: var(--rose-deep);
+  stroke-width: 3;
+}
+
+/* When to play: a box per beat of the bar, a dot per note. */
+.guide-rhythm {
+  margin-top: 6px;
+}
+.guide-rhythm h3 {
+  margin-bottom: 6px;
+  font: 11px var(--font-ui);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.guide-rhythm p {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.beat-boxes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.beat-box {
+  background: var(--paper-deep);
+  border-radius: 8px;
+  padding: 4px 3px 5px;
+}
+.beat-box.now {
+  box-shadow: inset 0 0 0 2px var(--rose-deep);
+}
+.beat-box > b {
+  display: block;
+  text-align: center;
+  font: 700 17px var(--font-ui);
+  color: var(--ink-soft);
+}
+.beat-box.now > b {
+  color: var(--rose-deep);
+}
+.slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-height: 58px;
+  padding-top: 7px;
+  border-radius: 6px;
+}
+.slot.now {
+  background: var(--rose-deep);
+}
+.slot .dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.slot .dot.backing {
+  background: var(--ink-soft);
+}
+.slot .dot.melody {
+  width: 19px;
+  height: 19px;
+  margin: -4px 0;
+  background: var(--sage);
+}
+.slot .dot.none {
+  background: none;
+}
+.slot small {
+  font: 11px/1.15 var(--font-mono);
+  color: var(--ink-soft);
+  text-align: center;
+}
+.slot.now .dot {
+  background: var(--on-sage);
+}
+.slot.now small {
+  color: var(--on-sage);
+}
+
+/* ── Practice bar ───────────────────────────────────────────────────────── */
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.transport .play {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  padding: 0;
+  font-size: 17px;
+  background: var(--sage);
+  color: var(--on-sage);
+  border: 0;
+}
+.transport .play:hover {
+  opacity: 0.85;
+}
+.transport .icon {
+  width: 38px;
+  height: 38px;
+  padding: 0 0 3px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+}
+.transport .toggle[aria-pressed="true"] {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: var(--on-sage);
+  font-weight: 600;
+}
+.speeds button {
+  padding: 4px 11px;
+  line-height: 1.15;
+}
+.speeds small {
+  display: block;
+  font-size: 10px;
+  opacity: 0.75;
+}
+.transport .label {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.transport .spacer {
+  flex: 1;
+}
+.keys-hint {
+  font-size: 12px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.position {
+  font: 13px var(--font-mono);
+  color: var(--ink-soft);
+}
+
+/* ── Where the music is, inside the score ──────────────────────────────── */
+
+.score .at-cursor-bar {
+  background: rgba(124, 200, 255, 0.17);
+  border-radius: 4px;
+}
+.score .at-cursor-beat {
+  background: var(--rose-deep);
+  opacity: 0.8;
+  width: 3px;
+  border-radius: 2px;
+}
+.score .at-highlight * {
+  fill: var(--rose-deep);
+  stroke: var(--rose-deep);
+}
+
+/* Practice shows the song name whole; the artist takes what it needs and the rest stays empty. */
+body.practice .title-input {
+  flex: 0 1 380px;
+  width: 380px;
+}
+body.practice #artist {
+  flex: 0 1 240px;
+  width: 240px;
+  margin-right: auto;
+}
+
+.zoom button {
+  min-width: 34px;
+}
+#zoom-reset {
+  min-width: 54px;
+  font-variant-numeric: tabular-nums;
 }
