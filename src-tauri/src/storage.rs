@@ -10,7 +10,8 @@
 use std::path::{Component, Path, PathBuf};
 
 use kitara_core::model::Score;
-use serde::{Deserialize, Serialize};
+pub use kitara_core::ports::SongEntry;
+use serde::Serialize;
 
 /// Carpeta donde viven las tablaturas, relativa a la raíz del repositorio.
 const SONGS_DIR: &str = "songs";
@@ -31,6 +32,16 @@ pub enum StorageError {
         path: String,
         /// Motivo del sistema.
         reason: String,
+    },
+    /// El archivo no existe.
+    ///
+    /// Va aparte de [`StorageError::Io`] porque es la única condición ante la que quien
+    /// llama hace algo distinto: una canción sin progreso empieza de cero, mientras que un
+    /// archivo que está y no se puede leer tiene que detener la operación.
+    #[error("«{path}» no existe")]
+    NotFound {
+        /// Archivo que se buscaba.
+        path: String,
     },
     /// El archivo no contiene una partitura válida.
     #[error("«{path}» no es una tablatura válida: {reason}")]
@@ -89,25 +100,6 @@ impl Slug {
     pub(crate) fn file_in(&self, dir: &Path) -> PathBuf {
         dir.join(format!("{}.json", self.0))
     }
-}
-
-/// Resumen de una canción guardada, para listarlas sin cargarlas enteras.
-#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
-#[cfg_attr(feature = "typescript", ts(export))]
-#[derive(Serialize, Deserialize, Clone, Debug)]
-pub struct SongEntry {
-    /// Nombre del archivo sin extensión.
-    pub slug: String,
-    /// Título de la canción.
-    pub title: String,
-    /// Intérprete, si se anotó.
-    pub artist: Option<String>,
-    /// Número de compases.
-    pub bar_count: u32,
-    /// Etiquetas de la canción.
-    pub tags: Vec<String>,
-    /// Tempo de la grabación original.
-    pub tempo_bpm: f32,
 }
 
 /// Convierte un título en un nombre de archivo seguro y legible.
@@ -266,10 +258,7 @@ pub fn save(root: &Path, score: &mut Score) -> Result<String, StorageError> {
 /// Falla si el archivo no existe o no contiene una partitura válida.
 pub fn load(root: &Path, slug: &str) -> Result<Score, StorageError> {
     let path = Slug::new(slug)?.file_in(&songs_dir(root)?);
-    let json = std::fs::read_to_string(&path).map_err(|error| StorageError::Io {
-        path: path.display().to_string(),
-        reason: error.to_string(),
-    })?;
+    let json = read_file(&path)?;
 
     let mut score: Score =
         serde_json::from_str(&json).map_err(|error| StorageError::Malformed {
@@ -281,6 +270,24 @@ pub fn load(root: &Path, slug: &str) -> Result<Score, StorageError> {
     // en lugar de rechazarlo, porque estos archivos están pensados para ser legibles.
     score.assign_missing_ids();
     Ok(score)
+}
+
+/// Lee un archivo distinguiendo la ausencia de los demás fallos.
+///
+/// # Errors
+///
+/// [`StorageError::NotFound`] si no existe, [`StorageError::Io`] en lo demás.
+pub(crate) fn read_file(path: &Path) -> Result<String, StorageError> {
+    match std::fs::read_to_string(path) {
+        Ok(json) => Ok(json),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Err(StorageError::NotFound {
+            path: path.display().to_string(),
+        }),
+        Err(error) => Err(StorageError::Io {
+            path: path.display().to_string(),
+            reason: error.to_string(),
+        }),
+    }
 }
 
 /// Lista las canciones guardadas.
@@ -488,7 +495,7 @@ mod tests {
         let root = temp_root("inexistente");
         assert!(matches!(
             load(&root, "no-existe").unwrap_err(),
-            StorageError::Io { .. }
+            StorageError::NotFound { .. }
         ));
     }
 

@@ -5,7 +5,7 @@
  */
 export type SongEntry = { 
 /**
- * Nombre del archivo sin extensión.
+ * Nombre con el que está guardada.
  */
 slug: string, 
 /**
