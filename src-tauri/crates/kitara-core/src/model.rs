@@ -69,7 +69,7 @@ pub struct BeatAddr {
 // ─────────────────────────────────────────────────────────── Partitura
 
 /// Una partitura completa.
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct Score {
     /// Versión del esquema con el que se serializó.
     pub schema_version: u32,
@@ -225,7 +225,7 @@ impl Score {
 }
 
 /// Metadatos de una partitura.
-#[derive(Serialize, Deserialize, Clone, Debug, Default)]
+#[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
 #[serde(default)]
 pub struct ScoreMeta {
     /// Título de la canción.
@@ -281,7 +281,7 @@ pub fn normalize_tags(tags: impl IntoIterator<Item = String>) -> Vec<String> {
 // ─────────────────────────────────────────────────────────── Compás maestro
 
 /// Datos de un compás compartidos por todas las pistas.
-#[derive(Serialize, Deserialize, Clone, Debug, Default)]
+#[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
 #[serde(default)]
 pub struct MasterBar {
     /// Posición del compás dentro de la partitura, empezando en cero.
@@ -338,7 +338,7 @@ impl Default for TimeSignature {
 }
 
 /// Cambio de tempo.
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct TempoChange {
     /// Pulsaciones por minuto.
     pub bpm: f32,
@@ -371,7 +371,7 @@ impl TripletFeel {
 }
 
 /// Marcador de sección escrito sobre el compás.
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct SectionMarker {
     /// Texto visible, por ejemplo `"Coro"`.
     pub text: String,
@@ -380,7 +380,7 @@ pub struct SectionMarker {
 }
 
 /// Sección lógica de la canción, para navegar y para repartir el presupuesto de arreglos.
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct Section {
     /// Identificador dentro de la partitura.
     pub id: u32,
@@ -418,7 +418,7 @@ pub enum SectionKind {
 }
 
 /// Punto de sincronía entre la partitura y un vídeo o audio externo.
-#[derive(Serialize, Deserialize, Clone, Copy, Debug)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
 pub struct SyncPoint {
     /// Compás al que corresponde.
     pub bar_index: u32,
@@ -433,7 +433,7 @@ pub struct SyncPoint {
 // ─────────────────────────────────────────────────────────── Pista
 
 /// Una pista instrumental.
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct Track {
     /// Nombre completo.
     pub name: String,
@@ -469,7 +469,7 @@ impl Default for Track {
 }
 
 /// Un pentagrama dentro de una pista.
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct Staff {
     /// Mostrar notación estándar.
     pub show_standard: bool,
@@ -490,7 +490,7 @@ impl Default for Staff {
 }
 
 /// Un compás de un pentagrama.
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct Bar {
     /// Voces simultáneas. La voz cero existe siempre.
     pub voices: Vec<Voice>,
@@ -505,7 +505,7 @@ impl Default for Bar {
 }
 
 /// Una voz dentro de un compás.
-#[derive(Serialize, Deserialize, Clone, Debug, Default)]
+#[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
 pub struct Voice {
     /// Pulsos en orden temporal.
     pub beats: Vec<Beat>,
@@ -514,7 +514,7 @@ pub struct Voice {
 // ─────────────────────────────────────────────────────────── Pulso y nota
 
 /// Un pulso: un ataque simultáneo de cero o más notas, con su duración.
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct Beat {
     /// Identificador estable.
     pub id: BeatId,
@@ -736,7 +736,7 @@ pub enum BrushDirection {
 }
 
 /// Una nota dentro de un pulso.
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct Note {
     /// Identificador estable.
     pub id: NoteId,
@@ -814,7 +814,7 @@ bitflags! {
 }
 
 /// Punto de una curva de bend.
-#[derive(Serialize, Deserialize, Clone, Copy, Debug)]
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
 pub struct BendPoint {
     /// Posición dentro de la nota, de 0 a 60.
     pub offset: u8,
@@ -860,7 +860,7 @@ pub enum Harmonic {
 /// Rastro de qué transformación creó o tocó un elemento.
 ///
 /// Es lo que permite pintar el antes y el después, y aceptar o rechazar arreglo por arreglo.
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct Provenance {
     /// Identificador de la transformación aplicada.
     pub move_id: String,
