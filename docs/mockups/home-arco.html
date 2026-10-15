@@ -4,93 +4,127 @@
 <meta charset="utf-8">
 <style>
 @font-face { font-family: "Inter"; src: url("./vendor/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Arizonia"; src: url("./vendor/Arizonia.woff2") format("woff2"); font-display: swap; }
 
 :root {
-  --bg: #ffffff; --ink: #0b1524; --ink-2: #4a5d78; --ink-3: #93a5bd;
-  --line: #e4ebf4; --card: #ffffff; --accent: #1f6fe0; --music: #f08a24;
+  --bg: #ffffff; --ink: #0b1524; --ink-2: #4a5d78; --ink-3: #9aaabf;
+  --line: #e8eef6; --card: #ffffff; --accent: #1f6fe0; --music: #f08a24;
   --alert: #d94c3d; --good: #16a34a;
-  --shadow: 0 10px 30px rgba(11,21,36,.13);
-  --shadow-up: 0 26px 60px rgba(11,21,36,.20);
+  --shadow: 0 8px 26px rgba(11,21,36,.14);
+  --shadow-up: 0 22px 54px rgba(11,21,36,.20);
   --font-display: Constantia, "Sitka Text", Georgia, serif;
   --font: "Inter", system-ui, sans-serif;
+  --font-logo: "Arizonia", cursive;
+  /* Media altura de la tarjeta de la cima, ya con su aumento: 205 ÷ 2 × 1,10.
+     Con esto se sabe dónde empieza el arco y se puede centrar el logo encima. */
+  --cima: 113px;
 }
 body.marino {
   --bg: #0b1524; --ink: #eaf2fb; --ink-2: #a9c0da; --ink-3: #6b85a4;
   --line: #213858; --card: #12213a; --accent: #7cc8ff; --music: #ffb454;
   --alert: #ff9b8f; --good: #67d99b;
-  --shadow: 0 12px 34px rgba(0,0,0,.45); --shadow-up: 0 30px 70px rgba(0,0,0,.6);
+  --shadow: 0 10px 30px rgba(0,0,0,.5); --shadow-up: 0 26px 64px rgba(0,0,0,.65);
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; }
+html, body { margin: 0; height: 100%; }
 body {
-  width: 900px; height: 600px; overflow: hidden; position: relative;
+  overflow: hidden; position: relative;
   background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font);
-  -webkit-font-smoothing: antialiased; user-select: none; transition: background .35s, color .35s;
+  -webkit-font-smoothing: antialiased; user-select: none;
+  transition: background .35s, color .35s;
 }
 
-.bar { position: absolute; top: 0; left: 0; right: 0; height: 52px; display: flex; align-items: center; padding: 0 22px; z-index: 50; }
-.mark { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
-.bar .sp { flex: 1; }
-.swatch { display: flex; gap: 6px; }
-.swatch button { font: inherit; font-size: 12px; font-weight: 550; padding: 6px 11px; border-radius: 999px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--ink-2); }
-.swatch button.on { border-color: var(--accent); color: var(--accent); }
+/* Mandos de la maqueta. No son parte del diseño: sirven para decidir mirando. */
+.tools {
+  position: absolute; top: 14px; right: 16px; z-index: 60;
+  display: flex; gap: 14px; align-items: center;
+  opacity: .25; transition: opacity .25s;
+}
+.tools:hover { opacity: 1; }
+.tools .set { display: flex; gap: 5px; }
+.tools button {
+  font: inherit; font-size: 11.5px; padding: 5px 10px; border-radius: 999px;
+  cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--ink-2);
+}
+.tools button.on { border-color: var(--accent); color: var(--accent); }
+.tools button[data-logo] { font-family: var(--f); font-size: 16px; line-height: 1; padding: 3px 11px 6px; }
+
+/* El logo: manuscrito, grande, centrado en el hueco que queda entre el borde de
+   arriba y la cima del arco. La tarjeta de la cima empieza en `50% - --cima`,
+   así que el centro de ese hueco cae en la mitad de eso. */
+.logo {
+  position: absolute; left: 0; right: 0; z-index: 40;
+  top: calc(25% - var(--cima) / 2);
+  transform: translateY(-50%);
+  text-align: center; pointer-events: none;
+  font-family: var(--font-logo); font-size: clamp(56px, 7.4vw, 104px);
+  line-height: 1; color: var(--ink);
+}
 
 /* El arco */
 .arc { position: absolute; inset: 0; cursor: grab; }
 .arc:active { cursor: grabbing; }
 .piece {
   color: var(--ink);
-  position: absolute; left: 50%; top: 50%; width: 126px; height: 168px; margin: -84px 0 0 -63px;
-  border-radius: 12px; background: var(--card); border: 1px solid var(--line);
-  box-shadow: var(--shadow); padding: 10px; overflow: hidden;
-  display: flex; flex-direction: column; gap: 6px; will-change: transform;
+  position: absolute; left: 50%; top: 50%;
+  width: 150px; height: 205px; margin: -102px 0 0 -75px;
+  border-radius: 11px; background: var(--card);
+  box-shadow: var(--shadow); overflow: hidden;
+  will-change: transform;
 }
+body.marino .piece { border: 1px solid var(--line); }
 /* La tarjeta ES la hoja: la tablatura a sangre, como el papel del atril. */
 .piece .sheet { position: absolute; inset: 0; }
 .piece .sheet svg { width: 100%; height: 100%; display: block; }
 .piece .band { position: absolute; left: 0; right: 0; top: 0; height: 4px; display: flex; }
 .piece .band i { flex: 1; }
 .piece .pct {
-  position: absolute; right: 8px; bottom: 8px; width: 24px; height: 24px; border-radius: 50%;
-  background: conic-gradient(var(--accent) var(--p), color-mix(in srgb, var(--line) 75%, transparent) 0);
+  position: absolute; right: 9px; bottom: 9px; width: 25px; height: 25px; border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--p), color-mix(in srgb, var(--line) 85%, transparent) 0);
   display: grid; place-items: center;
 }
 .piece .pct::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--card); }
-.piece.stuck .pct { background: conic-gradient(var(--alert) var(--p), color-mix(in srgb, var(--line) 75%, transparent) 0); }
-.piece.done .pct { background: conic-gradient(var(--good) var(--p), color-mix(in srgb, var(--line) 75%, transparent) 0); }
+.piece.stuck .pct { background: conic-gradient(var(--alert) var(--p), color-mix(in srgb, var(--line) 85%, transparent) 0); }
+.piece.done  .pct { background: conic-gradient(var(--good)  var(--p), color-mix(in srgb, var(--line) 85%, transparent) 0); }
 .piece .pct b { position: relative; z-index: 1; font-size: 8.5px; font-weight: 700; }
-.piece.new { align-items: center; justify-content: center; border-style: dashed; box-shadow: none; }
-.piece.new .plus { font: 200 34px/1 var(--font); color: var(--accent); }
+.piece.new {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  border: 1px dashed var(--line); box-shadow: none; background: transparent;
+}
+.piece.new .plus { font: 200 36px/1 var(--font); color: var(--accent); }
 .piece.new .lbl { font-size: 12px; color: var(--ink-2); }
 
-/* Pie */
-.now { position: absolute; left: 0; right: 0; bottom: 54px; text-align: center; z-index: 40; pointer-events: none; }
-.now h1 { margin: 0; font: 400 36px/1.05 var(--font-display); letter-spacing: -.015em; }
-.now .meta { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+/* El pie: pequeño, debajo de la cima del arco. */
+.now {
+  position: absolute; left: 0; right: 0; bottom: 8vh; z-index: 40;
+  text-align: center; pointer-events: none;
+}
+.now .meta { font-size: 11.5px; color: var(--ink-3); }
 .now .meta b { color: var(--music); font-weight: 600; }
-.now .idx { margin-top: 10px; font-size: 11.5px; color: var(--ink-3); letter-spacing: .08em; }
-.hint { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-size: 11px; color: var(--ink-3); z-index: 40; }
+.now h1 { margin: 5px 0 0; font: 400 20px/1.2 var(--font-display); letter-spacing: -.01em; }
+.hint {
+  position: absolute; left: 0; right: 0; bottom: 14px; text-align: center;
+  font-size: 11px; color: var(--ink-3); z-index: 40; opacity: .5;
+}
 </style>
 </head>
 <body>
 
-<div class="bar">
-  <div class="mark">kitara</div>
-  <div class="sp"></div>
-  <div class="swatch">
+<div class="tools">
+  <div class="set">
     <button id="t-blanco" class="on">Blanco</button>
     <button id="t-marino">Marino</button>
   </div>
 </div>
 
+<div class="logo">kitara</div>
 <div class="arc" id="arc"></div>
 
 <div class="now">
-  <h1 id="n-title">Hasta siempre</h1>
   <div class="meta" id="n-meta"></div>
-  <div class="idx" id="n-idx"></div>
+  <h1 id="n-title">Escoge una canción</h1>
 </div>
-<div class="hint">arrastra · rueda · flechas ← → · Intro para abrir (el arco se cierra en baraja)</div>
+<div class="hint">arrastra · rueda · flechas ← → · Intro para abrir</div>
 
 <script>
 // Semilla por pieza: la miniatura siempre sale igual para la misma canción.
@@ -109,28 +143,26 @@ function band(s) {
 // Miniatura de la hoja: seis cuerdas, números de traste, un compás marcado si se atraganta.
 function sheet(s) {
   const r = rng(s.t);
-  const W = 126, H = 168, systems = 4, strings = 6, gap = 4.6;
+  const W = 150, H = 205, systems = 4, strings = 6, gap = 5.6;
   let out = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
   for (let sy = 0; sy < systems; sy++) {
-    const top = 26 + sy * 34;
+    const top = 32 + sy * 42;
     const stuck = s.state === "stuck" && sy === 1;
-    if (stuck) out += `<rect x="8" y="${top - 5}" width="${W - 16}" height="${strings * gap + 10}" fill="var(--alert)" opacity=".10"/>`;
+    if (stuck) out += `<rect x="9" y="${top - 6}" width="${W - 18}" height="${strings * gap + 12}" fill="var(--alert)" opacity=".10"/>`;
     for (let st = 0; st < strings; st++) {
       const y = top + st * gap;
-      out += `<line x1="9" y1="${y}" x2="${W - 9}" y2="${y}" stroke="currentColor" stroke-width=".55" opacity=".3"/>`;
+      out += `<line x1="11" y1="${y}" x2="${W - 11}" y2="${y}" stroke="currentColor" stroke-width=".55" opacity=".3"/>`;
     }
-    // barras de compás
-    for (const x of [9, 9 + (W - 18) / 3, 9 + (2 * (W - 18)) / 3, W - 9]) {
+    for (const x of [11, 11 + (W - 22) / 3, 11 + (2 * (W - 22)) / 3, W - 11]) {
       out += `<line x1="${x}" y1="${top}" x2="${x}" y2="${top + (strings - 1) * gap}" stroke="currentColor" stroke-width=".55" opacity=".35"/>`;
     }
-    // números de traste
     const notes = 7 + Math.floor(r() * 7);
     for (let n = 0; n < notes; n++) {
       const st = Math.floor(r() * strings);
-      const x = 14 + r() * (W - 30);
-      const y = top + st * gap + 1.6;
+      const x = 16 + r() * (W - 34);
+      const y = top + st * gap + 1.9;
       const fret = Math.floor(r() * 10);
-      out += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="4.6" font-family="ui-monospace, monospace" fill="currentColor" opacity=".85">${fret}</text>`;
+      out += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="5.4" font-family="ui-monospace, monospace" fill="currentColor" opacity=".85">${fret}</text>`;
     }
   }
   return out + "</svg>";
@@ -148,9 +180,32 @@ const PIECES = [
 
 const arc = document.getElementById("arc");
 const N = PIECES.length + 1;
-const R = 880;             // radio del arco: grande = curva suave
-const STEP = 14.5;         // grados entre piezas: más = más separadas
-const CY = -108;           // sube el arco: la cima queda arriba y el texto respira debajo
+
+/* ── Los mandos del arco ───────────────────────────────────────────────────
+   No es una circunferencia sino una parábola: con un círculo, abrir la curva
+   a lo ancho la aplana también a lo alto, y no hay forma de tener a la vez
+   tarjetas muy separadas y una caída pronunciada. Separadas en X y en Y sí.
+
+   GAP   separación horizontal entre tarjetas
+   DROP  cuánto cae la tarjeta que está a SPAN de la cima
+   SPAN  a qué distancia se mide esa caída (media pantalla, más o menos)
+   Cada tarjeta se gira con la tangente de la curva en su punto, así que la
+   inclinación sale sola de GAP y DROP: no hay un tercer número que cuadrar.
+
+   Van en proporción a la ventana y no en píxeles fijos: el arco se dibujó para
+   1440 × 820 y, a palo seco, en una ventana más baja las tarjetas de los bordes
+   se hundían fuera de la pantalla. */
+const AIRE = 0.149;   // GAP  ÷ ancho
+const CAIDA = 0.402;  // DROP ÷ alto
+const MEDIA = 0.451;  // SPAN ÷ ancho
+let GAP, DROP, SPAN;
+function medir() {
+  GAP = innerWidth * AIRE;
+  DROP = innerHeight * CAIDA;
+  SPAN = innerWidth * MEDIA;
+}
+medir();
+addEventListener("resize", medir);
 
 const cards = PIECES.map((s) => {
   const el = document.createElement("div");
@@ -168,26 +223,42 @@ nueva.innerHTML = `<div class="plus">+</div><div class="lbl">Nueva tablatura</di
 arc.appendChild(nueva);
 cards.push(nueva);
 
-let offset = 0, target = 0, deck = 0, deckTarget = 0;   // deck: 0 = arco, 1 = baraja
+// Se arranca por el medio del repertorio: así «Nueva tablatura», que cierra el
+// anillo, queda al fondo y no pegada a la pieza de la cima nada más abrir.
+let offset = 3, target = 3, deck = 0, deckTarget = 0;   // deck: 0 = arco, 1 = baraja
+
+/* Distancia a la cima por el camino corto: el arco es un anillo, así que la
+   pieza 1 está a un paso de la última. Sin esto todas las piezas caen al mismo
+   lado de la cima y el arco se ve cojo. */
+function ring(i, o) {
+  let d = (i - o) % N;
+  if (d >  N / 2) d -= N;
+  if (d < -N / 2) d += N;
+  return d;
+}
 
 function layout() {
   for (let i = 0; i < N; i++) {
-    const d = i - offset;                       // distancia a la cima, en pasos
-    const ang = d * STEP;                       // ángulo sobre el arco
-    const rad = (ang * Math.PI) / 180;
-    // Posición sobre la circunferencia; la cima queda en el centro de la pantalla.
-    const ax = Math.sin(rad) * R;
-    const ay = CY - Math.cos(rad) * R + R;
+    const d = ring(i, offset);
+    const ax = d * GAP;
+    const ay = (ax / SPAN) ** 2 * DROP;
+    // La tangente de la parábola en ese punto, que es hacia donde mira la tarjeta.
+    const slope = (2 * DROP * ax) / (SPAN * SPAN);
+    const arot = (Math.atan(slope) * 180) / Math.PI;
+
     // Baraja: todas se juntan en el centro con un desfase mínimo.
     const bx = d * 9, by = Math.abs(d) * 3;
     const x = ax + (bx - ax) * deck;
     const y = ay + (by - ay) * deck;
-    const rot = ang * (1 - deck) + d * 1.6 * deck;
+    const rot = arot * (1 - deck) + d * 1.6 * deck;
+
     const near = Math.max(0, 1 - Math.abs(d) / 1.1);     // 1 en la cima
-    const scale = (0.86 + 0.2 * near) * (1 + 0.06 * deck);
+    const scale = (0.94 + 0.16 * near) * (1 + 0.06 * deck);
+
     const el = cards[i];
     el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-    el.style.opacity = Math.max(0, 1 - Math.abs(d) / 3.6).toFixed(3);
+    // Las de los bordes no se desvanecen: se salen de la pantalla, como en el atril.
+    el.style.opacity = Math.max(0, Math.min(1, (N / 2 - Math.abs(d)) / 0.9)).toFixed(3);
     el.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
     el.style.boxShadow = near > 0.6 ? "var(--shadow-up)" : "var(--shadow)";
   }
@@ -197,8 +268,11 @@ function layout() {
 function showNow(i) {
   const s = PIECES[i];
   const T = document.getElementById("n-title"), M = document.getElementById("n-meta");
-  document.getElementById("n-idx").textContent = `${String(i + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}`;
-  if (!s) { T.textContent = "Nueva tablatura"; M.innerHTML = "pega un enlace de YouTube y empieza a escribir"; return; }
+  if (!s) {
+    T.textContent = "Nueva tablatura";
+    M.innerHTML = "pega un enlace de YouTube y empieza a escribir";
+    return;
+  }
   T.textContent = s.t;
   M.innerHTML = `${s.a} · ${s.bpm} bpm · ${s.bars} compases · ` + (
     s.state === "done" ? "la tocas a tempo"
@@ -214,7 +288,8 @@ function frame() {
 }
 layout(); frame();
 
-function spin(d) { target = Math.max(0, Math.min(N - 1, Math.round(target) + d)); }
+// El anillo no tiene principio ni final: se puede girar sin tope.
+function spin(d) { target = Math.round(target) + d; }
 
 addEventListener("keydown", e => {
   if (e.key === "ArrowRight") spin(1);
@@ -236,9 +311,10 @@ addEventListener("pointermove", e => { if (down) target = down.t - (e.clientX - 
 addEventListener("pointerup", () => {
   if (!down) return;
   down = null;
-  target = Math.max(0, Math.min(N - 1, Math.round(target)));
+  target = Math.round(target);
 });
 
+// Mandos de la maqueta.
 const bw = document.getElementById("t-blanco"), bm = document.getElementById("t-marino");
 bw.onclick = () => { document.body.classList.remove("marino"); bw.classList.add("on"); bm.classList.remove("on"); };
 bm.onclick = () => { document.body.classList.add("marino"); bm.classList.add("on"); bw.classList.remove("on"); };
