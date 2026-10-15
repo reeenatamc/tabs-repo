@@ -869,7 +869,7 @@ pub struct NoteSummary {
 mod tests {
     use super::{AppState, Session, SessionError};
     use kitara_core::edit::EditCommand;
-    use kitara_core::model::{BeatAddr, Score};
+    use kitara_core::model::{Beat, BeatAddr, BeatId, Duration, Score, Tuplet};
 
     fn state_with_score() -> AppState {
         let state = AppState::default();
@@ -986,6 +986,73 @@ mod tests {
             .with_session(|session| Ok(session.score.clone()))
             .unwrap();
         assert_eq!(vuelta, propia, "deshacer devuelve la partitura de antes");
+    }
+
+    #[test]
+    fn un_compas_lleno_de_tresillos_se_ve_lleno() {
+        // Doce corcheas de tresillo son exactamente un 4/4. Cada una vale 1/12, que no se
+        // puede escribir en binario, así que sumarlas en coma flotante da 0,99999... y el
+        // compás se queda diciendo que le falta algo para siempre.
+        //
+        // Es el caso que vigila que `written_in_bar` sume con fracciones: redondear la
+        // suma, aunque sea a la fusa, hace fallar esta prueba.
+        let state = state_with_score();
+
+        state
+            .with_session(|session| {
+                let voz = &mut session.score.tracks[0].staves[0].bars[0].voices[0];
+                voz.beats = (0..12)
+                    .map(|i| {
+                        let mut beat = Beat::rest(BeatId(100 + i), Duration::Eighth);
+                        beat.tuplet = Some(Tuplet {
+                            numerator: 3,
+                            denominator: 2,
+                        });
+                        beat
+                    })
+                    .collect();
+                Ok(())
+            })
+            .unwrap();
+
+        let compas = state
+            .with_session(|session| Ok(session.bar_view(0)))
+            .unwrap();
+
+        assert_eq!(compas.beats.len(), 12);
+        assert!(compas.is_full, "doce tresillos llenan el 4/4");
+        assert!(
+            (compas.filled - 1.0).abs() < 1e-9,
+            "y la barra de progreso llega al tope, salió {}",
+            compas.filled
+        );
+    }
+
+    #[test]
+    fn a_un_compas_de_tresillos_al_que_le_falta_uno_se_le_nota() {
+        let state = state_with_score();
+
+        state
+            .with_session(|session| {
+                let voz = &mut session.score.tracks[0].staves[0].bars[0].voices[0];
+                voz.beats = (0..11)
+                    .map(|i| {
+                        let mut beat = Beat::rest(BeatId(100 + i), Duration::Eighth);
+                        beat.tuplet = Some(Tuplet {
+                            numerator: 3,
+                            denominator: 2,
+                        });
+                        beat
+                    })
+                    .collect();
+                Ok(())
+            })
+            .unwrap();
+
+        let compas = state
+            .with_session(|session| Ok(session.bar_view(0)))
+            .unwrap();
+        assert!(!compas.is_full, "falta un tresillo");
     }
 
     #[test]
