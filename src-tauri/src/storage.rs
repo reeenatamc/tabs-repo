@@ -522,8 +522,9 @@ mod tests {
         let sobrantes: Vec<_> = std::fs::read_dir(root.join("songs"))
             .unwrap()
             .flatten()
-            .map(|entry| entry.file_name().to_string_lossy().into_owned())
-            .filter(|name| !name.ends_with(".json"))
+            .map(|entry| entry.path())
+            .filter(|path| path.extension().map_or(true, |ext| ext != "json"))
+            .map(|path| path.display().to_string())
             .collect();
         assert!(sobrantes.is_empty(), "sobran archivos: {sobrantes:?}");
     }
