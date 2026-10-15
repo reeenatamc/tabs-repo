@@ -6,7 +6,7 @@ import type { Practice } from "./Practice";
  */
 export type PracticeEntry = { 
 /**
- * Nombre de archivo de la canción, sin extensión.
+ * Nombre con el que está guardada la canción.
  */
 slug: string, 
 /**

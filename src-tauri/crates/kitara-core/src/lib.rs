@@ -14,6 +14,7 @@ pub mod edit;
 pub mod model;
 pub mod pitch;
 pub mod ports;
+pub mod practice;
 pub mod session;
 pub mod transform;
 
