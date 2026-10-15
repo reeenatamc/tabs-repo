@@ -955,6 +955,29 @@ impl std::ops::Add for Fraction {
     }
 }
 
+impl Ord for Fraction {
+    /// Compara en cruz, sin pasar por coma flotante.
+    ///
+    /// No se puede derivar: `derive(Ord)` compararía primero el numerador, y entonces 1/2
+    /// saldría menor que 1/3. Y `as_f64` no sirve para esto, como dice su propia
+    /// documentación: es justo lo que vuelve poco fiables los puntillos y los tresillos
+    /// en el borde del compás, que es donde importa saber si está lleno.
+    ///
+    /// La multiplicación se hace en `u128` porque dos denominadores grandes —y con
+    /// tresillos anidados se hacen grandes— desbordarían `u64` al cruzarlos.
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        let izquierda = u128::from(self.numerator) * u128::from(other.denominator);
+        let derecha = u128::from(other.numerator) * u128::from(self.denominator);
+        izquierda.cmp(&derecha)
+    }
+}
+
+impl PartialOrd for Fraction {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
 fn gcd(a: u64, b: u64) -> u64 {
     if b == 0 {
         a
@@ -1062,6 +1085,25 @@ mod tests {
     fn la_fraccion_se_simplifica() {
         assert_eq!(Fraction::new(2, 8), Fraction::new(1, 4));
         assert_eq!(Fraction::new(6, 4).numerator, 3);
+    }
+
+    #[test]
+    fn las_fracciones_se_comparan_sin_coma_flotante() {
+        // Derivar `Ord` compararía el numerador primero y diría que 1/2 < 1/3.
+        assert!(Fraction::new(1, 2) > Fraction::new(1, 3));
+        assert!(Fraction::new(1, 3) < Fraction::new(1, 2));
+
+        // Tres tresillos llenan el compás exactamente, y hay que verlo como igual.
+        let tresillos = Fraction::new(1, 3) + Fraction::new(1, 3) + Fraction::new(1, 3);
+        assert_eq!(tresillos, Fraction::new(1, 1));
+        assert!(tresillos >= Fraction::new(1, 1), "el compás está lleno");
+
+        // Faltando una corchea no está lleno, por poco que falte.
+        let casi = Fraction::new(7, 8);
+        assert!(casi < Fraction::new(1, 1));
+
+        // Denominadores grandes: en `u64` el cruce desbordaría.
+        assert!(Fraction::new(1, 3_000_000_000) < Fraction::new(1, 2_000_000_000));
     }
 
     #[test]
