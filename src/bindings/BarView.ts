@@ -30,8 +30,8 @@ is_full: boolean,
 /**
  * Qué parte del compás está escrita, de 0 a 1 o más si se pasó.
  *
- * Al transcribir es fácil dejar un compás a medias sin darse cuenta —falta una
- * corchea y se sigue adelante—, y entonces lo que se escribe después acaba dentro
- * del compás incompleto. Mostrarlo evita ese lío antes de que ocurra.
+ * Al transcribir es fácil dejar un compás a medias sin darse cuenta, falta una corchea
+ * y se sigue adelante, y entonces lo que se escribe después acaba dentro del compás
+ * incompleto. Mostrarlo evita ese lío antes de que ocurra.
  */
 filled: number, };
