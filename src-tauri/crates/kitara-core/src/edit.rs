@@ -44,6 +44,8 @@ pub enum EditError {
 ///
 /// Se serializa porque el frontend las envía por IPC y porque el historial se puede
 /// guardar para depurar una sesión de transcripción.
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
+#[cfg_attr(feature = "typescript", ts(export))]
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum EditCommand {
@@ -68,6 +70,7 @@ pub enum EditCommand {
         /// Dónde.
         addr: BeatAddr,
         /// Figura nueva.
+        #[cfg_attr(feature = "typescript", ts(type = "number"))]
         duration: Duration,
         /// Puntillos.
         dots: u8,
@@ -99,6 +102,7 @@ pub enum EditCommand {
         /// Dónde.
         addr: BeatAddr,
         /// Figura del pulso nuevo.
+        #[cfg_attr(feature = "typescript", ts(type = "number"))]
         duration: Duration,
     },
     /// Quita un pulso entero.
@@ -607,7 +611,11 @@ mod tests {
             )
             .unwrap();
         history.undo(&mut score).unwrap();
-        assert!(score.beat_at(at).unwrap().notes.is_empty());
+        assert_eq!(
+            score.beat_at(at).unwrap().notes.len(),
+            0,
+            "deshacer quita la nota"
+        );
 
         assert!(history.redo(&mut score).unwrap());
         assert_eq!(score.beat_at(at).unwrap().notes[0].fret, 3);
@@ -678,7 +686,7 @@ mod tests {
         .unwrap();
 
         let beat = score.beat_at(at).unwrap();
-        assert!(beat.notes.is_empty());
+        assert_eq!(beat.notes.len(), 0, "el pulso queda sin notas");
         assert!(beat.is_rest, "un pulso sin notas es un silencio");
     }
 
