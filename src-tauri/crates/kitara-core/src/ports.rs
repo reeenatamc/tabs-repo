@@ -12,6 +12,7 @@ use serde::Serialize;
 use thiserror::Error;
 
 use crate::model::Score;
+use crate::practice::Practice;
 
 /// Fallos de un almacén, contados en canciones y no en archivos.
 ///
@@ -98,4 +99,46 @@ pub struct SongEntry {
     pub tags: Vec<String>,
     /// Tempo de la grabación original.
     pub tempo_bpm: f32,
+}
+
+/// Leer y guardar el progreso de práctica.
+///
+/// Va aparte de [`SongStore`] porque son dos cosas con vidas distintas: la tablatura se
+/// publica y el progreso es de quien la toca. Un almacén puede saber de una y no de la otra.
+pub trait PracticeStore {
+    /// Lee el progreso de una canción.
+    ///
+    /// Una canción sin progreso no es un error: es una que todavía no se ha ensayado, y eso
+    /// se representa con el progreso vacío. Un progreso que existe y no se entiende sí lo
+    /// es, y nunca se da por vacío: eso lo borraría.
+    ///
+    /// # Errors
+    ///
+    /// [`StoreError::Damaged`] si está guardado y no se entiende.
+    fn load(&self, song: &str) -> Result<Practice, StoreError>;
+
+    /// Guarda el progreso de una canción.
+    ///
+    /// # Errors
+    ///
+    /// [`StoreError::Failed`] si no se pudo escribir.
+    fn save(&self, song: &str, practice: &Practice) -> Result<(), StoreError>;
+
+    /// Devuelve el progreso de todas las canciones que tengan alguno.
+    ///
+    /// # Errors
+    ///
+    /// [`StoreError::Failed`] si no se puede consultar.
+    fn list(&self) -> Result<Vec<PracticeEntry>, StoreError>;
+}
+
+/// Progreso de una canción, con la canción a la que pertenece.
+#[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
+#[cfg_attr(feature = "typescript", ts(export))]
+#[derive(Serialize, serde::Deserialize, Clone, Debug, PartialEq)]
+pub struct PracticeEntry {
+    /// Nombre con el que está guardada la canción.
+    pub slug: String,
+    /// Su progreso.
+    pub practice: Practice,
 }
