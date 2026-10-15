@@ -1,7 +1,7 @@
 # kitara
 
-Aplicación de escritorio para sacar tablaturas de guitarra de oído, guardarlas, practicarlas e
-imprimirlas.
+Aplicación de escritorio para sacar música de oído: transcribir, guardar, practicar e imprimir
+tablaturas, sobre un núcleo de notación musical escrito desde cero en Rust.
 
 *[Read this in English](README.md)*
 
@@ -27,6 +27,11 @@ cada una frente a su velocidad real, y en qué compases me trabo.
 
 **Capturar sin fricción.** El video y el editor en la misma pantalla, con bucle A-B, media
 velocidad y retroceso de tres segundos a un atajo de distancia.
+
+Visto de lejos parece un editor de texto con cuerdas dibujadas. No lo es: debajo hay un modelo de
+notación musical propio, con compases, voces, tresillos y duraciones exactas, un historial de
+ediciones reversibles y un motor que reescribe una pieza sin volverla impracticable. Esa parte es
+la que cuesta y es la que estoy construyendo.
 
 ## Qué hace
 
@@ -83,7 +88,34 @@ teclado y se guarda.
 | M3 | Repertorio, progreso e impresión | hecho |
 | M4 | Puntuación de dificultad | hecho |
 | M5 | Motor de transformación | hecho |
-| M6 | Importar y exportar Guitar Pro y MusicXML | pendiente |
+| M6 | Transcripción de la melodía desde el audio | en desarrollo |
+| M7 | Importar y exportar Guitar Pro y MusicXML | pendiente |
+
+## Por dentro
+
+El núcleo está en Rust y no sabe nada de la ventana: modelo, edición, dificultad y transformación
+viven en `kitara-core`, y el disco entra por un puerto, así que la lógica se prueba sin levantar la
+aplicación.
+
+Tres decisiones que no se ven desde fuera y sostienen todo lo demás:
+
+**Las duraciones son fracciones exactas, no decimales.** Doce corcheas de tresillo llenan un 4/4 y
+cada una vale 1/12, un número que en coma flotante no existe. Con `f64` un compás puede darse por
+lleno cuando no lo está. La aritmética de compases va en enteros y está probada con propiedades,
+no solo con ejemplos.
+
+**El serializador se verifica contra quien lo va a leer.** `npm run verify:alphatex` genera casos
+desde Rust, los parsea con alphaTab y compara el resultado. Probar un serializador contra sus
+propias suposiciones no demuestra nada.
+
+**Cada edición es un comando reversible.** Escribir una nota, borrarla, cambiar la figura o aceptar
+un arreglo más difícil son comandos con su inverso, así que deshacer no es un caso aparte. Y una
+propuesta de dificultad caduca en cuanto se toca la partitura, para que aceptarla no pise lo que se
+escribió mientras sonaba.
+
+Lo siguiente es el módulo de transcripción: que la melodía del video salga en un primer borrador de
+tablatura y el trabajo a mano sea corregir, no escribir de cero. Primero detección de notas sobre
+el audio; la ayuda por modelo viene después, encima de ese borrador.
 
 ## Cómo está hecho
 
@@ -122,10 +154,6 @@ npm run check              # formato, tipos y pruebas del frontend
 npm run verify:alphatex    # ida y vuelta del serializador contra el propio alphaTab
 cd src-tauri && cargo clippy --workspace --all-targets && cargo test --workspace
 ```
-
-La verificación de AlphaTex es la que de verdad importa: genera casos desde Rust, los parsea con la
-biblioteca que los va a leer y compara el resultado. Probar el serializador contra sus propias
-suposiciones no demuestra nada.
 
 ## Contribuciones
 

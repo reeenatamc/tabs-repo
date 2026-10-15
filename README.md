@@ -1,6 +1,7 @@
 # kitara
 
-Desktop app for working guitar tabs out by ear, storing them, practising them and printing them.
+Desktop app for working music out by ear: transcribe, store, practise and print tabs, on top of a
+music notation core written from scratch in Rust.
 
 *[Léeme en español](README.es.md)*
 
@@ -25,6 +26,11 @@ against its real tempo, and which bars I keep stumbling on.
 
 **Capturing without friction.** The video and the editor on one screen, with an A-B loop, half
 speed and a three-second rewind all a keystroke away.
+
+From a distance it looks like a text editor with strings drawn on it. It is not: underneath there
+is a music notation model of its own, with bars, voices, tuplets and exact durations, a reversible
+edit history, and an engine that rewrites a piece without making it unplayable. That part is the
+hard one, and it is the one I am building.
 
 ## What it does
 
@@ -79,7 +85,34 @@ Under construction, but already usable for transcribing: open a video, type, sav
 | M3 | Repertoire, progress and printing | done |
 | M4 | Difficulty scoring | done |
 | M5 | Transformation engine | done |
-| M6 | Guitar Pro and MusicXML import/export | pending |
+| M6 | Melody transcription from audio | in progress |
+| M7 | Guitar Pro and MusicXML import/export | pending |
+
+## Under the hood
+
+The core is in Rust and knows nothing about the window: model, editing, difficulty and
+transformation live in `kitara-core`, and the disk comes in through a port, so the logic is tested
+without launching the app.
+
+Three decisions you cannot see from outside that hold up everything else:
+
+**Durations are exact fractions, not decimals.** Twelve triplet eighths fill a 4/4 bar and each one
+is worth 1/12, a number that does not exist in floating point. With `f64` a bar can read as full
+when it is not. Bar arithmetic runs on integers and is covered by property tests, not just
+examples.
+
+**The serialiser is verified against whoever will read it.** `npm run verify:alphatex` generates
+cases from Rust, parses them with alphaTab and compares the result. Testing a serialiser against
+its own assumptions proves nothing.
+
+**Every edit is a reversible command.** Writing a note, deleting it, changing its duration or
+accepting a harder arrangement are commands with an inverse, so undo is not a special case. And a
+difficulty proposal expires the moment the score is touched, so accepting it cannot overwrite what
+was written while listening.
+
+Next comes the transcription module: the melody in the video should come out as a first draft of a
+tab, so the handwork is correcting instead of starting from nothing. Note detection over the audio
+first; model-based help comes later, on top of that draft.
 
 ## Built with
 
