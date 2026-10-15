@@ -22,8 +22,6 @@ tabs.db-wal
 .env.local
 *.key
 
-# Las maquetas descargan Inter y three.js a mano (ver docs/mockups/README.md).
-docs/mockups/vendor/
 
 # Sistema y editores
 .DS_Store
@@ -41,3 +39,6 @@ practice/
 # tienen licencias ajenas. La carpeta sí se conserva.
 soundfonts/*
 !soundfonts/.gitkeep
+
+# Las maquetas y la auditoría son material de taller, no del producto.
+docs/
