@@ -143,7 +143,10 @@ Convención del código: identificadores en inglés, comentarios y textos de int
 
 ## Licencia
 
-MIT.
+Código a la vista, todos los derechos reservados: se puede leer, estudiar y
+compilar para uso propio, pero no redistribuir ni vender. Está en
+[LICENSE](LICENSE), y las bibliotecas que acompañan a la aplicación con su
+licencia en [THIRD-PARTY.md](THIRD-PARTY.md).
 
 ---
 

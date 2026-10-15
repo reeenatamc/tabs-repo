@@ -98,4 +98,7 @@ up — sits in local JSON files that are never committed. The tab is what you
 publish; how you are getting on with it is yours.
 
 ## Licence
-MIT
+
+Source-available, all rights reserved: you can read it, learn from it and build
+it for yourself, but not redistribute or sell it. See [LICENSE](LICENSE), and
+[THIRD-PARTY.md](THIRD-PARTY.md) for the libraries it ships with.
