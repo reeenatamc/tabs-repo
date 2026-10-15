@@ -115,6 +115,21 @@ pub enum EditCommand {
         /// Operaciones en orden de aplicación.
         commands: Vec<EditCommand>,
     },
+    /// Sustituye la partitura entera.
+    ///
+    /// La usa el arreglo automático, que reescribe la pieza de arriba abajo: eso no se
+    /// puede expresar como operaciones sueltas, y sin esta variante aceptar un arreglo
+    /// dejaba el historial inservible y el cambio sin forma de deshacerse. Su inversa es
+    /// ella misma con la partitura de antes.
+    ///
+    /// No se manda desde la interfaz, así que no sale en los tipos de TypeScript: llevaría
+    /// el modelo entero al frontend sin que nadie lo use.
+    #[cfg_attr(feature = "typescript", ts(skip))]
+    ReplaceScore {
+        /// La partitura que queda. Va en caja porque es mucho más grande que el resto de
+        /// las variantes y las haría crecer a todas.
+        score: Box<Score>,
+    },
 }
 
 /// Aplica una operación y devuelve la inversa, que es lo que deshace el cambio.
@@ -140,6 +155,12 @@ pub fn apply(score: &mut Score, command: &EditCommand) -> Result<EditCommand, Ed
         } => set_technique(score, *addr, *string, *technique, *on),
         EditCommand::InsertBeat { addr, duration } => insert_beat(score, *addr, *duration),
         EditCommand::RemoveBeat { addr } => remove_beat(score, *addr),
+        EditCommand::ReplaceScore { score: nueva } => {
+            let anterior = std::mem::replace(score, (**nueva).clone());
+            Ok(EditCommand::ReplaceScore {
+                score: Box::new(anterior),
+            })
+        }
         EditCommand::Batch { commands } => {
             let mut inverses = Vec::with_capacity(commands.len());
             for command in commands {

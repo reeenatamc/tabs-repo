@@ -638,11 +638,10 @@ pub fn session_preview_harder(
 
 /// Acepta la propuesta y la deja como versión actual.
 ///
-/// **No se puede deshacer.** Adornar reescribe la partitura entera y `EditCommand` no tiene
-/// una operación que sustituya la partitura, así que el cambio no cabe en el historial y
-/// éste se reinicia. El doc de antes prometía lo contrario. Para que sea reversible hace
-/// falta una variante nueva en `kitara_core::edit`; mientras no exista, conviene guardar
-/// antes de aceptar.
+/// El cambio entra en el historial como una sustitución de la partitura entera, así que se
+/// deshace con Ctrl+Z igual que cualquier otra edición. Antes se reiniciaba el historial y
+/// no había vuelta atrás: adornar reescribe la pieza de arriba abajo y eso no se podía
+/// expresar con las operaciones sueltas que existían.
 ///
 /// # Errors
 ///
@@ -656,10 +655,12 @@ pub fn session_accept_harder(
             .pending
             .take()
             .ok_or_else(|| SessionError::Edit("no hay ninguna propuesta que aceptar".to_owned()))?;
-        session.score = arranged;
-        // Adornar reescribe la partitura entera, así que el historial de operaciones
-        // sueltas deja de tener sentido: se empieza de cero desde esta versión.
-        session.history = EditHistory::new();
+        session.history.apply(
+            &mut session.score,
+            &EditCommand::ReplaceScore {
+                score: Box::new(arranged),
+            },
+        )?;
         session.dirty = true;
         Ok(session.view())
     })
@@ -825,6 +826,69 @@ mod tests {
             !state.with_session(|s| Ok(s.pending.is_some())).unwrap(),
             "la propuesta caducó al editar"
         );
+    }
+
+    #[test]
+    fn aceptar_un_arreglo_se_puede_deshacer() {
+        // Antes se reiniciaba el historial y no había vuelta atrás: si el arreglo no
+        // gustaba después de oírlo entero, la versión propia ya no estaba.
+        let state = state_with_score();
+
+        state
+            .with_session(|session| {
+                session.history.apply(
+                    &mut session.score,
+                    &EditCommand::SetNote {
+                        addr: addr(0),
+                        string: 3,
+                        fret: 5,
+                    },
+                )?;
+                session.touched();
+                Ok(())
+            })
+            .unwrap();
+
+        let propia = state
+            .with_session(|session| Ok(session.score.clone()))
+            .unwrap();
+
+        // Una propuesta cualquiera que no se parezca a la de partida.
+        let mut adornada = propia.clone();
+        adornada.meta.title = "Con arreglos".to_owned();
+        state
+            .with_session(|session| {
+                session.pending = Some(adornada);
+                Ok(())
+            })
+            .unwrap();
+
+        let aceptada = state
+            .with_session(|session| {
+                let arranged = session.pending.take().unwrap();
+                session.history.apply(
+                    &mut session.score,
+                    &EditCommand::ReplaceScore {
+                        score: Box::new(arranged),
+                    },
+                )?;
+                Ok(session.view())
+            })
+            .unwrap();
+        assert_eq!(aceptada.title, "Con arreglos");
+        assert!(aceptada.can_undo, "el arreglo entra en el historial");
+
+        state
+            .with_session(|session| {
+                session.history.undo(&mut session.score)?;
+                Ok(())
+            })
+            .unwrap();
+
+        let vuelta = state
+            .with_session(|session| Ok(session.score.clone()))
+            .unwrap();
+        assert_eq!(vuelta, propia, "deshacer devuelve la partitura de antes");
     }
 
     #[test]
