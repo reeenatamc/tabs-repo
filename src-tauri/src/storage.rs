@@ -7,13 +7,19 @@
 //! El JSON va indentado a propósito. Ocupa algo más, pero un `git diff` de una tablatura
 //! se puede leer, y eso vale mucho más que los bytes ahorrados.
 
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 use kitara_core::model::Score;
 use serde::{Deserialize, Serialize};
 
 /// Carpeta donde viven las tablaturas, relativa a la raíz del repositorio.
 const SONGS_DIR: &str = "songs";
+
+/// Cuántos sufijos se prueban antes de rendirse al buscar nombre de archivo.
+///
+/// Si se llega al límite es que hay cientos de canciones con títulos que se reducen al
+/// mismo nombre, y eso no es un caso que haya que resolver sino uno que hay que avisar.
+const MAX_NAME_ATTEMPTS: u32 = 200;
 
 /// Fallos de disco, ya en texto legible para la interfaz.
 #[derive(Debug, thiserror::Error, Serialize)]
@@ -37,6 +43,52 @@ pub enum StorageError {
     /// El título no da un nombre de archivo utilizable.
     #[error("el título no sirve como nombre de archivo")]
     EmptyName,
+    /// El nombre de canción pedido intenta salirse de su carpeta.
+    #[error("«{name}» no es un nombre de canción válido")]
+    InvalidName {
+        /// Nombre rechazado.
+        name: String,
+    },
+    /// Hay demasiadas canciones peleándose por el mismo nombre de archivo.
+    #[error("ya hay demasiadas canciones llamadas parecido a «{base}»")]
+    NoFreeName {
+        /// Nombre base que no se pudo liberar.
+        base: String,
+    },
+}
+
+/// Nombre de archivo ya comprobado, sin extensión.
+///
+/// Es el único camino para formar la ruta de una canción o de su progreso. `Path::join`
+/// no quita los `..` ni las barras, así que un nombre como `../../tmp/robado` salía de la
+/// carpeta prevista: al leer abría un JSON de cualquier sitio y al guardar escribía fuera.
+/// Los comandos están expuestos a todo el webview, que también ejecuta contenido de
+/// terceros, así que la comprobación vive en el tipo y no en cada llamada.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct Slug(String);
+
+impl Slug {
+    /// Acepta sólo un nombre que sea un único componente de ruta normal.
+    pub(crate) fn new(name: &str) -> Result<Self, StorageError> {
+        let mut components = Path::new(name).components();
+        let single = matches!(
+            (components.next(), components.next()),
+            (Some(Component::Normal(only)), None) if only == name
+        );
+        // La barra invertida sólo separa en Windows, pero un nombre con ella no debe
+        // pasar en ninguna plataforma: el mismo repositorio se abre en las dos.
+        if !single || name.contains(['\\', '\0']) {
+            return Err(StorageError::InvalidName {
+                name: name.to_owned(),
+            });
+        }
+        Ok(Self(name.to_owned()))
+    }
+
+    /// Ruta del archivo JSON de este nombre dentro de `dir`.
+    pub(crate) fn file_in(&self, dir: &Path) -> PathBuf {
+        dir.join(format!("{}.json", self.0))
+    }
 }
 
 /// Resumen de una canción guardada, para listarlas sin cargarlas enteras.
@@ -106,6 +158,75 @@ fn songs_dir(root: &Path) -> Result<PathBuf, StorageError> {
     Ok(dir)
 }
 
+/// Escribe un archivo sin que pueda quedar a medias.
+///
+/// `fs::write` vacía el archivo y después escribe, así que un corte de luz, un disco lleno
+/// o un cierre a la fuerza en ese hueco dejan la tablatura truncada: ni la nueva ni la
+/// anterior. Escribiendo en un temporal al lado y renombrándolo encima, el `rename` es
+/// atómico dentro del mismo sistema de archivos, así que siempre queda una de las dos
+/// versiones entera. El temporal va en la misma carpeta a propósito: desde `/tmp` el
+/// `rename` cruzaría de sistema de archivos y dejaría de ser atómico.
+pub(crate) fn write_atomic(path: &Path, contents: &str) -> Result<(), StorageError> {
+    let temporal = path.with_extension("json.tmp");
+
+    std::fs::write(&temporal, contents).map_err(|error| StorageError::Io {
+        path: temporal.display().to_string(),
+        reason: error.to_string(),
+    })?;
+
+    std::fs::rename(&temporal, path).map_err(|error| {
+        // Si el renombrado falla, el temporal sobra y no debe quedar tirado en la carpeta.
+        let _ = std::fs::remove_file(&temporal);
+        StorageError::Io {
+            path: path.display().to_string(),
+            reason: error.to_string(),
+        }
+    })
+}
+
+/// Busca el archivo que le toca a esta canción, o el primer nombre libre.
+///
+/// Dos títulos distintos pueden reducirse al mismo nombre: «Canción bonita» y
+/// «¡Canción, bonita!» dan los dos `cancion-bonita`. Antes el segundo guardado pisaba al
+/// primero, y como se adoptaba el identificador del archivo encontrado, en git parecía una
+/// modificación normal en vez de una canción machacada.
+///
+/// El título guardado es lo que decide si el archivo es de esta canción: mismo título,
+/// mismo archivo —que es lo que permite reabrir una pieza en otra sesión sin estrenar
+/// identificador—; título distinto, nombre nuevo con sufijo.
+fn claim_name(dir: &Path, base: &str, score: &mut Score) -> Result<String, StorageError> {
+    for intento in 1..=MAX_NAME_ATTEMPTS {
+        let candidate = if intento == 1 {
+            base.to_owned()
+        } else {
+            format!("{base}-{intento}")
+        };
+        let path = Slug::new(&candidate)?.file_in(dir);
+
+        if !path.exists() {
+            return Ok(candidate);
+        }
+
+        // Un archivo que existe pero no se puede leer se trata como ocupado: no se sabe de
+        // quién es, y pisarlo sería destruir lo único que queda de esa canción.
+        let Ok(json) = std::fs::read_to_string(&path) else {
+            continue;
+        };
+        let Ok(existing) = serde_json::from_str::<Score>(&json) else {
+            continue;
+        };
+
+        if existing.meta.title == score.meta.title {
+            score.id = existing.id;
+            return Ok(candidate);
+        }
+    }
+
+    Err(StorageError::NoFreeName {
+        base: base.to_owned(),
+    })
+}
+
 /// Guarda una partitura y devuelve el nombre de archivo usado.
 ///
 /// Volver a guardar sobre una canción que ya existe conserva su identificador: el archivo
@@ -117,28 +238,21 @@ fn songs_dir(root: &Path) -> Result<PathBuf, StorageError> {
 ///
 /// Falla si el título no da un nombre válido o si no se puede escribir.
 pub fn save(root: &Path, score: &mut Score) -> Result<String, StorageError> {
-    let slug = slugify(&score.meta.title);
-    if slug.is_empty() {
+    let base = slugify(&score.meta.title);
+    if base.is_empty() {
         return Err(StorageError::EmptyName);
     }
 
-    let path = songs_dir(root)?.join(format!("{slug}.json"));
-
-    // Un archivo que no está o que no se puede leer no es un error aquí: simplemente no
-    // hay identificador que conservar y se guarda con el de la sesión.
-    if let Ok(existing) = load(root, &slug) {
-        score.id = existing.id;
-    }
+    let dir = songs_dir(root)?;
+    let slug = claim_name(&dir, &base, score)?;
+    let path = Slug::new(&slug)?.file_in(&dir);
 
     let json = serde_json::to_string_pretty(score).map_err(|error| StorageError::Malformed {
         path: path.display().to_string(),
         reason: error.to_string(),
     })?;
 
-    std::fs::write(&path, json).map_err(|error| StorageError::Io {
-        path: path.display().to_string(),
-        reason: error.to_string(),
-    })?;
+    write_atomic(&path, &json)?;
 
     Ok(slug)
 }
@@ -149,7 +263,7 @@ pub fn save(root: &Path, score: &mut Score) -> Result<String, StorageError> {
 ///
 /// Falla si el archivo no existe o no contiene una partitura válida.
 pub fn load(root: &Path, slug: &str) -> Result<Score, StorageError> {
-    let path = songs_dir(root)?.join(format!("{slug}.json"));
+    let path = Slug::new(slug)?.file_in(&songs_dir(root)?);
     let json = std::fs::read_to_string(&path).map_err(|error| StorageError::Io {
         path: path.display().to_string(),
         reason: error.to_string(),
@@ -216,7 +330,7 @@ pub fn list(root: &Path) -> Result<Vec<SongEntry>, StorageError> {
 #[cfg(test)]
 #[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 mod tests {
-    use super::{list, load, save, slugify, StorageError};
+    use super::{list, load, save, slugify, Slug, StorageError};
     use kitara_core::model::Score;
 
     /// Carpeta temporal propia de cada prueba, para que no se pisen entre ellas.
@@ -373,6 +487,77 @@ mod tests {
         assert!(matches!(
             load(&root, "no-existe").unwrap_err(),
             StorageError::Io { .. }
+        ));
+    }
+
+    #[test]
+    fn dos_titulos_distintos_no_se_pisan_el_archivo() {
+        // «Canción bonita» y «¡Canción, bonita!» dan el mismo nombre al quitarles los
+        // signos. Antes el segundo guardado machacaba al primero, y como se adoptaba su
+        // identificador, en git parecía una modificación normal.
+        let root = temp_root("colision");
+
+        let mut primera = Score::new("Canción bonita", 4);
+        let slug_primera = save(&root, &mut primera).unwrap();
+        assert_eq!(slug_primera, "cancion-bonita");
+
+        let mut segunda = Score::new("¡Canción, bonita!", 8);
+        let slug_segunda = save(&root, &mut segunda).unwrap();
+
+        assert_ne!(slug_segunda, slug_primera, "la segunda estrena archivo");
+        assert_ne!(segunda.id, primera.id, "y sigue siendo otra canción");
+
+        // La primera tiene que seguir entera, con sus compases y su título.
+        let recuperada = load(&root, &slug_primera).unwrap();
+        assert_eq!(recuperada.meta.title, "Canción bonita");
+        assert_eq!(recuperada.bar_count(), 4);
+        assert_eq!(recuperada.id, primera.id);
+    }
+
+    #[test]
+    fn el_guardado_no_deja_temporales_tirados() {
+        let root = temp_root("sin-temporales");
+        save(&root, &mut Score::new("Blackbird", 4)).unwrap();
+
+        let sobrantes: Vec<_> = std::fs::read_dir(root.join("songs"))
+            .unwrap()
+            .flatten()
+            .map(|entry| entry.path())
+            .filter(|path| path.extension().map_or(true, |ext| ext != "json"))
+            .map(|path| path.display().to_string())
+            .collect();
+        assert!(sobrantes.is_empty(), "sobran archivos: {sobrantes:?}");
+    }
+
+    #[test]
+    fn un_nombre_que_se_sale_de_la_carpeta_no_se_acepta() {
+        for name in [
+            "../../../../tmp/robado",
+            "..",
+            ".",
+            "",
+            "a/b",
+            "/etc/passwd",
+            "a\\b",
+            "a\0b",
+        ] {
+            assert!(
+                matches!(Slug::new(name), Err(StorageError::InvalidName { .. })),
+                "«{name:?}» debería rechazarse"
+            );
+        }
+        assert!(Slug::new("cancion-bonita-2").is_ok());
+    }
+
+    #[test]
+    fn cargar_con_un_nombre_que_sale_de_la_carpeta_no_lee_fuera() {
+        let root = temp_root("carga-fuera");
+        let fuera = root.join("fuera.json");
+        std::fs::write(&fuera, "{}").unwrap();
+
+        assert!(matches!(
+            load(&root, "../fuera").unwrap_err(),
+            StorageError::InvalidName { .. }
         ));
     }
 }
