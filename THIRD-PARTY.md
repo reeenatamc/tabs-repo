@@ -1,7 +1,8 @@
 # Bibliotecas de terceros
 
 kitara se distribuye con estas obras, que conservan su propia licencia. Ninguna
-impide vender la aplicación; las condiciones de cada una se respetan tal cual.
+obliga a liberar el código de kitara; las condiciones de cada una se respetan
+tal cual.
 
 ## alphaTab — MPL-2.0
 
@@ -24,8 +25,8 @@ Tipografía de notación musical.
 Copyright © 2015 Steinberg Media Technologies GmbH, con nombre reservado
 «Bravura».
 
-La OFL permite incluirla en un programa que se vende; lo que prohíbe es vender
-la tipografía por separado.
+La OFL permite incluirla en un programa; lo que restringe es distribuir la
+tipografía por separado.
 
 ## Tauri, Rust y el resto de dependencias
 
