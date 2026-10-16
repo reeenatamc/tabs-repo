@@ -8,6 +8,7 @@
  * se escribe mejor: se ve el compás en el que estás sin buscarlo en la página.
  */
 import * as alphaTab from '@coderline/alphatab';
+import { AudioKeepAlive } from '../player/keepalive';
 import {
   type Cursor,
   type CursorBounds,
@@ -179,6 +180,8 @@ export class Editor {
   /** Último error mostrado, para que la autocomprobación pueda leerlo. */
   lastError = '';
   private readonly frets = new FretAccumulator();
+  /** Mantiene despierta la salida de audio del sistema mientras la aplicación esté abierta. */
+  private readonly keepAlive = new AudioKeepAlive();
   private api: alphaTab.AlphaTabApi | null = null;
   private duration = 4;
   private dots = 0;
@@ -270,6 +273,11 @@ export class Editor {
       this.ui.onSections?.(this.sections());
     });
     this.api.playerReady.on(() => {
+      // La salida del sistema se mantiene despierta desde que hay sonido cargado. Si se
+      // deja dormir, WKWebView tumba la sesión de audio y el sintetizador enmudece sin
+      // avisar: ver `player/keepalive.ts`.
+      this.keepAlive.start();
+
       // Sólo se dice algo si alguien intentó sonar antes de tiempo. Si no, sobra.
       if (this.status !== SOUND_LOADING) return;
       this.status = 'sonido listo';
