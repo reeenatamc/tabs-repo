@@ -39,6 +39,7 @@ todo = "warn"
 name = "kitara"
 version = "0.1.0"
 description = "Capturador, repositorio e impresor de tablaturas de guitarra"
+license = "GPL-3.0-or-later"
 publish = false
 repository = "https://github.com/reeenatamc/kitara"
 edition = "2021"

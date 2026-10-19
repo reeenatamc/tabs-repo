@@ -1,8 +1,8 @@
 # Bibliotecas de terceros
 
-kitara se distribuye con estas obras, que conservan su propia licencia. Ninguna
-obliga a liberar el código de kitara; las condiciones de cada una se respetan
-tal cual.
+kitara es GPL-3.0 y se distribuye con estas obras, que conservan su propia
+licencia. Todas son compatibles con la GPL, y las condiciones de cada una se
+respetan tal cual.
 
 ## alphaTab — MPL-2.0
 
@@ -11,8 +11,8 @@ Copyright © Daniel Kuschny y colaboradores.
 https://alphatab.net
 
 La MPL-2.0 obliga a publicar los cambios hechos **dentro de los archivos de
-alphaTab**. El código de kitara es trabajo aparte y no queda afectado. Si algún
-día se parchea alphaTab, ese parche se publica.
+alphaTab**, y es compatible con la GPL-3.0. Si algún día se parchea alphaTab,
+ese parche se publica.
 
 ## Sonivox GM Soundfont — Apache-2.0
 
