@@ -166,6 +166,7 @@ Convención del código: identificadores en inglés, comentarios y textos de int
 
 ## Licencia
 
-Código a la vista, todos los derechos reservados: se puede leer, estudiar y compilar para uso
-propio, pero no redistribuir ni vender. Está en [LICENSE](LICENSE), y las bibliotecas que acompañan
-a la aplicación con su licencia en [THIRD-PARTY.md](THIRD-PARTY.md).
+GPL-3.0: se puede usar, estudiar, modificar y redistribuir. Lo que pide a cambio es que
+quien lo distribuya, modificado o no, publique también su código bajo la misma licencia.
+Está en [LICENSE](LICENSE), y las bibliotecas que acompañan a la aplicación con su licencia
+en [THIRD-PARTY.md](THIRD-PARTY.md).

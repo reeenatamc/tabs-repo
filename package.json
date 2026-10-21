@@ -1,6 +1,7 @@
 {
   "name": "kitara",
   "private": true,
+  "license": "GPL-3.0-or-later",
   "version": "0.0.1",
   "type": "module",
   "description": "Desktop app for working guitar tabs out by ear: capture, repertoire, practice and printing",

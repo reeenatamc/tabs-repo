@@ -155,6 +155,6 @@ cd src-tauri && cargo clippy --workspace --all-targets && cargo test --workspace
 
 ## Licence
 
-Source-available, all rights reserved: you can read it, learn from it and build it for yourself,
-but not redistribute or sell it. See [LICENSE](LICENSE), and [THIRD-PARTY.md](THIRD-PARTY.md) for
-the libraries it ships with.
+GPL-3.0: use it, study it, change it and redistribute it. In return, anyone who distributes
+it — modified or not — has to publish their source under the same licence. See
+[LICENSE](LICENSE), and [THIRD-PARTY.md](THIRD-PARTY.md) for the libraries it ships with.
